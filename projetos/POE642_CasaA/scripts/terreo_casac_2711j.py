@@ -115,7 +115,7 @@ def _alfa_cadeira(reg, caixa_m, s):
     L = reg.mean(2)
     cr = (r - b) / np.maximum(r, 1.0)
     couro = np.clip((cr - 0.50) / 0.12, 0, 1)
-    escuro = np.clip((165.0 - L) / 30.0, 0, 1) * np.clip((0.30 - cr) / 0.10, 0, 1)
+    escuro = np.clip((140.0 - L) / 30.0, 0, 1) * np.clip((0.30 - cr) / 0.10, 0, 1)
 
     def disco(u):
         k = max(1, int(round(u * s)))
