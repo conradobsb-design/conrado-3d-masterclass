@@ -44,6 +44,8 @@ import vetor_2511 as V                           # noqa: E402
 import terreo_casaa_2511g as G                   # noqa: E402
 import um_pav_casaa_2511d as DD                  # noqa: E402
 import biblioteca_terreo_casaa_1211 as BT        # noqa: E402
+import um_pav_casaa_2511 as U                    # noqa: E402
+import terreo_casac_2711g as TG                  # noqa: E402
 
 PLANTA = "C_Terreo"
 DZ = json.loads((EP.PROJ / "POE642_Book/checklist/dados/doze_k.json").read_text())[PLANTA]
@@ -253,9 +255,428 @@ def cadeira_q3(img, s=1.0, o=(0.0, 0.0), q=CAD_Q3):
     return _cadeira(img, s, o, q)
 
 
+# ----------------------------------------------------------------------------------------------------------------------
+# R8. Os tracejados das claraboias em cinza claro: no mesmo lugar e no mesmo desenho dos traços de hoje. Em cada px junto
+# à linha (até `meia` unidade do eixo), a fração do traço velho é medida contra o piso em volta (a média dos px longe do
+# traço, sem as paredes, as letras e as peças): a projeção da cor do px na reta piso -> cinza do traço; o px recebe essa
+# fração do cinza claro no lugar do cinza velho (o piso que aparece pela beira do traço fica). O cinza velho de cada
+# retângulo é o do miolo dos traços (128 nos de `terreo_casac_2711f.TRACO`)
+TRACEJADO_CINZA = 172.0                          # o cinza claro dos tracejados da Casa E (19/11)
+CLARA = dict(cinza=128.0, meia=1.1, escuro=22.0)
+# os eixos dos lados de cada retângulo (unidades, medidos na final e no 12K B); `fantasma`: o retângulo claro de um
+# traço antigo apagado, por dentro do da varanda (1 a 2 px na final, mais claro e azulado que o travertino)
+CLARA_VARANDA = dict(ret=(736.1, 255.5, 950.8, 294.6), evitar=[], fantasma=(740.5, 260.5, 946.8, 290.8),
+                     ciscos=[((764.5, 250.5, 766.5, 252.5), (3.0, 0.0))])
+CLARA_CLOSET1 = dict(ret=(950.8, 410.5, 980.0, 488.4), evitar=[])
+CLARA_CLOSET2 = dict(ret=(967.5, 867.8, 1039.5, 898.5), evitar=[])
+# `paredes`: os lados rentes a uma parede (a face dela, `terreo_casac_2711f.CLARA_BHM1/BOX2`): ali a beira da parede
+# confunde a medida, e o traço sai do desenho dele (o eixo e a largura medidos longe da parede, a presença do traço em
+# cada ponto pelo miolo)
+CLARA_BHM1 = dict(ret=(750.9, 327.3, 894.3, 355.1),
+                  evitar=[(853.0, 326.0, 876.2, 361.5), (827.4, 326.0, 831.8, 361.5), (757.5, 326.0, 772.0, 334.0)],
+                  paredes={"t": 326.4, "l": 750.0, "r": 895.2})
+CLARA_BOX2 = dict(ret=(868.4, 907.7, 888.9, 966.6), evitar=[], paredes={"t": 907.1, "r": 889.5, "b": 967.2})
+
+
+def _disco_px(u, s, minimo=1):
+    k = max(minimo, int(round(u * s)))
+    return cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * k + 1, 2 * k + 1))
+
+
+def _dist_ret(X, Y, ret, m):
+    """A distância (unidades) de cada px ao contorno do retângulo (os 4 eixos dos lados, até `m` além das pontas)."""
+    x0, y0, x1, y1 = ret
+    dx = (X > x0 - m) & (X < x1 + m)
+    dy = (Y > y0 - m) & (Y < y1 + m)
+    d = np.full(X.shape, 99.0, np.float32)
+    for v, eixo in ((y0, Y), (y1, Y)):
+        d = np.minimum(d, np.where(dx, np.abs(eixo - v), 99.0))
+    for v, eixo in ((x0, X), (x1, X)):
+        d = np.minimum(d, np.where(dy, np.abs(eixo - v), 99.0))
+    return d
+
+
+def _fantasma(reg, X, Y, s, ret):
+    """O contorno claro e azulado de um traço antigo apagado (1 a 2 px na final; no 12K B não há): se a faixa de 0,6
+    unidade em volta do eixo é mais azulada que o travertino em volta (a mediana), cada lado recebe o travertino de 2
+    unidades para dentro (ao longo dos veios nos lados em pé; a linha de cima, nos deitados), emenda macia."""
+    L = reg.mean(2)
+    az = reg[..., 0] - reg[..., 2]
+    k = max(3, int(round(4 * s)) | 1)
+    azm = cv2.medianBlur(np.clip(az + 128, 0, 255).astype(np.uint8), k).astype(np.float32) - 128
+    d = _dist_ret(X, Y, ret, 0.5)
+    if d.min() > 0.6 or float((az - azm)[d < 0.6].mean()) < 2.5:
+        return reg
+    x0, y0, x1, y1 = ret
+    H, W = L.shape
+    out = reg.copy()
+    for v, eixo, sg in ((y0, Y, 1), (y1, Y, -1), (x0, X, 1), (x1, X, -1)):
+        horiz = eixo is Y
+        perto = (np.abs(eixo - v) < 0.9) & (d < 0.9)
+        if horiz:
+            perto &= (X > x0 - 0.9) & (X < x1 + 0.9)
+        else:
+            perto &= (Y > y0 - 0.9) & (Y < y1 + 0.9)
+        ii, jj = np.nonzero(perto)
+        D = sg * int(round(2.0 * s))
+        si, sj = (ii + D, jj) if horiz else (ii, jj + D)
+        ok = (si >= 0) & (si < H) & (sj >= 0) & (sj < W)
+        out[ii[ok], jj[ok]] = reg[si[ok], sj[ok]]
+    k_ = np.clip((1.0 - d) / 0.3, 0, 1)
+    return reg * (1 - k_[..., None]) + out * k_[..., None]
+
+
+def _clarear(img, s, o, q, c=CLARA, novo=TRACEJADO_CINZA):
+    x0, y0, x1, y1 = q["ret"]
+    m = c["meia"]
+    jan, reg = _reg(img, s, o, (x0 - 4, y0 - 4, x1 + 4, y1 + 4), folga=2)
+    xs, ys = V.coords(jan, s, o)
+    X, Y = np.meshgrid(xs, ys)
+    if q.get("fantasma"):
+        reg = _fantasma(reg, X, Y, s, q["fantasma"])
+    d = _dist_ret(X, Y, q["ret"], m)
+    L = reg.mean(2)
+    ev = V.cob([V.ret(*r) for r in q["evitar"]], jan, s, o) if q["evitar"] else np.zeros(L.shape, np.float32)
+
+    def fracao(cinza):
+        """A fração do traço (sem limite em cima: a beira mais escura do traço no 12K passa de 1) e o piso em volta.
+        As paredes e as letras (o escuro largo, de mais de 0,8 unidade) ficam; a beira escura fina do traço, não."""
+        esc = (L < cinza - c["escuro"]).astype(np.uint8)
+        esc = cv2.morphologyEx(esc, cv2.MORPH_OPEN, _disco_px(0.45, s))
+        escuro = cv2.dilate(esc, _disco_px(0.4, s, 0)) > 0
+        w = ((d > 0.95) & (d < 3.5) & ~escuro & (ev < 0.5)).astype(np.float32)
+        sg = 1.2 * s
+        F = cv2.GaussianBlur(reg * w[..., None], (0, 0), sg) / np.maximum(cv2.GaussianBlur(w, (0, 0), sg), 1e-3)[..., None]
+        dv = cinza - F
+        a = ((reg - F) * dv).sum(2) / np.maximum((dv * dv).sum(2), 100.0)
+        return np.clip(a, 0, None) * ((d < m) & ~escuro & (ev < 0.5)), F
+    a, F = fracao(c["cinza"])
+    nucleo = (a > 0.9) & (a < 1.1)                 # o cinza do miolo dos traços deste retângulo
+    cinza = float(np.clip(np.median(L[nucleo]), 100.0, 140.0)) if nucleo.sum() > 12 * s * s else c["cinza"]
+    if abs(cinza - c["cinza"]) > 1.0:
+        a, F = fracao(cinza)
+    # os caquinhos soltos entre os traços (do 12K: menos de 2,2 unidades ao longo do lado, longe dos cantos) saem: o
+    # piso de 2,4 unidades para dentro do retângulo
+    n, lab, st, _ = cv2.connectedComponentsWithStats((a > 0.4).astype(np.uint8), 8)
+    caco = np.zeros(L.shape, bool)
+    for i in range(1, n):
+        cx, cy = xs[min(st[i, 0] + st[i, 2] // 2, len(xs) - 1)], ys[min(st[i, 1] + st[i, 3] // 2, len(ys) - 1)]
+        comp = max(st[i, 2], st[i, 3]) / s
+        canto = min(abs(cx - x0), abs(cx - x1)) < 3.0 and min(abs(cy - y0), abs(cy - y1)) < 3.0
+        ponta = (min(abs(cx - x0), abs(cx - x1)) < 3.0) or (min(abs(cy - y0), abs(cy - y1)) < 3.0)
+        horiz = min(abs(cy - y0), abs(cy - y1)) < min(abs(cx - x0), abs(cx - x1))
+        perto_ponta = (abs(cx - x0) < 3.0 or abs(cx - x1) < 3.0) if horiz else (abs(cy - y0) < 3.0 or abs(cy - y1) < 3.0)
+        if comp < 2.2 and not canto and not perto_ponta and ponta is not None:
+            caco |= lab == i
+    if caco.any():
+        caco = cv2.dilate(caco.astype(np.uint8), _disco_px(0.5, s)) > 0
+        for horiz in (True, False):
+            dh = np.minimum(np.abs(Y - y0), np.abs(Y - y1)) < np.minimum(np.abs(X - x0), np.abs(X - x1))
+            sel = caco & (dh if horiz else ~dh)
+            if not sel.any():
+                continue
+            ii, jj = np.nonzero(sel)
+            if horiz:
+                sgn = np.where(np.abs(ys[ii] - y0) < np.abs(ys[ii] - y1), 1, -1)
+                si, sj = ii + sgn * int(round(2.4 * s)), jj
+            else:
+                sgn = np.where(np.abs(xs[jj] - x0) < np.abs(xs[jj] - x1), 1, -1)
+                si, sj = ii, jj + sgn * int(round(2.4 * s))
+            ok = (si >= 0) & (si < reg.shape[0]) & (sj >= 0) & (sj < reg.shape[1])
+            reg[ii[ok], jj[ok]] = reg[si[ok], sj[ok]]
+        a[caco] = 0.0
+    # o cinza claro no lugar do velho, na mesma fração; onde o px é mais escuro que o cinza velho (a beira do traço no
+    # 12K), o cinza claro inteiro
+    for lado, face in q.get("paredes", {}).items():
+        a = _lado_modelo(a, X, Y, s, q["ret"], lado, face, m)
+    novo_reg = reg + np.minimum(a, 1.0)[..., None] * (novo - cinza)
+    escuro_t = a > 1.0
+    novo_reg[escuro_t] = novo
+    return _por(img, jan, novo_reg)
+
+
+def _lado_modelo(a, X, Y, s, ret, lado, face, m, larg=(0.5, 1.1), larg_final=0.8):
+    """O traço de um lado rente à parede pelo desenho dele: o eixo e a largura (a mediana dos pontos com traço) e a
+    presença em cada ponto, medidos só nos px longe da face da parede (na final, 1 px, o eixo e a largura são os do
+    desenho); a fração de cada px é a cobertura dele pela faixa do traço vezes a presença ali."""
+    x0, y0, x1, y1 = ret
+    horiz = lado in "tb"
+    c = {"t": y0, "b": y1, "l": x0, "r": x1}[lado]
+    P = Y if horiz else X                          # a coordenada perpendicular ao lado
+    T = X if horiz else Y
+    t0, t1 = (x0, x1) if horiz else (y0, y1)
+    faixa = (np.abs(P - c) < m) & (T > t0 - 0.5) & (T < t1 + 0.5)
+    medir = faixa & (np.abs(P - face) > (0.6 if s < 1.5 else 0.25))
+    eixo = 0 if horiz else 1                       # somar ao longo da perpendicular (as linhas, se o lado é horizontal)
+    am = np.where(medir, np.minimum(a, 1.2), 0.0)
+    soma = am.sum(axis=eixo) / s                   # a largura do traço em cada ponto (unidades)
+    pc = (np.where(medir, P, 0.0) * am).sum(axis=eixo) / np.maximum(am.sum(axis=eixo), 1e-6)
+    com = soma > 0.35
+    if com.sum() < 3:
+        return a
+    if s < 1.5:                                    # na final, 1 px: o eixo e a largura do desenho (`TRACO` de 2711f)
+        w, cm = larg_final, c
+    else:
+        w = float(np.clip(np.median(soma[com]), *larg))
+        cm = float(np.median(pc[com]))
+    pres = np.clip(soma / w, 0, 1)
+    # a cobertura de cada px pela faixa [cm - w/2, cm + w/2] (as bordas do px a +-0,5/s do centro)
+    cob = np.clip(np.minimum(P + 0.5 / s, cm + w / 2) - np.maximum(P - 0.5 / s, cm - w / 2), 0, None) * s
+    novo = cob * (pres[None, :] if horiz else pres[:, None])
+    return np.where(faixa, novo, a)
+
+
+def claraboia_varanda(img, s=1.0, o=(0.0, 0.0), q=CLARA_VARANDA):
+    for r, d in q["ciscos"]:                       # o pontinho cinza junto à parede (o travertino ao lado, nos veios)
+        img = U._copiar(img, s, o, r, d, lados="ltrb", pena=0.6)
+    return _clarear(img, s, o, q)
+
+
+def claraboia_closet1(img, s=1.0, o=(0.0, 0.0), q=CLARA_CLOSET1):
+    return _clarear(img, s, o, q)
+
+
+def claraboia_closet2(img, s=1.0, o=(0.0, 0.0), q=CLARA_CLOSET2):
+    return _clarear(img, s, o, q)
+
+
+def claraboia_bhm1(img, s=1.0, o=(0.0, 0.0), q=CLARA_BHM1):
+    return _clarear(img, s, o, q)
+
+
+def claraboia_box2(img, s=1.0, o=(0.0, 0.0), q=CLARA_BOX2):
+    return _clarear(img, s, o, q)
+
+
+# ----------------------------------------------------------------------------------------------------------------------
+# R8. O X dos jardins de inverno: os traços claros e grossos saem (a faixa de `meia` unidade em volta de cada traço
+# velho recebe a grama de um lado dele, deslocada na perpendicular em px inteiros: a primeira distância, de um lado ou
+# do outro, em que a fonte está fora das duas faixas e das letras; emenda macia na beira da faixa); no lugar, um X só,
+# de canto a canto da grama, tracejado fino em cinza claro (o desenho do X da área de serviço, `terreo_casac_2711i.SERV_X`:
+# 0,6 de largura, traço 6 e vão 4, um traço centrado no meio), só sobre a grama e as plantas, fora do rótulo (a caixa
+# das linhas de texto `letras`, da final e da opção B, na Kalam, com 2 unidades de folga) e da moldura das janelas; na
+# limpeza, só as linhas de texto ficam de fora (os restos do traço velho entre elas saem)
+X_TRACO = dict(cor=(200.0, 200.0, 200.0), larg=0.6, traco=6.0, vao=4.0, meia=1.5, desl=(3.2, 4.4, 5.8, 7.2))
+X_JARDIM1 = dict(sala=(1771.0, 931.5, 2027.5, 1193.5),
+                 velhas=[((1770.5, 929.4), (2027.5, 1192.7)), ((1770.5, 1192.6), (2027.5, 929.2))],
+                 letras=[(1846.0, 992.5, 1963.0, 1005.0), (1868.0, 1005.0, 1936.0, 1021.0)])
+X_JARDIM2 = dict(sala=(1889.5, 818.5, 2025.0, 918.8),
+                 velhas=[((1886.5, 818.5), (2026.5, 919.8)), ((1888.5, 919.5), (2027.5, 818.6))],
+                 letras=[(1926.0, 845.0, 1993.0, 859.5), (1928.0, 860.5, 1993.0, 874.0), (1934.0, 875.0, 1993.0, 890.0)])
+
+
+def _grama(reg, s):
+    """A grama e as plantas do jardim (verde, mesmo o cinza-esverdeado das palmeiras)."""
+    hsv = cv2.cvtColor(np.clip(reg, 0, 255).astype(np.uint8), cv2.COLOR_BGR2HSV)
+    return (hsv[..., 0] >= 22) & (hsv[..., 0] <= 95) & (hsv[..., 1] > 30) & (hsv[..., 2] > 20) & (hsv[..., 2] < 200)
+
+
+def _x_jardim(img, s, o, q, c=X_TRACO):
+    x0, y0, x1, y1 = q["sala"]
+    jan, reg = _reg(img, s, o, (x0 - 3, y0 - 3, x1 + 3, y1 + 3), folga=2)
+    Hh, W = reg.shape[:2]
+    xs, ys = V.coords(jan, s, o)
+    X, Y = np.meshgrid(xs, ys)
+    letras = V.cob([V.ret(*r) for r in q["letras"]], jan, s, o) > 0.01
+    dentro = (X > x0) & (X < x1) & (Y > y0) & (Y < y1)
+    ds = [_dist_reta(X, Y, p0, p1) for p0, p1 in q["velhas"]]
+    faixa = np.min(np.abs(ds), axis=0) < c["meia"]
+    # 1. os traços velhos saem: a grama de um lado, deslocada na perpendicular (px inteiros)
+    alvo = faixa & dentro & ~letras
+    proibido = faixa | letras | ~dentro
+    novo = reg.copy()
+    tem = np.zeros((Hh, W), bool)
+    for (p0, p1), dd in zip(q["velhas"], ds):
+        meu = alvo & (np.abs(dd) < c["meia"]) & ~tem
+        p0, p1 = np.float64(p0), np.float64(p1)
+        t = (p1 - p0) / np.hypot(*(p1 - p0))
+        n = np.array([-t[1], t[0]])
+        for u in c["desl"]:
+            for sg in (1.0, -1.0):
+                DX, DY = int(round(sg * u * n[0] * s)), int(round(sg * u * n[1] * s))
+                ii, jj = np.nonzero(meu)
+                si, sj = ii + DY, jj + DX
+                ok = (si >= 0) & (si < Hh) & (sj >= 0) & (sj < W)
+                ok[ok] &= ~proibido[si[ok], sj[ok]]
+                novo[ii[ok], jj[ok]] = reg[si[ok], sj[ok]]
+                tem[ii[ok], jj[ok]] = True
+                meu[ii[ok], jj[ok]] = False
+    dmin = np.min(np.abs(ds), axis=0)
+    k = np.clip((c["meia"] - dmin) / 0.5, 0, 1) * tem
+    reg = reg * (1 - k[..., None]) + novo * k[..., None]
+    # 2. o X novo, de canto a canto, tracejado fino, só sobre a grama (longe das letras e das molduras)
+    e = max(1, int(round(0.6 * s)))
+    pode = cv2.erode((_grama(reg, s) & dentro & ~letras).astype(np.uint8), np.ones((2 * e + 1,) * 2, np.uint8))
+    xs_l = [r[0] for r in q["letras"]] + [r[2] for r in q["letras"]]
+    ys_l = [r[1] for r in q["letras"]] + [r[3] for r in q["letras"]]
+    rot = (X > min(xs_l) - 2.0) & (X < max(xs_l) + 2.0) & (Y > min(ys_l) - 2.0) & (Y < max(ys_l) + 2.0)
+    pode = pode.astype(np.float32) * ~rot
+    polys = []
+    for p0, p1 in (((x0, y0), (x1, y1)), ((x1, y0), (x0, y1))):
+        p0, p1 = np.float64(p0), np.float64(p1)
+        comp = np.hypot(*(p1 - p0))
+        t = (p1 - p0) / comp
+        per = c["traco"] + c["vao"]
+        t0 = (comp / 2 - c["traco"] / 2) % per - per          # um traço centrado no meio do X
+        while t0 < comp:
+            a_, b_ = max(t0, 0.0), min(t0 + c["traco"], comp)
+            if b_ > a_:
+                polys.append(V.seg(tuple(p0 + t * a_), tuple(p0 + t * b_), c["larg"]))
+            t0 += per
+    a = np.clip(V.cob(polys, jan, s, o), 0, 1) * pode
+    reg = reg * (1 - a[..., None]) + np.float32(c["cor"]) * a[..., None]
+    return _por(img, jan, reg)
+
+
+def _dist_reta(X, Y, p0, p1):
+    p0, p1 = np.float64(p0), np.float64(p1)
+    d = (p1 - p0) / np.hypot(*(p1 - p0))
+    return (X - p0[0]) * (-d[1]) + (Y - p0[1]) * d[0]
+
+
+def x_jardim1(img, s=1.0, o=(0.0, 0.0), q=X_JARDIM1):
+    return _x_jardim(img, s, o, q)
+
+
+def x_jardim2(img, s=1.0, o=(0.0, 0.0), q=X_JARDIM2):
+    return _x_jardim(img, s, o, q)
+
+
+# ----------------------------------------------------------------------------------------------------------------------
+# Item 24 (obs.): as manchinhas escuras (as "bitucas") no piso da garagem junto à parede da direita: o concreto marrom de
+# volta (`terreo_casac_2711g._mancha`: o tom de fundo do entorno preenchido para dentro e a textura fina do concreto
+# limpo ao lado; sem retângulo mais claro ou mais escuro). A de baixo, junto à parede, com o concreto logo acima, copiado
+# (o tom de fundo preenchido puxaria o cinza da parede; a sombra dela, que depende de x, continua)
+GARAGEM = dict(manchas=[((3244.5, 353.5, 3256.5, 373.0), (-14.0, 0.0))],
+               parede=[((3261.0, 380.5, 3266.8, 388.0), (0.0, -10.0))])
+
+
+def manchas_garagem(img, s=1.0, o=(0.0, 0.0), q=GARAGEM):
+    for r, d in q["manchas"]:
+        img = TG._mancha(img, s, o, [(r, "ltrb")], d, sig=1.0)
+    for r, d in q["parede"]:                       # junto à parede: o concreto logo acima, com a sombra dela
+        img = TG._desloc(img, s, o, [(r, "ltb")], d)
+    return img
+
+
+# ----------------------------------------------------------------------------------------------------------------------
+# Item 28 (obs.): o BH SERVIÇO. Em volta da bacia (o piso de 2664 a 2700,6 x 556 a 599,6, entre a bancada e o vidro do
+# box) o granito estava ~10% mais escuro, num retângulo: cada coluna volta ao tom da mesma coluna logo abaixo do vidro
+# (o piso do box, com a mesma sombra da parede da direita), na proporção que o piso aberto da esquerda tem entre as duas
+# faixas; o ganho alisado ao longo da coluna e com a passagem macia para a esquerda; só o granito muda (a louça, o
+# contorno dela, a bancada, o vidro e o rótulo ficam). Os pontinhos brancos ao longo da parede da esquerda (até 4
+# unidades da face dela, fora da folha de correr, do vidro e da caixa do rótulo `rotulo`: na opção B o "A:" da Kalam
+# começa junto à parede) recebem a mediana do granito em volta
+BH_SERV = dict(zona=(2664.0, 556.4, 2700.6, 599.6), ref=(608.0, 626.0), esq=(2636.0, 2660.0), passagem=4.0,
+               ganho_max=1.16, faixa=(2626.9, 2631.0), linhas=[(511.6, 599.5), (606.6, 663.4)],
+               rotulo=(2625.0, 562.0, 2668.0, 598.0))
+
+
+def _granito(reg):
+    b, r = reg[..., 0], reg[..., 2]
+    L = reg.mean(2)
+    return (L > 84) & (L < 175) & (r - b > 12)
+
+
+def bh_servico(img, s=1.0, o=(0.0, 0.0), q=BH_SERV):
+    x0, y0, x1, y1 = q["zona"]
+    r0, r1 = q["ref"]
+    e0, e1 = q["esq"]
+    jan, reg = _reg(img, s, o, (e0 - 12, y0 - 2, x1 + 1, r1 + 2), folga=2)
+    xs, ys = V.coords(jan, s, o)
+    L = reg.mean(2)
+    gr = _granito(reg)
+    louca = cv2.dilate((L > 180).astype(np.uint8), _disco_px(0.8, s)) > 0
+    pode = gr & ~louca
+    zl = (ys > y0) & (ys < y1)
+    rl = (ys > r0) & (ys < r1)
+
+    def mediana_col(sel_l):
+        """A mediana do granito de cada coluna nas linhas `sel_l` (nan onde a coluna não tem granito)."""
+        sub = np.ma.masked_array(L[sel_l], ~pode[sel_l])
+        return np.ma.median(sub, axis=0).filled(np.nan)
+    zona_c, ref_c = mediana_col(zl), mediana_col(rl)
+    esq = (xs > e0) & (xs < e1)
+    prop = float(np.nanmedian(ref_c[esq] / zona_c[esq]))    # o piso aberto: a faixa de baixo / a de cima
+    g = ref_c / np.maximum(zona_c, 1.0) / prop
+    g = np.where(np.isfinite(g), g, 1.0)
+    k = max(3, int(round(6 * s)) | 1)
+    g = ndimage.median_filter(g, size=k, mode="nearest")
+    g = cv2.GaussianBlur(g.reshape(1, -1).astype(np.float32), (0, 0), 1.5 * s).ravel()
+    g = np.clip(g, 1.0, q["ganho_max"])
+    rampa = np.clip((xs - x0) / q["passagem"], 0, 1) * (xs < x1)
+    g = 1 + (g - 1) * rampa
+    G = np.where(zl[:, None] & pode, g[None, :], 1.0).astype(np.float32)
+    G = np.where(zl[:, None], cv2.GaussianBlur(G, (0, 0), 0.4 * s), 1.0)
+    reg = reg * np.where(pode, G, 1.0)[..., None]
+    img = _por(img, jan, reg)
+    # os pontinhos brancos junto à parede da esquerda
+    fx0, fx1 = q["faixa"]
+    for a, b in q["linhas"]:
+        jan, reg = _reg(img, s, o, (fx0 - 3, a - 3, fx1 + 4, b + 3), folga=1)
+        xs, ys = V.coords(jan, s, o)
+        L = reg.mean(2)
+        kk = max(3, int(round(5 * s)) | 1)
+        med = np.stack([cv2.medianBlur(np.clip(reg[..., c], 0, 255).astype(np.uint8), kk) for c in range(3)], -1)
+        dentro = ((xs > fx0) & (xs < fx1))[None, :] & ((ys > a) & (ys < b))[:, None]
+        dentro &= V.cob([V.ret(*q["rotulo"])], jan, s, o) < 0.01
+        m = dentro & ((L - med.astype(np.float32).mean(2)) > 12)
+        m = cv2.dilate(m.astype(np.uint8), _disco_px(0.4, s, 0)) > 0
+        m &= dentro
+        reg[m] = med[m]
+        img = _por(img, jan, reg)
+    return img
+
+
+# ----------------------------------------------------------------------------------------------------------------------
+# Item 32 (obs.): o encontro do QUARTO 3 com o QUARTO 2 na faixa das portas de correr para a VARANDA. O desenho das outras
+# pontas da faixa (x 1250 do quarto 3, x 1625 do quarto 2 e o encontro do BH 1 com o quarto 1 de
+# `terreo_casac_2711g.folha_bh1_q1`): a faixa (a folha de brise, o vidro) acaba num filete cinza-claro (o marco), a folha
+# emoldurada (o vidro claro com o contorno preto fino) encosta na parede e a parede segue em cinza escuro de borda reta
+# até a cortina. No encontro, o lado do quarto 2 já está assim; o do quarto 3 tinha os blocos brancos e cinza dos
+# caixilhos velhos no lugar do marco e da folha, e o pilar entre os quartos tinha restos claros por dentro. O pilar (a
+# parede de baixo, 1435 a 1443) volta inteiro ao cinza da parede, de 318 (o topo da faixa) a 341 (a cortina); o lado do
+# quarto 3 recebe o do quarto 2 espelhado no eixo do pilar (o marco e a folha emoldurada), linha a linha, em px inteiros;
+# acima do topo da faixa (318), o travertino da varanda (no 12K B as folhas subiam nele); a cortina e o piso dos dois
+# lados ficam
+ENCONTRO = dict(pilar=(1435.0, 318.0, 1443.0, 341.0), eixo=1439.0, espelho=(1428.0, 317.0, 1435.0, 341.0),
+                amostra=(1436.0, 342.0, 1442.0, 352.0), travertino=((1428.0, 311.0, 1450.0, 318.0), (0.0, -7.0)),
+                folhas=[(1431.4, 318.0, 1435.0, 318.6), (1443.0, 318.0, 1446.6, 318.6)], perfil=(34.0, 34.0, 36.0))
+
+
+def encontro_q3q2(img, s=1.0, o=(0.0, 0.0), q=ENCONTRO):
+    x0, y0, x1, y1 = q["espelho"]
+    jan, reg = _reg(img, s, o, (x0 - 2, y0 - 2, 2 * q["eixo"] - x0 + 2, y1 + 2), folga=2)
+    X0 = jan[0]
+    xs, ys = V.coords(jan, s, o)
+    ex = (q["eixo"] - o[0]) * s - X0               # o eixo em px da janela (borda)
+    fonte = np.clip(np.round(2 * ex - (np.arange(reg.shape[1]) + 0.5) - 0.5).astype(int), 0, reg.shape[1] - 1)
+    espelhado = reg[:, fonte]
+    a = V.cob([V.ret(*q["espelho"])], jan, s, o)[..., None]
+    reg = reg * (1 - a) + espelhado * a
+    ja, ra = _reg(img, s, o, q["amostra"], folga=0)
+    cor = np.median(ra.reshape(-1, 3), axis=0)
+    ap = V.cob([V.ret(*q["pilar"])], jan, s, o)[..., None]
+    reg = reg * (1 - ap) + cor[None, None] * ap
+    img = _por(img, jan, reg)
+    # acima da faixa, só o travertino da varanda (no 12K B as folhas emolduradas subiam 1,5 unidade nele)
+    r, d = q["travertino"]
+    img = TG._desloc(img, s, o, [(r, "tlr")], d)
+    # o contorno de cima das folhas emolduradas, no topo da faixa (o preto fino dos perfis, `terreo_casac_2611e.PERFIL`)
+    jan, reg = _reg(img, s, o, (q["folhas"][0][0], 317.0, q["folhas"][-1][2], 320.0), folga=1)
+    a = V.cob([V.ret(*f) for f in q["folhas"]], jan, s, o)[..., None]
+    reg = reg * (1 - a) + np.float32(q["perfil"]) * a
+    return _por(img, jan, reg)
+
+
 # o retângulo de registro de cada correção no 12K (a janela que se mexe pode ser maior)
 ITENS = {"cadeira_escritorio": (2600.0, 960.0, 2800.0, 1170.0), "cadeira_master": (1100.0, 560.0, 1240.0, 740.0),
-         "cadeira_q1": (2030.0, 520.0, 2170.0, 670.0), "cadeira_q3": (1270.0, 470.0, 1440.0, 575.0)}
+         "cadeira_q1": (2030.0, 520.0, 2170.0, 670.0), "cadeira_q3": (1270.0, 470.0, 1440.0, 575.0),
+         "claraboia_varanda": (700.0, 230.0, 990.0, 320.0), "claraboia_closet1": (900.0, 380.0, 1030.0, 520.0),
+         "claraboia_closet2": (930.0, 840.0, 1080.0, 930.0), "claraboia_bhm1": (735.0, 300.0, 910.0, 400.0),
+         "claraboia_box2": (800.0, 880.0, 910.0, 990.0), "x_jardim1": (1740.0, 900.0, 2060.0, 1225.0),
+         "x_jardim2": (1860.0, 790.0, 2055.0, 945.0), "manchas_garagem": (3180.0, 320.0, 3300.0, 420.0),
+         "bh_servico": (2590.0, 480.0, 2730.0, 700.0), "encontro_q3q2": (1380.0, 280.0, 1500.0, 380.0)}
 JANELA = {}
 
 
