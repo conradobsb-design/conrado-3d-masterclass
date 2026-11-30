@@ -4,7 +4,7 @@ Todos os pedidos da conversa para a Casa C Térreo (127 itens, na ordem em que f
 
 Situação: **FEITO** (com a leva que corrigiu, quando foi corrigido depois da conferência), **EM ANDAMENTO** (já na próxima leva), **A CONFIRMAR** (depende de uma resposta), — (não é um pedido de desenho: aprovação, pergunta, processo).
 
-Atualizada em 30/11, com as levas 2711e a 2711i aplicadas na final, na prancha e nos 12K A e B.
+Atualizada em 30/11, com as levas 2711e a 2711i aplicadas (entrega aprovada pelo usuário) na final, na prancha e nos 12K A e B.
 
 ## Pedidos
 
@@ -144,7 +144,7 @@ Atualizada em 30/11, com as levas 2711e a 2711i aplicadas na final, na prancha e
 |---|---|---|---|
 | R1 | FEITO (2711i) | portas quina a quina, sem flutuar, sem batente | Porta cozinha/serviço sem o "T", o toco e os bits prateados. |
 | R2 | FEITO | sem arco de porta | Não há arco em nenhuma porta, inclusive nas pivotantes do hall e da sala de almoço. |
-| R3 | **A CONFIRMAR** | soleiras de travertino escuro, sem passar sobre a parede | soleira da porta principal feita (2711e). As soleiras do serviço (descoberta, BH serviço, quarto/BH externo) estão claras, no tom da bancada, como aceito em 26/11; passam ao travertino escuro se preferir |
+| R3 | FEITO (2711e; aprovado em 30/11) | soleiras de travertino escuro, sem passar sobre a parede | Soleira da porta principal num tom só (2711e); as soleiras do serviço (descoberta, BH serviço, quarto e BH externo) ficam claras, no tom da bancada, como aprovado pelo usuário em 26/11 e 30/11. |
 | R4 | FEITO (2711i) | só contorno preto fino nas folhas, vidro claro | Vão leste da gourmet e vão da sala de almoço no padrão das janelas. |
 | R5 | FEITO | box de vidro claro, sem esquadria preta | Os boxes dos BH 1, 2, 3, master 1, master 2 e serviço estão em vidro claro, fino e sem moldura preta. Resta o pedaço de perfil antigo no BH master 1 (ver 099-4 e R19). |
 | R6 | FEITO | portas dos quartos (vidro + folhas ripadas de madeira) | Nos quartos 1, 2 e 3 e na suíte master estão as folhas de madeira ripada por fora, as de vidro e a cortina, com as folhas se encontrando. |
@@ -164,4 +164,4 @@ Atualizada em 30/11, com as levas 2711e a 2711i aplicadas na final, na prancha e
 ## Contagem
 
 - pedidos: — 6 · FEITO 118 · EM ANDAMENTO 3
-- regras: FEITO 15 · A CONFIRMAR 1 · EM ANDAMENTO 2
+- regras: FEITO 16 · EM ANDAMENTO 2
