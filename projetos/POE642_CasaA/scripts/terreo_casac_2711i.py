@@ -7,6 +7,18 @@ A conferência (`conf_ct/resultado_086-127.md`) achou estes restos; cada funçã
   em volta do sofá (até 8 unidades da beira) é refeito: fora do tapete, o travertino (a trama do próprio piso, por
   quilting, na luz do piso em volta); dentro do tapete, o próprio tapete ao lado. Por cima, a sombra curta e macia das
   peças (`BT.SOMBRAS["movel"]`, a mesma dos outros sofás) e a beira do sofá de novo, nítida (o PNG na mesma pose).
+- **vao_almoco** (item 100, R4): o vão de baixo entre a sala de almoço e a garagem no padrão das janelas da casa.
+- **tapete_sofa2** (item 109): a barra do tapete do estar da esquerda chega ao sofá de 2 lugares, sem o dente.
+- **bancada_gourmet** (item 110, R19-d): sai a faixa com os 2 pedacinhos prateados na ponta da bancada de trás.
+- **aneis_tv** e **aneis_estar** (item 115, R23-d): saem os anéis claros em volta das mesinhas redondas de nogueira.
+- **poltronas_sombra** (item 119, R23-b): sai o bloco cinza de bordas retas à esquerda das poltronas greige.
+- **pano_vidro** (item 121, R19-c): saem os perfis claros e prateados dentro dos tocos nas pontas do pano de vidro.
+- **gourmet_leste** (R4, R19-b e c): o vão leste da gourmet no padrão das janelas; sai a linha clara da face leste.
+- **x_servico** (R8): um X só, de canto a canto, tracejado fino em cinza claro, na área de serviço descoberta.
+- **porta_servico** (R1, R19-g): a porta de correr da cozinha para o serviço sem o "T", o toco e os bits prateados.
+- **cama_servico** (item 105, R23-f): sai o calombo branco fora da cama do quarto de serviço.
+
+O detalhe de cada uma está no comentário junto dela.
 
 Final, prancha e 12K A e B (pelo registro local).
 
@@ -353,10 +365,13 @@ def poltronas_sombra(img, s=1.0, o=(0.0, 0.0), q=POLTRONAS_G):
 #    os traços brancos grossos e o rastro escuro borrado ao longo deles saem (o piso ao lado, na mesma linha, ou na mesma
 #    coluna junto às paredes de lado); no lugar, um X só, de canto a canto do piso, tracejado fino em cinza claro, só
 #    sobre o piso (fora do rótulo, das janelas e das paredes)
-SERV_X = dict(sala=(2473.8, 66.3, 2706.0, 247.3), velhas=[((2474.0, 65.76), (2706.0, 244.27)),
-                                                          ((2474.0, 243.85), (2706.0, 65.52))], meia=5.2,
+SERV_X = dict(sala=(2475.0, 67.2, 2705.4, 244.8), velhas=[((2474.0, 65.76), (2706.0, 244.27)),
+                                                          ((2474.0, 243.85), (2706.0, 65.52))], meia=6.4,
               rotulo=(2555.0, 155.0, 2631.0, 201.0), janelas=(2473.8, 101.7, 2706.0, 105.6),
-              pecas=[], desl=(12.0, 15.5, 19.0),
+              pecas=[(2473.8, 113.2, 2521.4, 117.3), (2658.0, 113.4, 2706.0, 117.3), (2519.0, 107.3, 2522.4, 110.8),
+                     (2656.5, 107.6, 2660.8, 111.6)], friso=(100.15, 101.75),
+              faixa_janela=(99.4, 112.4), desl=(6.0, 8.0, 10.0, 12.0, 14.0),
+              fontes=((2535.0, 70.0, 2610.0, 96.0), (2560.0, 214.0, 2610.0, 240.0)), y_fonte=150.0,
               cor=(200.0, 200.0, 200.0), larg=0.6, traco=6.0, vao=4.0)
 
 
@@ -374,46 +389,71 @@ def x_servico(img, s=1.0, o=(0.0, 0.0), q=SERV_X):
     xs, ys = V.coords(jan, s, o)
     X, Y = np.meshgrid(xs, ys)
 
-    def fora(Xa, Ya, folga=0.0):
-        """Os pontos que não se mexem nem servem de fonte: fora da sala, as janelas, o rótulo e as peças."""
-        f = (Xa < x0 + 0.15) | (Xa > x1 - 0.15) | (Ya < y0 + 0.15) | (Ya > y1 - 0.15)
+    def fora(Xa, Ya, folga=0.0, parede=0.0):
+        """Os pontos que não se mexem nem servem de fonte: além da beira do piso, as janelas, o rótulo e as peças."""
+        f = (Xa < x0 + parede) | (Xa > x1 - parede) | (Ya < y0 + parede) | (Ya > y1 - parede)
         for a, b, c, d in [q["janelas"], q["rotulo"]] + list(q["pecas"]):
             f |= (Xa > a - folga) & (Xa < c + folga) & (Ya > b - folga) & (Ya < d + folga)
         return f
 
-    def faixa(Xa, Ya, m):
-        return np.min([np.abs(_dist_reta(Xa, Ya, p0, p1)) for p0, p1 in q["velhas"]], axis=0) < m
+    def dist(Xa, Ya):
+        return np.min([np.abs(_dist_reta(Xa, Ya, p0, p1)) for p0, p1 in q["velhas"]], axis=0)
 
-    alvo = faixa(X, Y, q["meia"]) & ~fora(X, Y)
-    # a fonte, px a px: na mesma linha (junto às paredes de lado, na mesma coluna), fora das faixas e do que fica
-    junto = (X < x0 + 3.0) | (X > x1 - 3.0)
-    ordem = []
-    for dd in q["desl"]:
-        ordem += [(dd, 0.0), (-dd, 0.0)]
-    vert = []
-    for dd in q["desl"]:
-        vert += [(0.0, dd), (0.0, -dd)]
+    dmin = dist(X, Y)
+    L = reg.mean(2)
+    fj0, fj1 = q["faixa_janela"]
+    nj = (Y > fj0) & (Y < fj1)
+    # 1. a faixa dos traços velhos (o traço e o rastro escuro dos dois lados): a trama do piso (quilting) na luz do
+    #    piso em volta (até a beira das paredes, com a sombra delas)
+    alvo = (dmin < q["meia"]) & ~fora(X, Y) & ~nj
+    T1 = G._quilt(img, s, o, q["fontes"][0], Hh, W, semente=8)
+    T2 = G._quilt(img, s, o, q["fontes"][1], Hh, W, semente=9)
+    wy = np.clip((Y - q["y_fonte"]) / 8.0 + 0.5, 0, 1)[..., None]
+    TT = T1 * (1 - wy) + T2 * wy
+    ok = (dmin > q["meia"] + 0.3) & (dmin < q["meia"] + 6.0) & ~fora(X, Y, 0.4) & ~nj & (L < 175) & (L > 50)
+    novo = TT * _luz(reg, TT, ok, s, sig=2.0, tol=0.12)[..., None]
+    a, b, c, d = q["rotulo"]
+    dr = np.maximum(np.maximum(a - X, X - c), np.maximum(b - Y, Y - d))
+    dj = np.maximum(fj0 - Y, Y - fj1)               # a beira da faixa das janelas, macia
+    k = np.clip((q["meia"] - dmin) / 1.0, 0, 1) * alvo * np.clip(dr / 1.2, 0, 1) * np.clip(dj / 1.5, 0, 1)
+    reg = reg * (1 - k[..., None]) + novo * k[..., None]
+    # 2. o que sobra dos traços velhos claros junto às janelas (no piso de cima e na sombra de baixo; no friso claro
+    #    da janela o traço claro não aparece): o piso da mesma linha, ao lado; na beira das paredes (os cantos), o que
+    #    está em volta (inpintado)
+    L = reg.mean(2)
+    jl = (Y > q["janelas"][1]) & (Y < q["janelas"][3])
+    fr = (Y > q["friso"][0]) & (Y < q["friso"][1])
+    sombra_j = (Y > q["janelas"][3]) & (Y < fj1 + 1.5)
+    claro = (dmin < 2.6) & (L > np.where(sombra_j, 112, 140)) & ((reg[..., 2] - reg[..., 0]) < 45)
+    claro &= ~fora(X, Y, 0.0, -1.4)
+    e_ = max(1, int(round(0.5 * s)))
+    claro = cv2.dilate(claro.astype(np.uint8), np.ones((2 * e_ + 1,) * 2, np.uint8)) > 0
+    junto_j = claro & (nj | sombra_j) & ~jl & ~fr & ~fora(X, Y)
     mx = np.full((Hh, W), -1.0, np.float32)
     my = np.full((Hh, W), -1.0, np.float32)
-    for grupo, quem in ((vert, alvo & junto), (ordem, alvo & ~junto), (vert + ordem, alvo)):
-        livre = quem & (mx < 0)
-        for dx, dy in grupo:
-            Xs, Ys = X + dx, Y + dy
-            ok = livre & ~faixa(Xs, Ys, q["meia"] + 0.6) & ~fora(Xs, Ys, 0.4)
-            mx[ok] = ((Xs[ok] - o[0]) * s - X0 - 0.5)
-            my[ok] = ((Ys[ok] - o[1]) * s - Y0 - 0.5)
+    livre = junto_j.copy()
+    for dd in (3.5, 5.0, 7.0, 9.0):
+        for sg in (1.0, -1.0):
+            Xs = X + sg * dd
+            u = ((Xs - o[0]) * s - X0 - 0.5).astype(np.float32)
+            ui = np.clip(np.round(u).astype(int), 0, W - 1)
+            Ls = L[np.arange(Hh)[:, None], ui]
+            ok = livre & ~claro[np.arange(Hh)[:, None], ui] & (Ls < 150) & (Ls > 45) & ~fora(Xs, Y, 0.3)
+            mx[ok], my[ok] = u[ok], ((Y[ok] - o[1]) * s - Y0 - 0.5)
             livre &= ~ok
-    tem = (mx >= 0).astype(np.float32)
-    fonte = cv2.remap(reg, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
-    dmin = np.min([np.abs(_dist_reta(X, Y, p0, p1)) for p0, p1 in q["velhas"]], axis=0)
-    k = np.clip((q["meia"] - dmin) / 1.2, 0, 1) * tem * ~fora(X, Y)
-    reg = reg * (1 - k[..., None]) + fonte * k[..., None]
+    tem = mx >= 0
+    lado = cv2.remap(reg, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+    reg[tem] = lado[tem]
+    canto = (claro & fora(X, Y, 0.0, 0.0) & ~jl).astype(np.uint8)
+    if canto.any():
+        u8 = np.clip(np.round(reg), 0, 255).astype(np.uint8)
+        reg = cv2.inpaint(u8, canto, max(3, int(round(1.2 * s))), cv2.INPAINT_TELEA).astype(np.float32)
     # o X novo, de canto a canto, só sobre o piso (o marrom), longe das peças, das letras e das paredes
-    b, g, r_ = reg[..., 0], reg[..., 1], reg[..., 2]
+    b, r_ = reg[..., 0], reg[..., 2]
     L = reg.mean(2)
     piso = ((r_ - b > 18) & (L > 60) & (L < 190)).astype(np.uint8)
     e = max(1, int(round(0.6 * s)))
-    piso = cv2.erode(piso, np.ones((2 * e + 1,) * 2, np.uint8)).astype(np.float32) * ~fora(X, Y, 1.5)
+    piso = cv2.erode(piso, np.ones((2 * e + 1,) * 2, np.uint8)).astype(np.float32) * ~fora(X, Y, 2.0)
     polys = []
     for p0, p1 in (((x0, y0), (x1, y1)), ((x1, y0), (x0, y1))):
         p0, p1 = np.float64(p0), np.float64(p1)
@@ -431,14 +471,69 @@ def x_servico(img, s=1.0, o=(0.0, 0.0), q=SERV_X):
     return _por(img, jan, reg)
 
 
-def _perfil_v(img, s, o, alvo, amostra_y):
+# ----------------------------------------------------------------------------------------------------------------------
+# 10. A porta de correr entre a cozinha e a área de serviço (R1: "portas quina a quina, sem flutuar, sem batente"): a
+#     folha (a do PDF, 2473,7 a 2476,1 x 348 a 419,6, no perfil claro com o contorno preto fino) fica; saem os batentes
+#     (o braço em "T" sobre a ponta da parede de baixo e a barra clara na ponta da parede de cima, com a aba para o
+#     serviço), o toco cinza claro da parede de baixo e os bits prateados no pé da folha: as pontas das paredes no
+#     cinza delas (o perfil transversal da própria parede), retas, e o piso ao lado
+PORTA_SERV = dict(paredes=[((2463.6, 370.34, 2473.14, 442.0), (452.0, 490.0), ""),
+                           ((2463.6, 291.0, 2474.9, 298.69), (266.0, 288.0), "t")],
+                  copias=[((2461.4, 366.4, 2473.14, 370.34), (0.0, -6.5), "lt"),
+                          ((2473.2, 419.9, 2481.4, 427.4), (0.0, 8.5), "rb"),
+                          ((2474.9, 293.0, 2481.6, 298.9), (0.0, -6.0), "rt"),
+                          ((2462.8, 298.69, 2481.6, 302.2), (0.0, 5.5), "lrb")],
+                  contorno=(2473.12, 367.4, 2473.66, 370.8))
+
+
+def porta_servico(img, s=1.0, o=(0.0, 0.0), q=PORTA_SERV):
+    for r, d, lados in q["copias"]:
+        img = U._copiar(img, s, o, r, d, lados=lados, pena=0.6)
+    for alvo, amostra, lados in q["paredes"]:
+        img = _perfil_v(img, s, o, alvo, amostra, lados, pena=1.5)
+    # o contorno preto da folha, inteiro junto à ponta da parede (onde o braço do "T" encostava)
+    jan, reg = _reg(img, s, o, q["contorno"], folga=1)
+    a = V.cob([V.ret(*q["contorno"])], jan, s, o)[..., None]
+    reg = reg * (1 - a) + np.float32(JE.PERFIL) * a
+    return _por(img, jan, reg)
+
+
+# ----------------------------------------------------------------------------------------------------------------------
+# 11. A cama do quarto de serviço (item 105 e R23-f): um calombo branco saía fora do contorno da cama, na beira de cima
+#     (2580 a 2591 x 602,3 a 604,7): os px claros dele, acima da beira reta da cama, recebem o piso marrom de cada
+#     linha (o de um lado ao outro do calombo, com a sombra rente da cama)
+CAMA_SERV = dict(zona=(2579.0, 601.4, 2592.0, 604.62))
+
+
+def cama_servico(img, s=1.0, o=(0.0, 0.0), q=CAMA_SERV):
+    x0, y0, x1, y1 = q["zona"]
+    jan, reg = _reg(img, s, o, (x0 - 4, y0 - 4, x1 + 4, y1 + 2), folga=2)
+    xs, ys = V.coords(jan, s, o)
+    X, Y = np.meshgrid(xs, ys)
+    dentro = (X > x0) & (X < x1) & (Y > y0) & (Y < y1)
+    m = (dentro & (reg.mean(2) > 152)).astype(np.uint8)
+    e_ = max(1, int(round(0.4 * s)))
+    m = (cv2.dilate(m, np.ones((2 * e_ + 1,) * 2, np.uint8)) & dentro.astype(np.uint8)) > 0
+    out = reg.copy()
+    for i in np.nonzero(m.any(1))[0]:
+        js = np.nonzero(m[i])[0]
+        a, b = max(js.min() - 1, 0), min(js.max() + 1, reg.shape[1] - 1)
+        ca, cb = reg[i, max(a - 2, 0):a + 1].mean(0), reg[i, b:b + 3].mean(0)
+        w = ((np.arange(a, b + 1) - a) / max(b - a, 1))[:, None]
+        out[i, a:b + 1] = ca * (1 - w) + cb * w
+    k = cv2.GaussianBlur(m.astype(np.float32), (0, 0), 0.25 * s)[..., None]
+    return _por(img, jan, reg * (1 - k) + out * k)
+
+
+def _perfil_v(img, s, o, alvo, amostra_y, lados="", pena=1.0):
     """O trecho `alvo` (x0, y0, x1, y1) de uma parede em pé recebe, linha a linha, o perfil transversal mediano das
-    linhas `amostra_y` (ya0, ya1) da mesma parede: o mesmo cinza e a mesma beira macia nas faces."""
+    linhas `amostra_y` (ya0, ya1) da mesma parede: o mesmo cinza e a mesma beira macia nas faces (emenda suave nos
+    `lados` pedidos)."""
     x0, y0, x1, y1 = alvo
     jan, reg = _reg(img, s, o, alvo, folga=1)
     ja, ra = _reg(img, s, o, (x0, amostra_y[0], x1, amostra_y[1]), folga=1)
     perfil = np.median(ra, axis=0)
-    a = V.cob([V.ret(*alvo)], jan, s, o)[..., None]
+    a = (_pena_ret(jan, s, o, alvo, lados, pena) if lados else V.cob([V.ret(*alvo)], jan, s, o))[..., None]
     reg = reg * (1 - a) + perfil[None] * a
     return _por(img, jan, reg)
 
@@ -509,7 +604,8 @@ ITENS = {"sofa_curvo": (2150.0, 1430.0, 2400.0, 1625.0), "vao_almoco": (2620.0, 
          "gourmet_leste": (1560.0, 900.0, 1700.0, 1215.0), "pano_vidro": (1600.0, 1170.0, 1680.0, 1650.0), "tapete_sofa2": (1940.0, 1360.0, 2060.0, 1560.0),
          "bancada_gourmet": (1450.0, 900.0, 1640.0, 1060.0), "aneis_tv": (1240.0, 695.0, 1620.0, 905.0),
          "aneis_estar": (2090.0, 1320.0, 2385.0, 1595.0), "poltronas_sombra": (2140.0, 1295.0, 2300.0, 1380.0),
-         "x_servico": (2440.0, 70.0, 2730.0, 270.0)}
+         "x_servico": (2440.0, 70.0, 2730.0, 270.0), "porta_servico": (2400.0, 250.0, 2540.0, 500.0),
+         "cama_servico": (2500.0, 540.0, 2680.0, 700.0)}
 JANELA = {"sofa_curvo": (2140.0, 1528.0, 2318.0, 1619.0), "x_servico": (2465.0, 58.0, 2715.0, 256.0)}
 
 

@@ -5702,3 +5702,34 @@ mostra. Pela decisão do usuário ("sem arcos"), nenhuma porta leva arco, em nen
   largura (a espessura da parede).
 
 Final, prancha e 12K A e B.
+
+### Casa C Térreo, 27/11 (6) a (9): a conferência item a item dos 127 pedidos no 12K B (`terreo_casac_2711f.py` a `terreo_casac_2711i.py`)
+
+O usuário (27/11): "você não está empilhando e evoluindo com as mudanças que eu proponho? a cada abertura vejo o que eu
+já te pedi e não alterou" e "eu sempre baixo a ultima versão gerada aqui". Todos os pedidos da conversa inteira foram
+reunidos numa lista mestra (a Casa C Térreo tem 127, mais as regras gerais) e cada um foi conferido no último 12K B
+entregue. O que estava não feito ou pela metade foi corrigido nestas quatro levas, sempre na final, na prancha e nos
+12K A e B (o 12K pelo registro local de cada trecho), em cima da versão entregue, sem refazer nada do zero. A lista
+conferida, item a item, fica em `projetos/POE642_Book/checklist/POE642_CasaC_Terreo_checklist.md` e é atualizada a cada
+rodada.
+
+- **2711f (não feitos)**: o tracejado da divisa do lote saiu das bordas esquerda, direita e de cima (item 23, "REMOVA
+  ESSE TRACEJADO EM VOLTA DA PLANTA"); a porta do lavabo de novo no tom escuro de ponta a ponta (item 74); a folha
+  pivotante do hall num material só, o vidro, de fora a fora (item 21); as claraboias do BH master 1 e do box do BH
+  master 2 de novo só com o retângulo tracejado cinza fino e o resto piso (itens 3, 19 e 45).
+- **2711g (restos e sujeiras)**: restos da cama antiga junto às cabeceiras novas (quartos 1, 2, 3 e externo; itens 34 e
+  50), a porta de correr do corredor (item 55), o batente antigo da janela do escritório (item 81), manchas do piso do
+  serviço (item 83), os pontinhos e riscos entre a cozinha e o serviço (item 84), as manchas pretas junto ao vidro da
+  piscina (item 13) e defeitos vistos de passagem (fio do JARDIM 1, soleira do louceiro 2, batentes do louceiro 1,
+  parede acima do vaso do hall, pilar do estar, caixilho da janela da pia, folha entre o BH 1 e o quarto 1).
+- **2711h (rótulos da opção B e halos)**: o fundo dos rótulos da Kalam refeito contínuo com o piso (área de serviço,
+  cozinha, quarto de serviço, descoberta, deck, DESCE PARA O JARDIM, jardins de inverno; só na opção B, item 39) e o
+  halo cinza em volta das poltronas azuis e das cadeiras do jantar trocado por piso e uma sombra curta (itens 59 e 60).
+- **2711i (pela metade)**: a sombra serrilhada sob o sofá curvo do estar e a beira dele (itens 99 e 120); o vão entre a
+  sala de almoço e a garagem e o vão leste da gourmet no padrão das janelas da casa (soleira, duas folhas com contorno
+  preto fino e o vidro; item 100); a barra do tapete do estar da esquerda até o sofá de 2 lugares (item 109); a faixa
+  com os pedacinhos prateados na ponta da bancada da gourmet (item 110); os anéis claros em volta das mesinhas de
+  nogueira (item 115); o bloco cinza à esquerda das poltronas greige (item 119); os perfis claros nas pontas do pano de
+  vidro da gourmet (item 121); um X só, de canto a canto, tracejado fino em cinza claro, na área de serviço descoberta
+  (regra do X único); a porta de correr da cozinha para o serviço sem o "T" e o toco; o calombo branco fora da cama do
+  quarto de serviço (item 105).
