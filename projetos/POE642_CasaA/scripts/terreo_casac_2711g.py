@@ -1,20 +1,60 @@
 """Casa C Térreo, 27/11 (7): os restos e sujeiras que a conferência item a item ainda achou no 12K B.
 
-(docstring completa no fim do trabalho)
+Cada função é um pedido da lista mestra (o número do item) ou um defeito visto de passagem na conferência; as peças
+vizinhas ficam, e o que sai vira o que é certo ali (piso, parede, madeira, bancada), copiado do mesmo material ao lado
+(ao longo das réguas, dos veios ou da grade das pastilhas) e não pintado por cima:
+
+- **cabeceira_q3, cabeceira_q2, cabeceira_q1, cabeceira_externo** (itens 34 e 50, restos da cama antiga junto às
+  cabeceiras novas de 27/11; as camas e as cabeceiras novas ficam): no quarto 3, a faixa creme e o risquinho marrom sob
+  a cama, junto à cabeceira, e os cantos dos dois lados da cabeceira voltam a ser o vinílico (com a sombra curta da
+  cama), o friso do criado-mudo de cima chega à parede e os fios claros na beira da cabeceira saem; no quarto 2, os
+  borrões cinza e os tiquinhos escuros da parede nas pontas da cabeceira viram vinílico; no quarto 1, a lasca cinza, os
+  dois tiquinhos escuros saindo da parede e o vinílico desbotado abaixo da cabeceira viram o vinílico das réguas ao
+  lado (parede reta); no quarto externo, a tira branca entre a cama e a cabeceira vira o lado escuro da própria
+  cabeceira (a madeira alargada até a cama).
+- **porta_corredor** (item 55): o toquinho cinza solto na ponta de cima da porta de correr, o tique cinza (e o dente)
+  no topo da parede do louceiro 2, o ponto branco no canto do vão e o caco branco no fim da folha dentro do vão.
+- **janela_escritorio** (item 81): o borrão branco/cinza do batente antigo na parede, na ponta direita da soleira, vira
+  parede lisa; o filete claro do piso junto à parede vira o vinílico das réguas ao lado.
+- **manchas_servico** (item 83): a mancha escura junto à quina de baixo da bancada dos tanques e o pontinho escuro
+  acima da janela do quarto de serviço (o granito do piso, no tom em volta).
+- **cozinha_servico** (item 84): os pontinhos brancos ao longo da face direita da parede entre a cozinha e a área de
+  serviço, o caco na ponta de baixo da folha e os riscos laranja entre as geladeiras e a parede viram o granito do
+  piso.
+- **piscina_vidro** (item 13): as manchas pretas na água junto ao vidro (a água de algumas pastilhas abaixo, com a
+  grade casando), o calombo da pedra de baixo à direita do vidro (borda reta) e o toco do vidro com o quadradinho claro
+  na junção de cima (a pedra).
+- Defeitos vistos de passagem: **jardim1_fio** (o fio cinza logo abaixo do filete do JARDIM 1), **soleira_louceiro2**
+  (os fios escuros nas pontas da soleira do louceiro 2 e os toquinhos nos cantos das paredes), **batentes_louceiro1**
+  (as manchinhas cinza sob os batentes da porta do louceiro 1), **vaso_hall** (a ponta da parede do lavabo acima do
+  vaso do hall reta e nítida, e a sombra manchada do vaso refeita suave), **pilar_estar** (o pilar do canto do pano de
+  vidro do estar num retângulo de bordas retas), **janela_pia** (o carimbo branco na parede da esquerda e o bloco
+  listrado do caixilho antigo na ponta direita da janela da pia, que vira bancada com o batente da esquerda espelhado
+  junto à parede) e **folha_bh1_q1** (a folha emoldurada que descia por cima da cortina entre o BH 1 e o quarto 1 acaba
+  no trilho, como as outras). O resto dos encontros de parede nas faixas das portas de correr segue o desenho das
+  outras pontas das faixas e fica como está.
+
+Final, prancha e 12K A e B (pelo registro local).
+
+  python3 terreo_casac_2711g.py [itens]
 """
 import json
+import os
 import sys
 from pathlib import Path
 
 import cv2
 import numpy as np
+from PIL import Image
 from scipy import ndimage
 
+Image.MAX_IMAGE_PIXELS = None
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import esquadrias_pretas_1911 as EP              # noqa: E402
 import vetor_2511 as V                           # noqa: E402
 import terreo_casaa_2511g as G                   # noqa: E402
 import terreo_casac_2711f as F                   # noqa: E402
+import um_pav_casaa_2511d as DD                  # noqa: E402
 
 PLANTA = "C_Terreo"
 DZ = json.loads((EP.PROJ / "POE642_Book/checklist/dados/doze_k.json").read_text())[PLANTA]
@@ -130,11 +170,42 @@ def _esticar_x(img, s, o, r, x_fonte, lados="tb"):
     return F._por(img, jan, reg * (1 - a) + novo * a)
 
 
+def _aresta_h(img, s, o, x0, x1, y, d_cima=-1.5, d_baixo=1.5):
+    """Refaz a aresta horizontal em y (de x0 a x1): acima, a peça de cima (d_cima unidades acima); abaixo, a de baixo;
+    no px da aresta, a mistura pela cobertura: uma borda reta e nítida."""
+    jan = V.janela(img, (x0, y - 1.0, x1, y + 1.0), s, o, folga=0)
+    X0, Y0, X1, Y1 = jan
+    reg = img[Y0:Y1, X0:X1].astype(np.float32)
+    dc, db = int(round(d_cima * s)), int(round(d_baixo * s))
+    A = img[Y0 + dc:Y1 + dc, X0:X1].astype(np.float32)
+    B = img[Y0 + db:Y1 + db, X0:X1].astype(np.float32)
+    c = V.cob([V.ret(x0 - 5, y - 5, x1 + 5, y)], jan, s, o)[..., None]
+    a = V.cob([V.ret(x0, y - 1.0, x1, y + 1.0)], jan, s, o)[..., None]
+    novo = A * c + B * (1 - c)
+    return F._por(img, jan, reg * (1 - a) + novo * a)
+
+
+def _espelho(img, s, o, fonte, x_destino, lados=""):
+    """O retângulo fonte (x0, y0, x1, y1) espelhado na horizontal e colado com o canto esquerdo em x_destino."""
+    x0, y0, x1, y1 = fonte
+    dest = (x_destino, y0, x_destino + (x1 - x0), y1)
+    jan = V.janela(img, dest, s, o, folga=2)
+    X0, Y0, X1, Y1 = jan
+    reg = img[Y0:Y1, X0:X1].astype(np.float32)
+    xs, _ = V.coords(jan, s, o)
+    xf = x1 - (xs - x_destino)                    # o x da fonte de cada coluna (espelhado)
+    mapx = np.tile(((xf - o[0]) * s - 0.5).astype(np.float32)[None], (Y1 - Y0, 1))
+    mapy = np.tile(np.arange(Y0, Y1, dtype=np.float32)[:, None], (1, X1 - X0))
+    novo = cv2.remap(img, mapx, mapy, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE).astype(np.float32)
+    a = G._pena(jan, s, o, dest, lados, 0.5)[..., None]
+    return F._por(img, jan, reg * (1 - a) + novo * a)
+
+
 def _branco_cama(reg):
     """O peso dos px da cama (branco, quase sem cor)."""
     L = reg.mean(2)
     croma = reg.max(2) - reg.min(2)
-    return np.clip((L - 196.0) / 16.0, 0, 1) * (croma < 45)
+    return np.clip((L - 196.0) / 16.0, 0, 1) * (croma < 18)
 
 
 # ----------------------------------------------------------------------------------------------------------------------
@@ -338,12 +409,14 @@ def batentes_louceiro1(img, s=1.0, o=(0.0, 0.0), q=LOUCEIRO1):
 # manchada do vaso (borda dura e serrilhada) é refeita: travertino limpo com uma sombra suave para baixo e à esquerda
 VASO = dict(centro=(2455.0, 1214.25), raio=17.6, parede=(2436.0, 1187.0, 2474.35, 1199.55),
             parede_ponta=[((2469.5, 1187.0, 2474.35, 1199.55), "")], fonte_parede_ponta=(-5.0, 0.0),
-            parede_baixo=[((2436.0, 1194.3, 2469.5, 1199.55), "l")], fonte_parede_baixo=(0.0, -5.0),
+            parede_baixo=[((2436.0, 1194.3, 2469.5, 1199.55), "lt")], fonte_parede_baixo=(0.0, -5.0),
             aparador=(2370.0, 1199.55, 2433.2, 1223.8),
             ponta=[((2474.0, 1187.0, 2476.4, 1201.6), "rb")], fonte_ponta=(4.6, 0.0),
             dentes=[(((2433.4, 1199.45, 2438.4, 1201.2), "lrb"), (0.0, 3.0)),
                     (((2467.4, 1199.45, 2474.3, 1201.4), "lb"), (8.0, 0.0))],
-            fonte_trav=(55.0, 0.0), sombra_desloc=(-2.2, 2.6), sombra_sig=1.5, sombra_forca=0.22)
+            fonte_trav=(55.0, 0.0), sombra_desloc=(-2.2, 2.6), sombra_sig=1.5, sombra_forca=0.22,
+            arestas=((2436.0, 2444.6), (2465.3, 2474.35)), cisco=[((2450.0, 1237.0, 2453.4, 1239.6), "ltrb")],
+            fonte_cisco=(6.0, 0.0))
 
 
 def _nao_parede(reg):
@@ -359,6 +432,8 @@ def vaso_hall(img, s=1.0, o=(0.0, 0.0), q=VASO):
         img = _desloc(img, s, o, [zona], d)
     img = _desloc(img, s, o, q["parede_ponta"], q["fonte_parede_ponta"])
     img = _desloc(img, s, o, q["parede_baixo"], q["fonte_parede_baixo"], manter=_nao_parede)
+    for x0, x1 in q["arestas"]:
+        img = _aresta_h(img, s, o, x0, x1, q["parede"][3])
     # a sombra: refeita em volta do vaso
     cx, cy = q["centro"]
     R = q["raio"] + 8.0
@@ -389,7 +464,59 @@ def vaso_hall(img, s=1.0, o=(0.0, 0.0), q=VASO):
     trav = img[Y0:Y1, X0 + fx:X1 + fx].astype(np.float32)
     novo = trav * (1 - S)[..., None]
     reg = reg * (1 - a[..., None]) + novo * a[..., None]
-    return F._por(img, jan, reg)
+    img = F._por(img, jan, reg)
+    return _mancha(img, s, o, q["cisco"], q["fonte_cisco"])
+
+
+# o pilar do canto do pano de vidro do estar: um retângulo de bordas retas (x 2390,55-2404,15, y 1462,5-1476,4), no
+# perfil vertical do próprio pilar (mais escuro em cima), no lugar do canto arredondado e do halo claro
+PILAR = dict(ret=(2390.55, 1462.5, 2404.15, 1476.4), amostra_x=(2391.5, 2395.5), perfil_ate=1475.2,
+             grama=[((2398.7, 1476.4, 2404.4, 1477.8), "lrb")], fonte_grama=(0.0, 2.2))
+
+
+def pilar_estar(img, s=1.0, o=(0.0, 0.0), q=PILAR):
+    x0, y0, x1, y1 = q["ret"]
+    jan, reg = F._reg(img, s, o, q["ret"], folga=2)
+    ja, ra = F._reg(img, s, o, (q["amostra_x"][0], jan[1] / s + o[1], q["amostra_x"][1], jan[3] / s + o[1]), folga=0)
+    n = min(ra.shape[0], reg.shape[0])
+    perfil = np.median(ra[:n], axis=1)
+    _, ys = V.coords(jan, s, o)
+    k = int(np.searchsorted(ys[:n], q["perfil_ate"]))
+    perfil[k:] = perfil[k - 1]
+    novo = reg.copy()
+    novo[:n] = perfil[:, None, :]
+    a = V.cob([V.ret(*q["ret"])], jan, s, o)[..., None]
+    img = F._por(img, jan, reg * (1 - a) + novo * a)
+    return _desloc(img, s, o, q["grama"], q["fonte_grama"])
+
+
+# a janela da pia da cozinha: o "carimbo" branco na parede da esquerda (a parede ao lado) e, na ponta da direita, o
+# bloco listrado do caixilho antigo (x 2407,8-2417,1) vira a bancada (a de baixo), com o batente da ponta esquerda
+# (x 2197,75-2202,1) espelhado junto à parede da direita (face em x 2417,15)
+JANELA_PIA = dict(carimbo=[((2189.0, 248.3, 2197.65, 255.6), "ltb")], fonte_carimbo=(-8.5, 0.0),
+                  bloco=[((2404.6, 244.62, 2417.15, 258.3), "lb")], fonte_bloco=(0.0, 14.0),
+                  batente=(2197.75, 244.3, 2202.1, 253.3), batente_x=2412.8, borda=(2404.45, 2412.9, 244.58))
+
+
+def janela_pia(img, s=1.0, o=(0.0, 0.0), q=JANELA_PIA):
+    img = _desloc(img, s, o, q["carimbo"], q["fonte_carimbo"])
+    img = _desloc(img, s, o, q["bloco"], q["fonte_bloco"])
+    x0, x1, y = q["borda"]
+    img = _aresta_h(img, s, o, x0, x1, y, -1.2, 1.2)
+    return _espelho(img, s, o, q["batente"], q["batente_x"], "b")
+
+
+# o encontro de paredes na faixa das portas de correr entre o BH 1 e o quarto 1: a folha emoldurada (x 1992,0-1995,65)
+# descia até y 344,2, por cima da cortina; acaba no trilho como as outras (contorno de baixo em y 340,95-341,5) e a
+# cortina (período de 12,35 u) volta por baixo dela. O resto dos encontros (Q3/Q2 e BH 1/Q1) segue o desenho das
+# outras pontas das faixas e fica como está
+FOLHA_BH1 = dict(cortina=[((1990.9, 341.5, 1996.4, 345.2), "b")], fonte=(12.35, 0.0),
+                 contorno=(1991.95, 340.95, 1995.65, 341.5), contorno_amostra=(1992.1, 328.0, 1992.45, 338.0))
+
+
+def folha_bh1_q1(img, s=1.0, o=(0.0, 0.0), q=FOLHA_BH1):
+    img = _desloc(img, s, o, q["cortina"], q["fonte"])
+    return F._parede(img, s, o, q["contorno"], q["contorno_amostra"])
 
 
 # o retângulo de registro de cada correção no 12K (a janela que se mexe pode ser maior)
@@ -399,9 +526,44 @@ ITENS = {"cabeceira_q3": (1330.0, 360.0, 1460.0, 520.0), "cabeceira_q2": (1380.0
          "manchas_servico": (2440.0, 400.0, 2720.0, 600.0), "cozinha_servico": (2380.0, 340.0, 2540.0, 520.0),
          "piscina_vidro": (580.0, 1460.0, 720.0, 1680.0), "jardim1_fio": (1090.0, 900.0, 1260.0, 1040.0),
          "soleira_louceiro2": (2340.0, 760.0, 2500.0, 880.0), "batentes_louceiro1": (2150.0, 580.0, 2310.0, 700.0),
-         "vaso_hall": (2380.0, 1150.0, 2540.0, 1290.0)}
+         "vaso_hall": (2380.0, 1150.0, 2540.0, 1290.0), "pilar_estar": (2340.0, 1400.0, 2480.0, 1540.0),
+         "janela_pia": (2160.0, 200.0, 2440.0, 300.0), "folha_bh1_q1": (1930.0, 260.0, 2050.0, 380.0)}
 JANELA = {}
 
 
 def item(img, nome, s=1.0, origem=(0.0, 0.0)):
     return globals()[nome](img, s, origem)
+
+
+def main(so=None):
+    c, pav = PLANTA.split("_")
+    base = cv2.imread(str(EP.PROJ / EP.PLANTAS[PLANTA][0]))
+    nomes = [n for n in ITENS if not so or n in so]
+    for f in EP.PLANTAS[PLANTA]:
+        im = cv2.imread(str(EP.PROJ / f))
+        for nome in nomes:
+            im = item(im, nome)
+        cv2.imwrite(str(EP.PROJ / f), im)
+        if f == EP.PLANTAS[PLANTA][0]:
+            novo = im
+    pf = EP.PROJ / f"POE642_Casa{c}/entrega/POE642_Casa{c}_PH_{pav}_entrega.png"
+    pr = cv2.imread(str(pf))
+    pr[:2160] = novo
+    cv2.imwrite(str(pf), pr)
+    for op in os.environ.get("OPCOES", "AB"):
+        rel = EP.PROJ / f"POE642_Casa{c}/entrega/POE642_Casa{c}_PH_{pav}_12K_opcao_{op}.jpg"
+        pil = Image.open(rel)
+        dpi = pil.info.get("dpi", (743, 743))
+        im = cv2.cvtColor(np.array(pil.convert("RGB")), cv2.COLOR_RGB2BGR)
+        del pil
+        cinza = cv2.cvtColor(im, cv2.COLOR_BGR2GRAY)
+        for nome in nomes:
+            sx, org, cc = DD._registro(base, cinza, DZ, ITENS[nome])
+            im = item(im, nome, sx, org)
+            print(f"   {op}: {nome} (registro {cc:.3f}, escala {sx:.3f})")
+        Image.fromarray(cv2.cvtColor(im, cv2.COLOR_BGR2RGB)).save(rel, quality=95, subsampling=0, dpi=dpi)
+        del im, cinza
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:] or None)
