@@ -32,6 +32,9 @@ import terreo_casac_2611h as H                   # noqa: E402
 import terreo_casac_2611i as I                   # noqa: E402
 import terreo_casac_2611e as JE                  # noqa: E402
 import um_pav_casaa_2511 as U                    # noqa: E402
+import biblioteca_1pav_casaa_1211 as B1          # noqa: E402
+import terreo_casac_2611c as TC                  # noqa: E402
+import correcoes_terreo_casac_1711 as CC         # noqa: E402
 
 PLANTA = "C_Terreo"
 DZ = json.loads((EP.PROJ / "POE642_Book/checklist/dados/doze_k.json").read_text())[PLANTA]
@@ -175,6 +178,259 @@ def bancada_gourmet(img, s=1.0, o=(0.0, 0.0), q=BANCADA):
     return U._copiar(img, s, o, q["zona"], q["d"], lados=q["lados"], pena=0.5)
 
 
+# ----------------------------------------------------------------------------------------------------------------------
+# 5. Os anéis claros em volta das mesinhas redondas de nogueira (item 115 e R23-d): ao pousar cada mesinha, um aro de
+#    2,6 a 3 unidades em volta foi inpintado (liso, sem a trama do tapete nem o veio do travertino). O aro recebe o que
+#    está logo fora dele, espelhado na beira de fora (o tapete continua com as manchas e a trama dele; o travertino com o
+#    veio), sem tirar de nenhuma peça (sofás, poltronas, outras mesas) nem atravessar a beira do tapete; a beira da
+#    mesa fica nítida e a sombra curta dela (a de `correcoes_terreo_casac_1711._tampo`) volta por cima
+def _disco(rho, r, s):
+    return np.clip((r - rho) * s + 0.5, 0, 1).astype(np.float32)
+
+
+def _anel(img, s, o, cx, cy, r, w, objetos=None, regiao=None, fonte=None, sombra=None):
+    """O aro (r a r + w) em volta da mesa (cx, cy, r), sem as peças (`objetos`): dentro da `regiao` (o tapete manchado),
+    o que está fora do aro espelhado na beira de fora (no raio, ou um pouco de lado se ali houver peça); fora dela (ou em
+    tudo, se não houver região), a trama de `fonte` por quilting, na luz do piso em volta do aro."""
+    sombra = CC.SEIXOS["sombra"] if sombra is None else sombra
+    m = r + 2 * w + 8
+    jan, reg = _reg(img, s, o, (cx - m, cy - m, cx + m, cy + m), folga=2)
+    X0, Y0, X1, Y1 = jan
+    Hh, W = reg.shape[:2]
+    xs, ys = V.coords(jan, s, o)
+    X, Y = np.meshgrid(xs, ys)
+    rho = np.hypot(X - cx, Y - cy)
+    th = np.arctan2(Y - cy, X - cx)
+    R2 = r + w
+    obj = np.zeros((Hh, W), np.float32)
+    if objetos is not None:                     # as peças (a madeira achada pela cor, fora a desta mesa)
+        duro, cor = objetos(reg, jan)
+        obj = np.maximum(duro, cor * (rho > R2 + 2.0))
+    k_ = max(1, int(round(0.7 * s)))
+    obj = cv2.dilate((obj > 0.25).astype(np.uint8), np.ones((2 * k_ + 1,) * 2, np.uint8)) > 0
+    lab = regiao(jan) if regiao is not None else np.zeros((Hh, W), bool)
+    alvo = (rho > r - 1.0) & (rho < R2 + 0.8) & ~obj
+    # a sombra da mesa (o mesmo desenho de `_tampo`): tirada do que se copia, posta no aro
+    a = _disco(rho, r, s)
+    M = np.float32([[1, 0, -1.0 * s], [0, 1, 1.3 * s]])
+    sb = cv2.GaussianBlur(cv2.warpAffine(a, M, (W, Hh)), (0, 0), 1.1 * s) * (1 - a)
+    f = (1 - sombra * sb).astype(np.float32)
+    novo = np.zeros_like(reg)
+    tem = np.zeros((Hh, W), bool)
+    if regiao is not None:                      # no tapete manchado: o espelho no raio
+        mx = np.full((Hh, W), -1.0, np.float32)
+        my = np.full((Hh, W), -1.0, np.float32)
+        livre = alvo & lab
+        rr = np.maximum(2 * R2 - rho + 0.4, R2 + 0.4)
+        for dth in (0.0, 0.3, -0.3, 0.6, -0.6, 0.9, -0.9, 1.2, -1.2):
+            u = ((cx + rr * np.cos(th + dth) - o[0]) * s - X0 - 0.5).astype(np.float32)
+            v = ((cy + rr * np.sin(th + dth) - o[1]) * s - Y0 - 0.5).astype(np.float32)
+            ui, vi = np.clip(np.round(u).astype(int), 0, W - 1), np.clip(np.round(v).astype(int), 0, Hh - 1)
+            ok = livre & (u >= 0) & (u <= W - 1) & (v >= 0) & (v <= Hh - 1) & ~obj[vi, ui] & lab[vi, ui]
+            mx[ok], my[ok] = u[ok], v[ok]
+            livre &= ~ok
+        t_ = mx >= 0
+        fonte_e = cv2.remap(reg, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+        f_src = cv2.remap(f, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+        novo[t_] = (fonte_e / np.maximum(f_src, 0.3)[..., None])[t_]
+        tem |= t_
+    if fonte is not None:                       # a trama (quilting) na luz do piso em volta
+        zona = alvo & ~lab
+        TT = G._quilt(img, s, o, fonte, Hh, W, semente=2711)
+        ok = (rho > R2 + 0.8) & (rho < R2 + 6.0) & ~obj & ~lab
+        luz = _luz(reg / f[..., None], TT, ok, s, sig=3.0, tol=0.08)
+        novo[zona] = (TT * luz[..., None])[zona]
+        tem |= zona
+    novo *= f[..., None]
+    # a beira da mesa nítida: a madeira da borda (logo dentro) sobre o aro novo
+    rb = r - 0.35
+    u = ((cx + rb * np.cos(th) - o[0]) * s - X0 - 0.5).astype(np.float32)
+    v = ((cy + rb * np.sin(th) - o[1]) * s - Y0 - 0.5).astype(np.float32)
+    madeira = cv2.remap(reg, u, v, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+    novo = madeira * a[..., None] + novo * (1 - a[..., None])
+    k = np.clip((R2 + 0.8 - rho) / 0.8, 0, 1) * tem * (rho > r - 0.5 / s - 0.05)
+    k = cv2.GaussianBlur(k.astype(np.float32), (0, 0), 0.35 * s) * tem
+    out = reg * (1 - k[..., None]) + novo * k[..., None]
+    return _por(img, jan, out)
+
+
+def _madeira_cor(reg):
+    b, g, r_ = reg[..., 0], reg[..., 1], reg[..., 2]
+    return ((reg.mean(2) < 135) & (r_ > g + 8) & (g > b) & (r_ - b > 40)).astype(np.float32)
+
+
+def _obj_tv(reg, jan, s, o):
+    """As peças em volta das mesinhas da sala TV: o sofá (o encosto e o braço) e a poltrona bouclé; as madeiras."""
+    sofa = np.clip(V.cob([V.ret(*r) for r in MESAS_TV["sofa"]], jan, s, o), 0, 1)
+    q = TC.POLTRONA_TV
+    P = BT.ler_png(q["png"]) if (BT.BIB / f"{q['png']}.png").exists() else B1.ler_png(q["png"])
+    h, w = P.shape[:2]
+    pol = I._alfa_peca(P, jan, s, o, q["centro"][0], q["centro"][1], q["alto"] * w / h, q["alto"], q["giro"],
+                       reg.shape[:2])
+    return np.maximum(sofa, np.clip(pol, 0, 1)), _madeira_cor(reg)
+
+
+def _obj_estar(reg, jan, s, o):
+    return I._pecas_estar(reg, jan, s, o, I.MANCHADO)
+
+
+# as mesinhas laterais da sala TV (`terreo_casac_2611c.MESAS_TV`, aro de 2,6): a do tapete (a trama do tapete) e a do
+# travertino; o encosto e o braço do sofá ficam
+MESAS_TV = dict(mesas=[((1506.5, 844.7, 8.95), (1445.0, 805.0, 1485.0, 840.0)),
+                       ((1600.9, 805.8, 8.95), (1565.0, 740.0, 1615.0, 790.0))], anel=3.2,
+                sofa=[(1319.5, 845.0, 1515.3, 905.0), (1515.3, 848.9, 1543.0, 905.0)])
+# as 3 mesinhas redondas do estar (`correcoes_terreo_casac_1711.REDONDAS`, aro de 3): no tapete manchado e, a de cima,
+# em parte no travertino
+MESAS_ESTAR = dict(mesas=list(CC.REDONDAS["circulos"]), anel=3.6, fonte=(2275.0, 1298.0, 2330.0, 1328.0))
+
+
+def aneis_tv(img, s=1.0, o=(0.0, 0.0), q=MESAS_TV):
+    for (cx, cy, r), fonte in q["mesas"]:
+        img = _anel(img, s, o, cx, cy, r, q["anel"], objetos=lambda reg, jan: _obj_tv(reg, jan, s, o), fonte=fonte)
+    return img
+
+
+def aneis_estar(img, s=1.0, o=(0.0, 0.0), q=MESAS_ESTAR):
+    poli = I._poligono(I.MANCHADO["pdf"])
+    for cx, cy, r in q["mesas"]:
+        img = _anel(img, s, o, cx, cy, r, q["anel"], objetos=lambda reg, jan: _obj_estar(reg, jan, s, o),
+                    regiao=lambda jan: _poli_cob(poli, jan, s, o) > 0.5, fonte=q["fonte"])
+    return img
+
+
+# ----------------------------------------------------------------------------------------------------------------------
+# 6. As poltronas de linho greige do estar da direita (item 119 e R23-b): a sombra delas fora pousada só no piso refeito
+#    em 26/11 (`terreo_casac_2611h.poltronas`), cortada reta na beira dele: à esquerda de cada poltrona ficava um bloco
+#    cinza de bordas retas (2152 a 2163 x 1318 a 1348 e 2218 a 2223 x 1318 a 1340). O travertino à esquerda delas (até
+#    11 unidades, fora do tapete) é refeito (quilting do piso limpo ao lado, na luz em volta) e a sombra curta das
+#    poltronas (`BT.SOMBRAS["movel"]`, a mesma) volta inteira, macia; a beira das poltronas de novo, nítida
+POLTRONAS_G = dict(caixas=[(2146.0, 1308.0, 2166.0, 1356.0), (2209.6, 1308.0, 2228.6, 1356.0)], dist=(8.5, 11.0),
+                   fonte=(2108.0, 1296.0, 2150.0, 1322.0))
+
+
+def poltronas_sombra(img, s=1.0, o=(0.0, 0.0), q=POLTRONAS_G):
+    xs0 = min(c[0] for c in q["caixas"]) - 6
+    xs1 = max(c[2] for c in q["caixas"]) + 6
+    ys0 = min(c[1] for c in q["caixas"]) - 6
+    ys1 = max(c[3] for c in q["caixas"]) + 6
+    jan, reg = _reg(img, s, o, (xs0, ys0, xs1, ys1), folga=2)
+    X0, Y0 = jan[0], jan[1]
+    Hh, W = reg.shape[:2]
+    P = BT.ler_png(H.POLTRONAS["png"])
+    al = np.zeros((Hh, W), np.float32)
+    cor = np.zeros((Hh, W, 3), np.float32)
+    for x0, y0, x1, y1 in H.POLTRONAS["caixas"]:
+        hh = y1 - y0
+        cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+        wt = hh * P.shape[1] / P.shape[0]
+        a = np.clip(I._alfa_peca(P, jan, s, o, cx, cy, wt, hh, 0.0, (Hh, W)), 0, 1)
+        c = BT.pousar(np.zeros((Hh, W, 3), np.float32), P, (cx - o[0]) * s - X0, (cy - o[1]) * s - Y0, wt * s, hh * s,
+                      0.0, [], PX_M * s)
+        cor = cor * (1 - a[..., None]) + c
+        al = np.maximum(al, a)
+    dentro = (al > 0.97) & (reg.mean(2) > 150) & (cor.mean(2) > 130)
+    ganho = np.median(reg[dentro], axis=0) / np.maximum(np.median(cor[dentro], axis=0), 1.0)
+    cor = cor * ganho[None, None, :]
+    At = _poli_cob(I._poligono(I.MANCHADO["pdf"]), jan, s, o)
+    d = cv2.distanceTransform((al < 0.5).astype(np.uint8), cv2.DIST_L2, 5) / s
+    d0, d1 = q["dist"]
+    caixa = np.zeros((Hh, W), np.float32)
+    for c in q["caixas"]:
+        caixa = np.maximum(caixa, _pena_ret(jan, s, o, c, "ltb", 1.2))
+    zona = np.clip((d1 - d) / (d1 - d0), 0, 1) * caixa * (1 - At)
+    TT = G._quilt(img, s, o, q["fonte"], Hh, W, semente=1119)
+    ok = (d > d1) & (d < d1 + 5) & (At < 0.01)
+    trav = TT * _luz(reg, TT, ok, s, sig=3.0)[..., None]
+    trav *= _sombra(al, s, BT.SOMBRAS["movel"])[..., None]
+    novo = trav * (1 - al[..., None]) + cor
+    k = zona * (al < 0.995)
+    out = reg * (1 - k[..., None]) + novo * k[..., None]
+    return _por(img, jan, out)
+
+
+# ----------------------------------------------------------------------------------------------------------------------
+# 9. O X da área de serviço descoberta (R8: "tracejados cinza claro e finos"; "FAÇA APENAS UM DE UMA DIAGONAL A OUTRA"):
+#    os traços brancos grossos e o rastro escuro borrado ao longo deles saem (o piso ao lado, na mesma linha, ou na mesma
+#    coluna junto às paredes de lado); no lugar, um X só, de canto a canto do piso, tracejado fino em cinza claro, só
+#    sobre o piso (fora do rótulo, das janelas e das paredes)
+SERV_X = dict(sala=(2473.8, 66.3, 2706.0, 247.3), velhas=[((2474.0, 65.76), (2706.0, 244.27)),
+                                                          ((2474.0, 243.85), (2706.0, 65.52))], meia=5.2,
+              rotulo=(2555.0, 155.0, 2631.0, 201.0), janelas=(2473.8, 101.7, 2706.0, 105.6),
+              pecas=[], desl=(12.0, 15.5, 19.0),
+              cor=(200.0, 200.0, 200.0), larg=0.6, traco=6.0, vao=4.0)
+
+
+def _dist_reta(X, Y, p0, p1):
+    p0, p1 = np.float64(p0), np.float64(p1)
+    d = (p1 - p0) / np.hypot(*(p1 - p0))
+    return (X - p0[0]) * (-d[1]) + (Y - p0[1]) * d[0]
+
+
+def x_servico(img, s=1.0, o=(0.0, 0.0), q=SERV_X):
+    x0, y0, x1, y1 = q["sala"]
+    jan, reg = _reg(img, s, o, (x0 - 3, y0 - 3, x1 + 3, y1 + 3), folga=2)
+    X0, Y0 = jan[0], jan[1]
+    Hh, W = reg.shape[:2]
+    xs, ys = V.coords(jan, s, o)
+    X, Y = np.meshgrid(xs, ys)
+
+    def fora(Xa, Ya, folga=0.0):
+        """Os pontos que não se mexem nem servem de fonte: fora da sala, as janelas, o rótulo e as peças."""
+        f = (Xa < x0 + 0.15) | (Xa > x1 - 0.15) | (Ya < y0 + 0.15) | (Ya > y1 - 0.15)
+        for a, b, c, d in [q["janelas"], q["rotulo"]] + list(q["pecas"]):
+            f |= (Xa > a - folga) & (Xa < c + folga) & (Ya > b - folga) & (Ya < d + folga)
+        return f
+
+    def faixa(Xa, Ya, m):
+        return np.min([np.abs(_dist_reta(Xa, Ya, p0, p1)) for p0, p1 in q["velhas"]], axis=0) < m
+
+    alvo = faixa(X, Y, q["meia"]) & ~fora(X, Y)
+    # a fonte, px a px: na mesma linha (junto às paredes de lado, na mesma coluna), fora das faixas e do que fica
+    junto = (X < x0 + 3.0) | (X > x1 - 3.0)
+    ordem = []
+    for dd in q["desl"]:
+        ordem += [(dd, 0.0), (-dd, 0.0)]
+    vert = []
+    for dd in q["desl"]:
+        vert += [(0.0, dd), (0.0, -dd)]
+    mx = np.full((Hh, W), -1.0, np.float32)
+    my = np.full((Hh, W), -1.0, np.float32)
+    for grupo, quem in ((vert, alvo & junto), (ordem, alvo & ~junto), (vert + ordem, alvo)):
+        livre = quem & (mx < 0)
+        for dx, dy in grupo:
+            Xs, Ys = X + dx, Y + dy
+            ok = livre & ~faixa(Xs, Ys, q["meia"] + 0.6) & ~fora(Xs, Ys, 0.4)
+            mx[ok] = ((Xs[ok] - o[0]) * s - X0 - 0.5)
+            my[ok] = ((Ys[ok] - o[1]) * s - Y0 - 0.5)
+            livre &= ~ok
+    tem = (mx >= 0).astype(np.float32)
+    fonte = cv2.remap(reg, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+    dmin = np.min([np.abs(_dist_reta(X, Y, p0, p1)) for p0, p1 in q["velhas"]], axis=0)
+    k = np.clip((q["meia"] - dmin) / 1.2, 0, 1) * tem * ~fora(X, Y)
+    reg = reg * (1 - k[..., None]) + fonte * k[..., None]
+    # o X novo, de canto a canto, só sobre o piso (o marrom), longe das peças, das letras e das paredes
+    b, g, r_ = reg[..., 0], reg[..., 1], reg[..., 2]
+    L = reg.mean(2)
+    piso = ((r_ - b > 18) & (L > 60) & (L < 190)).astype(np.uint8)
+    e = max(1, int(round(0.6 * s)))
+    piso = cv2.erode(piso, np.ones((2 * e + 1,) * 2, np.uint8)).astype(np.float32) * ~fora(X, Y, 1.5)
+    polys = []
+    for p0, p1 in (((x0, y0), (x1, y1)), ((x1, y0), (x0, y1))):
+        p0, p1 = np.float64(p0), np.float64(p1)
+        comp = np.hypot(*(p1 - p0))
+        d = (p1 - p0) / comp
+        per = q["traco"] + q["vao"]
+        t0 = (comp / 2 - q["traco"] / 2) % per - per          # um traço centrado no meio do X
+        while t0 < comp:
+            a_, b_ = max(t0, 0.0), min(t0 + q["traco"], comp)
+            if b_ > a_:
+                polys.append(V.seg(tuple(p0 + d * a_), tuple(p0 + d * b_), q["larg"]))
+            t0 += per
+    a = np.clip(V.cob(polys, jan, s, o), 0, 1) * piso
+    reg = reg * (1 - a[..., None]) + np.float32(q["cor"]) * a[..., None]
+    return _por(img, jan, reg)
+
+
 def _perfil_v(img, s, o, alvo, amostra_y):
     """O trecho `alvo` (x0, y0, x1, y1) de uma parede em pé recebe, linha a linha, o perfil transversal mediano das
     linhas `amostra_y` (ya0, ya1) da mesma parede: o mesmo cinza e a mesma beira macia nas faces."""
@@ -251,8 +507,10 @@ def pano_vidro(img, s=1.0, o=(0.0, 0.0), q=PANO):
 # o retângulo de registro de cada correção no 12K (a janela que se mexe pode ser maior)
 ITENS = {"sofa_curvo": (2150.0, 1430.0, 2400.0, 1625.0), "vao_almoco": (2620.0, 650.0, 2780.0, 960.0),
          "gourmet_leste": (1560.0, 900.0, 1700.0, 1215.0), "pano_vidro": (1600.0, 1170.0, 1680.0, 1650.0), "tapete_sofa2": (1940.0, 1360.0, 2060.0, 1560.0),
-         "bancada_gourmet": (1450.0, 900.0, 1640.0, 1060.0)}
-JANELA = {"sofa_curvo": (2140.0, 1528.0, 2318.0, 1619.0)}
+         "bancada_gourmet": (1450.0, 900.0, 1640.0, 1060.0), "aneis_tv": (1240.0, 695.0, 1620.0, 905.0),
+         "aneis_estar": (2090.0, 1320.0, 2385.0, 1595.0), "poltronas_sombra": (2140.0, 1295.0, 2300.0, 1380.0),
+         "x_servico": (2440.0, 70.0, 2730.0, 270.0)}
+JANELA = {"sofa_curvo": (2140.0, 1528.0, 2318.0, 1619.0), "x_servico": (2465.0, 58.0, 2715.0, 256.0)}
 
 
 def item(img, nome, s=1.0, origem=(0.0, 0.0)):
