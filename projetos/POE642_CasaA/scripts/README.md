@@ -5733,3 +5733,23 @@ rodada.
   vidro da gourmet (item 121); um X só, de canto a canto, tracejado fino em cinza claro, na área de serviço descoberta
   (regra do X único); a porta de correr da cozinha para o serviço sem o "T" e o toco; o calombo branco fora da cama do
   quarto de serviço (item 105).
+
+### Casa C Térreo, 27/11 (10): cadeiras sob o tampo, tracejados em cinza claro e os últimos restos da conferência (`terreo_casac_2711j.py`)
+
+O que a conferência item a item ainda achou aberto depois da 2711i:
+- **R18, cadeiras parcialmente sob o tampo** ("as cadeiras de escritório devem estar parcialmente sob as mesas", 18/11,
+  como na Casa E): as cadeiras do escritório, da suíte master, do quarto 1 e do quarto 3 vão 11 unidades (0,18 m) para
+  baixo do tampo, com os próprios px (só transladadas); o piso que fica vago é refeito pelas réguas ao lado, a sombra
+  da mesa no piso volta pelo perfil medido junto à borda, e o tampo de antes volta por cima da cadeira com a sombra
+  curta da borda. As cadeiras de visita do escritório ficam como estão (do outro lado da mesa).
+- **R8, tracejados em cinza claro** ("clareie todos os tracejados para cinza claro", 19/11): as 5 claraboias (varanda
+  master, closets master 1 e 2, BH master 1 e box do BH master 2) passam do cinza 128 ao 172, no mesmo lugar e no
+  mesmo desenho de traços (a parte da linha em cada px é medida contra o piso em volta e trocada, sem halo); os X dos
+  dois jardins de inverno viram um X só, fino, de canto a canto, como o da área de serviço descoberta.
+- **Restos** (itens 24, 28 e 32): as manchinhas escuras no piso da garagem junto à parede da direita; a mancha mais
+  escura em volta da bacia e os pontinhos brancos junto à parede do BH serviço; o encontro de parede entre o quarto 3
+  e o quarto 2 na faixa das portas da varanda (o pilar em cinza de parede, reto, e as duas folhas de contorno preto
+  fino encostadas nele, como nas outras pontas da faixa).
+
+Final, prancha e 12K A e B. Com esta leva, a lista conferida da Casa C Térreo
+(`projetos/POE642_Book/checklist/POE642_CasaC_Terreo_checklist.md`) fica com todos os pedidos de desenho feitos.

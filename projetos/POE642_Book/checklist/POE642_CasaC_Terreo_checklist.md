@@ -4,7 +4,7 @@ Todos os pedidos da conversa para a Casa C Térreo (127 itens, na ordem em que f
 
 Situação: **FEITO** (com a leva que corrigiu, quando foi corrigido depois da conferência), **EM ANDAMENTO** (já na próxima leva), **A CONFIRMAR** (depende de uma resposta), — (não é um pedido de desenho: aprovação, pergunta, processo).
 
-Atualizada em 30/11, com as levas 2711e a 2711i aplicadas (entrega aprovada pelo usuário) na final, na prancha e nos 12K A e B.
+Atualizada em 30/11, com as levas 2711e a 2711j aplicadas (a entrega das levas e a 2711i aprovada pelo usuário; a 2711j aplicada depois) na final, na prancha e nos 12K A e B.
 
 ## Pedidos
 
@@ -33,15 +33,15 @@ Atualizada em 30/11, com as levas 2711e a 2711i aplicadas (entrega aprovada pelo
 | 21 | FEITO (2711f + 2711e) | porta pivotante do hall | Folha pivotante num material só (vidro) de fora a fora; soleira num tom só. |
 | 22 | FEITO | seta da entrada | Triângulo preto do modelo pedido, centrado no vão: vão de y 1246 a 1424 (meio 1335), seta em ~1335. |
 | 23 | FEITO (2711f) | tracejado do lote | Tracejado da divisa do lote removido nas bordas esquerda, direita e de cima. |
-| 24 | **EM ANDAMENTO (2711j)** | garagem / pedra portuguesa | filete de Bege Bahia de parede a parede ok; faltam as manchinhas escuras no piso da garagem junto à parede da direita |
+| 24 | FEITO (2711j) | garagem / pedra portuguesa | Filete de Bege Bahia entre os dois pisos (y ~343), da parede da esquerda à parede da direita (x 2712 a ~3268). Limpo depois: manchinhas escuras no piso da garagem junto à parede da direita. |
 | 25 | FEITO | área de serviço | 2 máquinas de lavar no vão acima dos tanques. |
 | 26 | FEITO | área de serviço (tanques) | Bancada dos tanques em granito marrom tabaco salpicado, cubas inox por cima. |
 | 27 | FEITO (2711h) | quarto de serviço | Cama de solteiro, guarda-roupa e rótulo mais para cima. Limpo depois: fundo do rótulo QTO. DE SERVIÇO contínuo com o piso. |
-| 28 | **EM ANDAMENTO (2711j)** | BH serviço | cuba de louça e torneira ok; faltam a mancha em volta da bacia e pontinhos brancos no BH serviço |
+| 28 | FEITO (2711j) | BH serviço | Cuba de louça branca na bancada marrom tabaco, torneira cromada. Limpo depois: mancha em volta da bacia e pontinhos brancos junto à parede do BH serviço. |
 | 29 | FEITO (2711i) | área de serviço descoberta | As 2 portas laterais com folha de madeira clara quina com quina e soleira. Limpo depois: X único fino; sujeira sob as janelas de cima limpa. |
 | 30 | FEITO | cozinha | Bancada em L, ilha e bancada da direita em Dekton Danae (RGB ~207,193,181). Armários e louceiro 1 (armário + prateleiras) na cor definida (189,160,130), lisa. |
 | 31 | FEITO | cozinha | Armário alto da bancada da direita (2430-2465 x 505-545) e armário da esquerda na cor definida; ilha e L em Danae. |
-| 32 | **EM ANDAMENTO (2711j)** | faixa acima da cortina (varanda 1 / varanda) | vão no vinílico do quarto ok; falta o encontro de parede entre o quarto 3 e o quarto 2 na faixa das portas da varanda |
+| 32 | FEITO (2711j) | faixa acima da cortina (varanda 1 / varanda) | Vão das portas de correr no vinílico do quarto. Limpo depois: encontro de parede entre o quarto 3 e o quarto 2 na faixa das portas da varanda (pilar reto e folhas de contorno fino). |
 | 33 | FEITO | quarto 1 (armário da entrada) | Armário raso de costas para o closet (x 1814-1924, y 573-588), na cor dos armários. |
 | 34 | FEITO (2711g) | quartos (tapetes, mesa, camas) | Restos da cama antiga junto às cabeceiras (quartos 1, 2, 3 e externo). |
 | 35 | FEITO | rótulo quarto 2 | "A: 20,26 m²" com o ² inteiro. |
@@ -149,19 +149,19 @@ Atualizada em 30/11, com as levas 2711e a 2711i aplicadas (entrega aprovada pelo
 | R5 | FEITO | box de vidro claro, sem esquadria preta | Os boxes dos BH 1, 2, 3, master 1, master 2 e serviço estão em vidro claro, fino e sem moldura preta. Resta o pedaço de perfil antigo no BH master 1 (ver 099-4 e R19). |
 | R6 | FEITO | portas dos quartos (vidro + folhas ripadas de madeira) | Nos quartos 1, 2 e 3 e na suíte master estão as folhas de madeira ripada por fora, as de vidro e a cortina, com as folhas se encontrando. |
 | R7 | FEITO | escadas: letra e descrição | "▲ D / DESCE PARA O SUBSOLO" e "◀ D / DESCE PARA O JARDIM" (descrição à direita da seta). O triângulo do hall é a seta de acesso da entrada, não de escada. |
-| R8 | **EM ANDAMENTO (2711j)** | tracejados cinza claro e finos, sem tracejado de projeção | X da área de serviço já fino e claro (2711i); faltam o X dos 2 jardins de inverno e as 5 claraboias em cinza claro |
+| R8 | FEITO (2711i + 2711j) | tracejados cinza claro e finos, sem tracejado de projeção | X único fino e claro na área de serviço descoberta e nos 2 jardins de inverno; as 5 claraboias em cinza claro (172), finas. |
 | R9 | FEITO | fundo branco, sem hachura | O fundo é branco e não há tracejado do lote. |
 | R10 | FEITO (2711h) | rótulos padronizados e discretos | Fundos dos rótulos contínuos com o piso. |
 | R14 | FEITO | cortina C4 (hall e estar) | Ver item 114. |
 | R15 | FEITO | armários em cor sólida, L contínuo | Os armários dos quartos, a TV da suíte, os da circulação, os louceiros e o L do escritório estão em cor sólida. Os closets ficam com cabides. |
 | R16 | FEITO | camas e mantas (regra substituída em 27/11) | As 7 camas são novas e têm a manta fina taupe discreta. |
 | R17 | FEITO | banquetas sob a bancada | Na gourmet as 6 banquetas estão ~55% sob o tampo. Na ilha da cozinha as 4 estão cortadas pela borda do tampo. |
-| R18 | **EM ANDAMENTO (2711j)** | cadeira de escritório parcialmente sob o tampo | cadeiras do escritório e das escrivaninhas (master, quarto 3, quarto 1) parcialmente sob o tampo |
+| R18 | FEITO (2711j) | cadeira de escritório parcialmente sob o tampo | Cadeiras do escritório, da suíte master, do quarto 1 e do quarto 3 parcialmente sob o tampo. |
 | R19 | FEITO (2711e/f/g/i) | sem linhas técnicas | Todos os restos (a) a (g) limpos. |
 | R23 | FEITO (2711g/h/i) | restos e halos em volta de peças trocadas | Todos os halos e restos (a) a (f) limpos. |
 | R26 | FEITO (2711f) | paredes retas, sem dente | Face direita do BH master 1 reta. |
 
 ## Contagem
 
-- pedidos: — 6 · FEITO 118 · EM ANDAMENTO 3
-- regras: FEITO 16 · EM ANDAMENTO 2
+- pedidos: — 6 · FEITO 121
+- regras: FEITO 18

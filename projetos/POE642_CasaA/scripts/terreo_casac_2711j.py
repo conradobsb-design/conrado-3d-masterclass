@@ -1,27 +1,39 @@
-"""Casa C Térreo, 27/11 (10): as cadeiras de escritório sob o tampo (R18) e os tracejados em cinza claro e finos (R8).
+"""Casa C Térreo, 27/11 (10): as cadeiras de escritório sob o tampo (R18), os tracejados em cinza claro e finos (R8) e
+três sujeiras da conferência (itens 24, 28 e 32).
 
 Ainda abertos no 12K B:
 
 - **R18** (usuário, 18/11: "as cadeiras de escritório devem estar parcialmente sob as mesas"; a solução aceita na Casa E,
   1º Pavimento, `pedidos_1pav_casae_1811.MESA_SOMBRA`): no escritório, na suíte master e nos quartos 1 e 3 a cadeira só
   encostava na borda da escrivaninha (a peça já tinha 1/3 por baixo, mas a parte de baixo é só a base de rodízios: o
-  assento e os braços apareciam inteiros). Cada cadeira vai 11 unidades (0,18 m) para dentro da mesa, com os seus
-  próprios px (deslocada em px inteiros, também no 12K): os braços ficam cortados pela metade e o assento mais da metade
-  sob o tampo. O piso de onde a cadeira saiu é refeito ao longo das réguas (cada linha com o vinílico da mesma linha, da
-  faixa limpa ao lado, refletida em vaivém: as réguas deitadas continuam sem emenda; as bordas de cima e de baixo nas
-  juntas das réguas); a sombra da mesa no piso, quando há, volta pelo perfil medido nas linhas limpas ao longo da borda.
-  A cadeira ganha a sombra curta de contato dos móveis (`BT.SOMBRAS["movel"]`), o tampo de antes volta por cima dela e,
-  sobre a parte que fica de fora, a sombra curta e macia da borda do tampo (a de `MESA_SOMBRA`; ao lado da mesa com
-  sombra no piso, o mesmo perfil dela). As 2 cadeiras de visitante do escritório ficam: já estão cortadas rente ao
-  tampo (o assento entra sob a mesa).
-- **R8** (usuário, 19/11: "clareie todos os tracejados para cinza claro"; antes, "tracejados cinza claro e finos"): os
-  5 retângulos de claraboia (varanda master, closet master 1 e 2, BH master 1 e o box do BH master 2) passam do cinza
-  médio para o cinza claro `TRACEJADO_CINZA` (172) da Casa E, no mesmo lugar e no mesmo desenho dos traços: cada px do
-  traço recebe a fração dele (a cobertura, medida contra o piso em volta) do cinza novo no lugar do velho, e o piso
-  por baixo e em volta fica como está (sem o halo do traço escuro). O X dos dois jardins de inverno (traços claros e
-  grossos) sai (a grama refeita da grama ao lado, de um lado do traço) e volta como um X só, de canto a canto, em
-  tracejado fino cinza claro, como o da área de serviço (`terreo_casac_2711i.x_servico`); os rótulos e as plantas
-  ficam.
+  assento e os braços apareciam inteiros). **cadeira_escritorio, cadeira_master, cadeira_q1, cadeira_q3**: cada cadeira
+  vai 11 unidades (0,18 m) para dentro da mesa, com os seus próprios px (deslocada em px inteiros, também no 12K): os
+  braços ficam cortados pela metade e o assento mais da metade sob o tampo. O piso de onde a cadeira saiu é refeito ao
+  longo das réguas (cada linha com o vinílico da mesma linha, da faixa limpa ao lado, refletida em vaivém ou repetida:
+  as réguas deitadas continuam; as bordas de cima e de baixo nas juntas das réguas; no quarto 3, o tapete e a beira
+  dele continuam da mesma forma); a sombra da mesa no piso, quando há, volta pelo perfil medido nas linhas limpas ao
+  longo da borda. A cadeira ganha a sombra curta de contato dos móveis (`BT.SOMBRAS["movel"]`), o tampo de antes volta
+  por cima dela e, sobre a parte que fica de fora, a sombra curta e macia da borda do tampo (a de `MESA_SOMBRA`; ao
+  lado da mesa com sombra no piso, o mesmo perfil dela). As 2 cadeiras de visitante do escritório ficam como estão:
+  encostadas na frente da mesa (o lado do painel de fechamento), viradas para quem está na cadeira de escritório.
+- **R8** (usuário, 19/11: "clareie todos os tracejados para cinza claro"; antes, "tracejados cinza claro e finos"):
+  **claraboia_varanda, claraboia_closet1, claraboia_closet2, claraboia_bhm1, claraboia_box2**: os 5 retângulos de
+  claraboia passam do cinza médio para o cinza claro `TRACEJADO_CINZA` (172) da Casa E, no mesmo lugar e no mesmo
+  desenho dos traços: cada px do traço recebe a fração dele (a cobertura, medida contra o piso em volta) do cinza novo
+  no lugar do velho, e o piso por baixo e em volta fica como está (sem o halo do traço escuro); nos lados rentes à
+  parede, o traço sai do desenho dele (eixo, largura, presença). Na varanda, o retângulo claro de um traço antigo
+  apagado, por dentro do tracejado, e o pontinho junto à parede saem. **x_jardim1, x_jardim2**: o X dos dois jardins de
+  inverno (traços claros e grossos) sai (a grama refeita da grama ao lado, de um lado do traço) e volta como um X só,
+  de canto a canto, em tracejado fino cinza claro, como o da área de serviço (`terreo_casac_2711i.x_servico`); os
+  rótulos e as plantas ficam. Os outros tracejados da planta já estão assim (o X da área de serviço, de 2711i); o X do
+  ELEVADOR é o símbolo da cabine, em linha fina contínua clara, e fica.
+- **manchas_garagem** (item 24, obs.): as manchinhas escuras no piso da garagem junto à parede da direita.
+- **bh_servico** (item 28, obs.): o retângulo mais escuro do granito em volta da bacia e os pontinhos brancos ao longo
+  da parede da esquerda do BH SERVIÇO.
+- **encontro_q3q2** (item 32, obs.): o encontro do quarto 3 com o quarto 2 na faixa das portas de correr da varanda,
+  no desenho das outras pontas da faixa.
+
+O detalhe de cada uma está no comentário junto dela.
 
 Final, prancha e 12K A e B (pelo registro local).
 
@@ -88,7 +100,8 @@ MESA_SOMBRA = {"forca": 0.26, "sigma": 1.0, "d": 1.2}
 # cada cadeira: `mesa` o tampo (as bordas medidas na final: a linha escura da borda é do tampo); `caixa` onde a cadeira
 # de antes está (fora do tampo); `d` o deslocamento (unidades); `zona` o piso refeito (as bordas de cima e de baixo nas
 # juntas das réguas; ao lado da mesa, a própria borda dela); `faixa` a faixa de piso limpo ao lado da zona, nas mesmas
-# linhas (x0, x1), de onde vem o vinílico refletido em vaivém; `lados` as bordas da zona com a emenda suave; `perfil`
+# linhas (x0, x1), de onde vem o vinílico refletido em vaivém (`espelho=False`: repetido, no quarto 1, onde o reflexo
+# fazia as réguas da faixa voltarem em espelho bem à vista); `lados` as bordas da zona com a emenda suave; `perfil`
 # as linhas limpas ao longo da borda da mesa onde se mede a sombra dela no piso (None: sem sombra no piso) e até quantas
 # unidades da borda; `ao` a sombra curta da borda do tampo sobre a cadeira (None: a cadeira recebe o perfil medido)
 CAD_ESCRITORIO = dict(mesa=(2670.0, 1035.0, 2724.0, 1161.0), caixa=(2724.0, 1079.0, 2764.0, 1122.0), d=(-11.0, 0.0),
