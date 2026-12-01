@@ -5867,3 +5867,34 @@ pedidos (Subsolo 019 a 024): `POE642_Book/checklist/POE642_CasaD_checklist.md`.
 Antes/depois: `POE642_CasaD/renders/POE642_CasaD_PH_Subsolo_0112b_antes_depois.jpg`,
 `..._0112c_antes_depois.jpg` (a extensão da escada) e `..._0112d_antes_depois.jpg` (o contorno); checklist: Subsolo
 025 a 028.
+
+### Casa E Subsolo, 01/12: conferência dos pedidos, das regras e das notas do Miro no 12K B (`subsolo_casae_0112.py`)
+
+A conferência (25 pedidos, regras R1 a R28 e notas M01 a M14, no 12K B de 25/11) achou parciais os pedidos 005, 009,
+017, 018 e 021, as regras R1, R3, R4, R12, R19, R20, R22, R23 e R26 e as notas M03, M06, M08 e M11, e não feita a R25
+(o elevador). Corrigido na final, na prancha e nos 12K A e B (pelo registro local de cada item, ≥ 0,995):
+
+- **Chuveiros e bacia** (`chuveiros`, `bacia_vestiario`): o travertino novo de 25/11 tinha entrado no miolo claro da
+  cabeça dos chuveiros (ducha e vestiário) e da bacia Carrara do vestiário, que ficaram vazadas. O entorno é refeito
+  com o travertino do box e as peças da biblioteca voltam inteiras (a cabeça quadrada, o braço cromado até a parede e a
+  canopla; a bacia com a caixa contra a parede); o nicho do registro da ducha, limpo.
+- **Sauna** (`sauna`): a faixa lisa e rosada entre a água e o travertino da sauna (a "marcação de borda" que o usuário
+  tirou em 18/11) vira o travertino da sauna, com o veio; o alto do banco de cima, com manchas, recebe o banco.
+- **Piscina** (`piscina`): a borda de cima sem o remendo escuro, o fio e os tracinhos; o vidro piscina-academia um só,
+  claro, com o fio fino (a passada das esquadrias de 19/11 tinha desenhado ao lado uma faixa com contorno preto, contra
+  o pedido de 18/11 "remova os traços pretos para deixar limpo"); a água sem o remendo com manchas turquesa; o pé do
+  tanque sem o ressalto; a faixa de pastilha sob a parede da academia com a grade na direção certa.
+- **Soleiras** (`sol_*`): depósito, WC DCE 2, as duas casas de máquinas, DCE, sauna e vestiário, no travertino um tom
+  mais escuro das Casas A, C e D (`soleiras_casad_3011.soleira`), de face a face da parede e de ponta a ponta do vão.
+- **Restos** (`restos_*`): o filete escuro, a faixa dourada e o gancho na face de cima da parede do vestiário; o traço
+  no vinílico junto a ela; os tracinhos sob a bancada e as manchas no pé das paredes do vestiário; as manchas no
+  vinílico da academia; as faixas atrás das folhas das casas de máquinas (e o dente da parede da de baixo); a fresta
+  branca junto ao batente de uma porta de correr.
+
+Ficam como estão: as tampas de bronze em U nas pontas de parede (o desenho aprovado em 18/11, 1,2 a 1,7 mais largas
+que a parede) e restos mínimos (o fio branco no eixo das folhas do depósito, a emenda fraca no piso do DCE, o halo na
+folha do WC do vestiário, os borrões na soleira de inox do elevador, o fio claro da cama do DCE). O elevador (R25: a
+cabine sem o X e os corrimãos das Casas A e D) fica a confirmar com o usuário.
+
+Antes/depois: `POE642_CasaE/renders/POE642_CasaE_PH_Subsolo_0112_antes_depois.jpg`; checklist:
+`POE642_Book/checklist/POE642_CasaE_checklist.md` (Subsolo).
