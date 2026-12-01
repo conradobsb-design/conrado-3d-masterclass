@@ -10,6 +10,9 @@ janela da academia também, corrija o piso").
 - **escada_faixa** ("tem uma extensão do material da escada no piso. preciso que remova-o."): a faixa do material da
   escada que saía do primeiro degrau para o piso do hall (à esquerda da seta e do S, de cima a baixo) vira o Bege Bahia
   do hall; a escada começa na face da parede dela.
+- **contorno_hall** ("corrija esse contorno, deixando-o reto"): no canto da borda da planta acima do rótulo, a linha
+  em pé dava um dente para a esquerda antes do canto, o canto era arredondado e a linha deitada tinha a beira de baixo
+  ondulada, com pontinhos claros: as duas são pintadas retas, com o canto em esquadro.
 - **rotulo_escada_b** (só nas imagens B): as letras de SOBE PARA O / TÉRREO na Kalam estavam serrilhadas (com dentes
   das emendas do remendo antigo) e havia pontinhos escuros à direita delas. O piso atrás do rótulo é refeito inteiro e
   as duas linhas voltam na Kalam, desenhadas de novo pelos dados do rótulo
@@ -89,6 +92,48 @@ ESCADA_FAIXA = dict(
 def escada_faixa(img, s=1.0, o=(0.0, 0.0), q=ESCADA_FAIXA):
     k = _k(s)
     return SC._piso(img, s, o, [(q["zona"][k], "l")], q["fonte"], fora=list(q["fora"][k]), anel=5.0, sig=3.0, pena=1.2)
+
+
+# O contorno do canto do hall acima do rótulo ("corrija esse contorno, deixando-o reto"): a linha em pé da borda da
+# planta (12K: 762,5 a 764,7; final: as colunas 762 a 764) dava um dente para a esquerda de 1189,6 até o canto (1200) e
+# o canto era arredondado; a linha deitada (12K: 1200,3 a 1202,6, com a beira de baixo ondulada e pontinhos claros)
+# vai da parede da esquerda (face em 558) ao canto. Refeito por pintura: o piso por baixo e à direita (a faixa vizinha
+# do mesmo piso), o branco de fora (a faixa vizinha à esquerda) e as duas linhas retas numa cobertura só, na cor medida
+# no trecho reto de cada uma, o canto em esquadro; a borda do remendo some aos poucos sobre a linha que já estava reta
+# (em cima e à esquerda). No 12K a linha deitada é refeita de ponta a ponta (a beira de baixo reta); na final, que já é
+# reta, só o trecho do canto.
+CONTORNO = dict(
+    em_pe=((762.46, 764.74), (762.48, 764.73)),          # x da linha em pé (as faces)
+    deitada=((1200.46, 1202.86), (1200.27, 1202.60)),    # y da linha deitada (as faces)
+    de=((1185.0, 735.0), (1185.0, 557.0)),               # de onde refazer: y da linha em pé, x da deitada
+    cor_pe=(763.0, 1172.0, 764.0, 1184.0),               # a amostra da cor de cada linha (o trecho reto)
+    cor_deitada=(640.0, 1201.0, 700.0, 1202.0))
+
+
+def contorno_hall(img, s=1.0, o=(0.0, 0.0), q=CONTORNO):
+    k = _k(s)
+    xe, xd = q["em_pe"][k]
+    ya, yb = q["deitada"][k]
+    y0, x0 = q["de"][k]
+    xm, ym = (xe + xd) / 2, (ya + yb) / 2
+    caixa = (x0, y0, xd + 1.5, yb + 1.5)
+    jan, reg = SC._reg(img, s, o, caixa, folga=2)
+    novo = reg.copy()
+    for r, d in (((x0, yb - 0.3, xd + 1.5, yb + 1.5), (0.0, 2.0)),     # o piso por baixo da linha deitada
+                 ((xm, y0, xd + 1.5, yb + 1.5), (2.5, 0.0)),           # o piso à direita da linha em pé
+                 ((xe - 3.5, y0, xm, ym), (-5.0, 0.0))):              # o branco de fora, à esquerda da linha em pé
+        a = SC.V.cob([SC.V.ret(*r)], jan, s, o)[..., None]
+        novo = novo * (1 - a) + SC._fonte(img, jan, s, d) * a
+    a = SC.V.cob([SC.V.ret(xe, y0, xd, ya), SC.V.ret(x0, ya, xd, yb)], jan, s, o)   # as duas linhas numa cobertura só
+    if s >= 2:                                                         # a borda macia do 12K
+        a = cv2.GaussianBlur(a, (0, 0), 0.13 * s)
+    _, ys = SC.V.coords(jan, s, o)
+    t = np.clip((ys - ya + 1.0) / 2.0, 0, 1)[:, None, None]           # a cor passa de uma linha à outra no canto
+    c0, c1 = (np.float32(SC._cor_amostra(img, s, o, q[n])) for n in ("cor_pe", "cor_deitada"))
+    cor = (1 - t) * c0 + t * c1
+    novo = novo * (1 - a[..., None]) + cor * a[..., None]
+    al = SC.G._pena(jan, s, o, caixa, "tlrb", 1.2)[..., None]
+    return SC._por(img, jan, reg * (1 - al) + novo * al)
 
 
 # ----------------------------------------------------------------------------------------------------------------------
@@ -197,14 +242,16 @@ def academia_janela(img, s=1.0, o=(0.0, 0.0), q=JANELA_ACAD):
 
 # ======================================================================================================================
 ITENS = {"escada_piso": (600.0, 1230.0, 1010.0, 1400.0), "escada_faixa": (600.0, 1230.0, 1010.0, 1400.0),
+         "contorno_hall": (600.0, 1100.0, 900.0, 1300.0),
          "rotulo_escada_b": (600.0, 1230.0, 1010.0, 1400.0), "rotulo_escada_a": (600.0, 1230.0, 1010.0, 1400.0),
          "academia_janela": (700.0, 1330.0, 900.0, 1620.0)}
 JANELA = {"escada_piso": (600.0, 1225.0, 1085.0, 1395.0), "escada_faixa": (600.0, 1240.0, 860.0, 1395.0),
+          "contorno_hall": (550.0, 1170.0, 790.0, 1215.0),
           "rotulo_escada_b": (600.0, 1240.0, 830.0, 1395.0), "rotulo_escada_a": (600.0, 1240.0, 830.0, 1395.0),
           "academia_janela": (745.0, 1335.0, 790.0, 1600.0)}
 SO_B = {"rotulo_escada_b"}
 SO_A = {"rotulo_escada_a"}
-ORDEM = ["escada_piso", "escada_faixa", "rotulo_escada_b", "rotulo_escada_a", "academia_janela"]
+ORDEM = ["escada_piso", "escada_faixa", "contorno_hall", "rotulo_escada_b", "rotulo_escada_a", "academia_janela"]
 
 
 def item(img, nome, s=1.0, origem=(0.0, 0.0)):

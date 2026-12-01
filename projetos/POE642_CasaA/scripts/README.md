@@ -5858,6 +5858,12 @@ pedidos (Subsolo 019 a 024): `POE642_Book/checklist/POE642_CasaD_checklist.md`.
 - **Extensão da escada no piso** (`escada_faixa`): a faixa do material da escada que saía do primeiro degrau para o
   piso do hall (à esquerda da seta e do S, de cima a baixo) vira o Bege Bahia do hall; a escada começa na face da
   parede dela, alinhada com as paredes de cima e de baixo.
+- **Contorno do hall** (`contorno_hall`): a borda da planta acima do rótulo dava um dente para a esquerda na linha em pé
+  antes do canto, o canto era arredondado e a linha deitada tinha a beira de baixo ondulada, com pontinhos claros. Refeita
+  por pintura: o piso por baixo e à direita e o branco de fora vêm das faixas vizinhas, e as duas linhas são pintadas
+  retas numa cobertura só, na cor medida no trecho reto de cada uma, com o canto em esquadro. No 12K a linha deitada é
+  refeita de uma parede à outra; na final, que já era reta, só o trecho do canto.
 
-Antes/depois: `POE642_CasaD/renders/POE642_CasaD_PH_Subsolo_0112b_antes_depois.jpg` e
-`..._0112c_antes_depois.jpg` (a extensão da escada); checklist: Subsolo 025 a 027.
+Antes/depois: `POE642_CasaD/renders/POE642_CasaD_PH_Subsolo_0112b_antes_depois.jpg`,
+`..._0112c_antes_depois.jpg` (a extensão da escada) e `..._0112d_antes_depois.jpg` (o contorno); checklist: Subsolo
+025 a 028.
