@@ -53,8 +53,9 @@ _DESENHO = {}
 
 def desenho(q=BEGE):
     """O desenho das manchas (BGR, em torno de 1) na caixa R, a S12 * s_amostra px por unidade."""
-    if "D" in _DESENHO:
-        return _DESENHO["D"]
+    chave = (tuple(q["R"]), q["semente"])
+    if chave in _DESENHO:
+        return _DESENHO[chave]
     sys.path.insert(0, str(EP.PROJ / "_texturas"))
     from texturas import quilting
     am = cv2.imread(str(q["amostra"])).astype(np.float32)
@@ -68,7 +69,7 @@ def desenho(q=BEGE):
     D = quilting(fontes, alto, largo, p=q["p"], sobra=q["sobra"], rng=np.random.default_rng(q["semente"]))
     D = D[:alto, :largo].astype(np.float32)
     D /= D.reshape(-1, 3).mean(axis=0)
-    _DESENHO["D"] = D
+    _DESENHO[chave] = D
     return D
 
 

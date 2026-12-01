@@ -5940,3 +5940,55 @@ Antes/depois: `POE642_CasaE/renders/POE642_CasaE_PH_Subsolo_0112b_elevador_antes
   nela. Na ducha, a mancha cinza no piso logo acima do nicho vira o travertino dos lados.
 
 Antes/depois: `POE642_CasaE/renders/POE642_CasaE_PH_Subsolo_0112c_bege_chuveiros_antes_depois.jpg`.
+
+### Casa E Térreo, 01/12: conferência dos pedidos, das regras e das notas do Miro no 12K B (`terreo_casae_0112.py`)
+
+Conferência do Térreo da Casa E item a item no 12K B entregue (57 pedidos da lista mestra, regras R1-R31 e as 32 notas do
+Miro), com os recortes de prova; o que estava parcial ou não feito foi corrigido nas imagens finais (a final, a prancha e
+os 12K A e B, pelo registro local de cada item). Os itens do módulo, na ordem em que entram:
+
+- **Elevador** (`elevador`, `elevador_tocos`, `elevador_shaft`; R25/R31): o modelo das Casas A e D, o mesmo do Subsolo
+  da E (`subsolo_casae_0112b`), com as medidas do 12K B do Térreo; os tocos pretos viram o travertino; o shaft branco
+  com o X tracejado fino.
+- **Bege Bahia** (`bege_nivel`, `bege_manchas`; R29, M30, item 14): o Bege da varanda, do deck, das bordas da piscina e
+  do spa, da faixa junto ao gourmet e dos degraus volta com as manchas reduzidas (o desenho do Subsolo,
+  `subsolo_casae_0112c`). Antes, as caixas de outro tom em volta do mobiliário da varanda são niveladas (cada px do Bege
+  dividido pela média local do Bege em volta, sem os móveis e as sombras, e multiplicado pelo tom): o grão fica, a borda
+  reta das caixas some.
+- **Escada que sobe** (`escada_transparente`; item 39, M21): o degrau visível repetido no passo à esquerda do corte, a
+  42% sobre o travertino.
+- **BH gourmet** (`bh_porta`, `bh_janela`, `bh_box`, `bh_chuveiro`; itens 34-35, R1, R4, R5, R30): o toco reto do
+  batente, a faixa e o pontilhado em volta da folha e as emendas do vão viram o piso; a janela da esquerda no desenho da
+  da direita (caixilho com o contorno preto fino); o box um vidro claro inteiro de parede a parede; o chuveiro com o
+  braço até a parede cinza, sem o nicho claro.
+- **Lavabo gourmet** (`lavabo_g_janela`, `lavabo_g_restos`; R4, R23): a janela borrada vira a de correr no padrão da
+  cozinha (marcos e montantes em grafite, vidro claro), dentro da parede; pontinhos, manchinhas e a lasca saem.
+- **Cozinha** (`coz_folha`, `coz_restos`; R1, R26): a folha de vidro de correr redesenhada no rasgo da parede, até a
+  parede de baixo; os topos das paredes num nível; os riscos claros junto ao armário saem.
+- **Gás e área descoberta** (`gas_descoberta`; itens 3 e 44, R19): o vão do gás no concreto do abrigo, sem os pontos;
+  a parede lisa por dentro; o batente esquerdo reto; bolhas, toco, pontinhos e traços sob o X saem; a face da parede da
+  direita reta em x 2216.
+- **DCE, WC DCE 1, despensa e CPD** (`dce_wcdce`; itens 38 e 43, R15): o armário de cabides num tom só com o contorno
+  fino; a parede atrás da porta do WC reta; a face de baixo da despensa e do CPD numa linha só; o L da despensa contínuo.
+- **Adega** (`adega`, `granito_pintas`; item 47, R4, R22): o piso refeito no travertino da circulação, com o rótulo por cima; a frente de
+  vidro em duas folhas de correr contínuas; o granito sem o contorno cinza e sem as pintas.
+- **Escritório** (`escritorio`; item 40, R4): as portas de correr de vidro nítidas; o travertino veiado nos retalhos
+  lisos em volta da poltrona (sem mexer nela); a borda da sombra da cortina reta.
+- **Hall** (`hall`; item 49): a folha da pivotante num tom só; os remendos em volta do banco, da seta e do vaso, as
+  lascas do X e o toco da pivotante corrigidos; o canto de vidro em L.
+- **Lavabo** (`lavabo`; item 26): o toalheiro numa barra cromada nítida; a emenda da bancada, os tracinhos, a mancha e
+  o halo da bacia saem; a face do toco sobre a soleira reta.
+- **Fachada de baixo do living** (`fachada_living`; itens 53 e 54): as 4 folhas num estilo só; o piso de fora a partir
+  da folha mais baixa; manchas e halos saem.
+- **Restos** (`restos`, `grama_lasca`; R13/M17, M25, R24): os pontinhos da ilha gourmet, o fio claro e o fio escuro do
+  spa e a lasca na grama.
+- **Soleiras** (`sol_*`; R3, item 8): as 12 no travertino um tom mais escuro das Casas A, C e D
+  (`soleiras_casad_3011.soleira`), de face a face; o gás, o BH e o lavabo gourmet sem soleira (pedidos de 17/11).
+
+Ficaram para a próxima leva ou para o usuário decidir: os fiapos cinza na crista da cortina de baixo do living, a franja
+serrilhada dos brises do gourmet, a faixa entre o degrau 10 e o deck e as sombras da escada do deck; a confirmar: a
+cor dos 4 pilares redondos (pretos), o lado tracejado dos vazios e o vidro da fachada da esquerda do living (coberto
+pela cortina).
+
+Antes/depois: `POE642_CasaE/renders/POE642_CasaE_PH_Terreo_0112_antes_depois.jpg`; checklist: seção Térreo de
+`POE642_Book/checklist/POE642_CasaE_checklist.md`.

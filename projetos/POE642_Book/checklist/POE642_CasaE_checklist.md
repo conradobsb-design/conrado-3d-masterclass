@@ -1,6 +1,6 @@
 # Casa E: lista conferida dos pedidos (atualizada a cada rodada)
 
-Os pedidos da conversa para a Casa E e as regras gerais e notas do Miro que valem para ela, conferidos um a um no último 12K B entregue. Pedido trocado depois pelo usuário: vale o mais recente. O Térreo e o 1º Pavimento entram nas próximas rodadas da conferência.
+Os pedidos da conversa para a Casa E e as regras gerais e notas do Miro que valem para ela, conferidos um a um no último 12K B entregue. Pedido trocado depois pelo usuário: vale o mais recente. O 1º Pavimento entra na próxima rodada da conferência.
 
 Situação: **FEITO** (com a leva que corrigiu, quando foi corrigido depois da conferência), **A CONFIRMAR** (depende do usuário), — (não é um pedido de desenho: aprovação, pergunta, processo).
 
@@ -87,3 +87,138 @@ Atualizada em 01/12.
 | M12 | FEITO | "A representação da esquadria precisa ser mais evidente, e não terá parede abaixo dela" | O vidro do visor é uma folha contínua, de 492 a 755, sem montantes nem parede embaixo, e continua dentro da água até a parede de baixo (982-984 x 781-910). Não há base de pedra entre a piscina e o tanque, nem a faixa antiga que dividia a piscina. O contorno preto que voltou ao vidro está no R4. |
 | M13 | FEITO | (o rótulo "AMBIENTE" riscado) | O espaço da ducha, entre a sauna e o vestiário (1190-1327 x 770-910), está sem rótulo. |
 | M14 | FEITO | (referência da cascata) | A cascata está no lugar que o usuário marcou, no pé da piscina principal (lâmina 895-940 x 899-915), vista de cima. O revestimento de mármore vai de fora a fora (870,5-966 x 915-925), a água sai dele, e há respingos e ondas em anéis. O ressalto na parede ao lado está no R26-a. |
+
+## Térreo (57 pedidos)
+
+| nº | situação | ambiente | o que está no 12K B |
+|---|---|---|---|
+| 001 | — | — | "Analisar as notas que fazem menção às outras casas": pedido de processo, a análise. |
+| 002 | FEITO | Térreo inteiro: as notas do Miro e as respostas 3 a 8 | Conferi as notas do Miro do Térreo, uma a uma:<br>• o guarda-corpo de vidro de x 1110 a 1573, em y≈1645;<br>• o lote e as projeções sem tracejado;<br>• o lavabo gourmet sem soleira e com a torneira lateral;<br>• o Danae na cozinha e no serviço, reto;<br>• o WC DCE no cinza claro;<br>• o filete da garagem;<br>• na gourmet, a churrasqueira, o marrom tabaco, a geladeira inox e o armário liso;<br>• o BH em travertino;<br>• a piscina com parede, sóbria e com profundidade;<br>• a mesa de nogueira;<br>• o jardim com 2 plantas;<br>• o travertino sem juntas;<br>• o X do hall fino e cinza;<br>• o triângulo da entrada no meio do vão;<br>• as 3 escadas com seta e descrição;<br>• 3 oliveiras.<br>As respostas 3 (cinza do WC DCE), 6 (parede da piscina, refinada no item 021) e 7 (3 árvores) também estão aplicadas.<br>As pendências de detalhe estão nos itens 003, 008/022, 009 e 014.<br>. |
+| 003 | FEITO (Térreo 0112) | tracejados | Os traços pretos sob o X da área descoberta e o tracinho junto à porta saíram; o lote sem tracejado, as projeções fora, o X do hall cinza e fino. |
+| 004 | FEITO | piscina, prainha, spa | A água está num azul-acinzentado sóbrio. A prainha e o anel do spa são claros; o miolo do spa e a piscina, mais escuros. É o tom que virou padrão das piscinas em 19/11. |
+| 005 | **PARCIAL** | mobiliário, ambiente por ambiente | O entorno do escritório foi limpo (item 40); o resto conforme a conferência. |
+| 006 | FEITO | rótulos | Os 29 rótulos estão na Kalam, num corpo só. O WC DCE 1 é um pouco menor, de propósito; o GÁS e o ELEVADOR não têm área. Cada um está no meio do piso livre e as fileiras estão alinhadas: circulação, louceiro e jardim em x≈2047; DCE e WC; despensa e CPD; piscina e prainha. Nenhum fica sobre peça ou parede.<br>. |
+| 007 | FEITO | deck | O deck está vazio, sem espreguiçadeiras. O Bege Bahia está liso e o rótulo, no meio. |
+| 008 | FEITO (Térreo 0112) | portas, soleiras e esquadrias | As 12 soleiras no travertino um tom mais escuro (a pedra das Casas A, C e D), de face a face e de ponta a ponta do vão; a da cozinha numa peça só, a da garagem sem o pedaço amarelado e o tracejado; as janelas do lavabo gourmet e do BH gourmet com o contorno preto fino e o vidro claro; as portas de vidro do escritório nítidas; o marco do DCE na face da parede. |
+| 009 | **PARCIAL** | cortinas (**repetido**) | As cortinas C4 estão nas três fachadas; a crista da cortina de baixo do living ainda tem fiapos cinza entre as ondas (resto do desenho antigo), e a folha de vidro da fachada da esquerda passa sobre as ondas. Ficam para a próxima leva. |
+| 010 | FEITO | DCE, armário | O retângulo cor de armário de 16/11 saiu. O guarda-roupa de cabides está inteiro (2224,6-2257,5 x 563-629,5), com a vara e a moldura, e a folha da porta do DCE está intacta.<br>. |
+| 011 | FEITO | área gourmet, geladeira | A geladeira inox escovada da biblioteca, com friso e 2 puxadores, está no módulo que avança (1345,5-1393 x 601-645,5).<br>. |
+| 012 | FEITO | escada principal, "SOBE PARA O 1º PAVIMENTO" | A descrição está à direita do ◀ S, na circulação (2224-2277 x 987-1003): duas linhas, corpo menor, centrada entre o triângulo e o S. Não fica sobre a parede, que começa em x 2283.<br>. |
+| 013 | FEITO | escritório, painel ripado | As 7 ripas que saem para o gramado estão em nogueira (2488,5-2501 x 988-1125). A soleira bege e as 2 folhas de vidro desencontradas, com contorno preto, ficaram como antes (2475-2489 x 983-1125). É o "assim, combinado" de 15:46. |
+| 014 | FEITO (Térreo 0112) | varanda, mobiliário (alternativa 3) | As caixas de Bege Bahia de outro tom em volta das mesas, das poltronas, da mesa gota, do banco e das faixas do sofá sumiram (o Bege nivelado antes das manchas, as peças e as sombras intactas). |
+| 015 | FEITO | área gourmet, churrasqueira | A grelha está a 82% (1111-1162 x 607,6-639,6), igual ao "depois" de 17/11.<br>. |
+| 016 | — | — | "Traga as perguntas para eu decidir": pedido de processo. |
+| 017 | FEITO | Bege Bahia (varanda, deck, piscina) | O Bege Bahia tem poucas manchas e é suave no deck, na varanda e nas bordas da piscina. Os retângulos em volta das peças da varanda estão no item 014. |
+| 018 | FEITO | travertino | O travertino é claro e num tom só, com os veios deitados, no living, no jantar, nas circulações, no escritório, no lavabo e no hall.<br>. |
+| 019 | FEITO | WC DCE 1 | O piso é cinza claro, liso de parede a parede, e a bancada é marrom tabaco (2446-2475 x 591-629). A cuba é branca e retangular, com o misturador saindo da parede da direita. |
+| 020 | FEITO | escada do deck, "DESCE PARA O JARDIM" | A descrição está à direita do ◀ D, a ~13 un. dele, centrada na altura do triângulo e do D (793-872 x 1347-1373).<br>. |
+| 021 | FEITO | piscina, vidro e parede da borda esquerda | O vidro fino ficou só na extremidade (654,6-656,6 x 928-1106) e a faixa de dentro é parede, no cinza das paredes (687,7-696,6).<br>. |
+| 022 | FEITO (Térreo 0112) | portas, quina a quina (**repetido**) | BH gourmet (dente, faixa e manchas entre a folha e a parede), cozinha (a folha de correr do rasgo da parede até a parede de baixo, os topos das paredes num nível), lavabo gourmet (lasca), área descoberta (batente reto, bolhas, toco), despensa e CPD (dentes e lasca), DCE (pontinhos), lavabo (toco sobre a soleira reto); a lasca na quina cozinha/serviço fica para a próxima leva. |
+| 023 | FEITO | escada para o Subsolo, "DESCE PARA O SUBSOLO" | Este pedido (descrição à esquerda do triângulo) foi substituído pelo item 56: a escada foi invertida em 18/11. O ◀ D está no degrau 17, à direita (1441-1454 x 423-453), e a descrição fica fora da escada, à direita do triângulo, ~12 un. dele, centrada na altura (1466-1544 x 426-448). Não cai sobre degrau nem parede. |
+| 024 | FEITO | escada do deck (**repetido**) | **Ordem:** cada degrau mais alto está por cima dos mais baixos. O 4 está sobre o 1 (borda em x 563); o 2 e o 3 aparecem dentro do 1 e o 5 e o 6 dentro do 4; as tiras de 7 a 10 vão descendo, e o 11 está junto ao deck (752-783), com o ◀ D. O recorte do PDF (o dente em 745-753 x 1257-1276) foi seguido.<br>**Banco bronze:** os dois bancos estão por cima do 11 (769-818 x 1126-1318 e 778-828 x 1485-1560).<br>**Obs.:**<br>• uma mancha branco-azulada no pé de um degrau (698-704,5 x 1486,5-1505);<br>• uma peça esverdeada mais clara que os vizinhos (704,5-721,4 x 1239-1256,5);<br>• os tons dos degraus não seguem a altura: o 2, o 3, o 5 e o 6 estão mais escuros que o 1 e o 4. |
+| 025 | FEITO | travertino sem manchas cinzas e sem juntas | Com realce, não há juntas nem placas cinzas na circulação de cima nem no living. Os pontinhos que restam são os poros da textura. |
+| 026 | FEITO (Térreo 0112) | lavabo | O toalheiro é uma barra cromada nítida; a emenda de tom da bancada, os tracinhos, a mancha e o halo em volta da bacia saíram. |
+| 027 | **PARCIAL** | área gourmet, brises | Os 4 brises seguem com a franja cinza serrilhada ao longo da lâmina; fica para a próxima leva. |
+| 028 | FEITO | chuveiro externo, junto ao lavabo gourmet | O chuveiro redondo cromado da biblioteca tem os furos e o braço até a canopla na parede (948,6-978 x 558-571).<br>. |
+| 029 | FEITO | lavabo gourmet, bancada lateral | A cuba está em pé no comprido da bancada (996,4-1011,7 x 519,7-540,8, mais alta que larga), com a torneira saindo da parede da esquerda (x 991-996). |
+| 030 | FEITO | BH gourmet, porta da direita | A soleira saiu: o vão (1445,5-1457 x 495-550) está no granito marrom. A emenda que sobrou no lugar dela está no 034. |
+| 031 | FEITO | cozinha, janela (**repetido**) | A janela (1675-1862 x 481-495) tem os marcos nas duas pontas, os montantes nas pontas das 3 folhas desencontradas e o vidro com a linha do meio. Não tem resto de soleira. |
+| 032 | FEITO | cozinha, bancadas (**repetido**) | A ilha (1680-1859 x 627-687) e a bancada da pia são retângulos retos no Dekton claro. Não há curva acima do cooktop nem pontinhos. |
+| 033 | **PARCIAL** | escada do deck (**repetido**) | A faixa entre o degrau 10 e o deck (783,5-791,3 x 1318-1484) segue lisa e à parte; fica para a próxima leva. |
+| 034 | FEITO (Térreo 0112) | BH gourmet, vão da porta ("não pode ficar linha aqui") | As emendas do piso no vão da porta, o tracinho e o ponto saíram; o piso do BH segue liso até a face da parede. |
+| 035 | FEITO (Térreo 0112) | BH gourmet, porta (**repetido**) | A faixa remendada entre a folha e a parede virou o piso; o dente da parede de cima sobre o vão virou o toco reto do batente; o pontilhado sob a folha saiu. |
+| 036 | FEITO | DCE, atrás da porta (**repetido**) | Entre o armário (borda em x 2257,3) e a folha (2262,7-2265 x 585,7-629,8) o piso é o granito contínuo, sem falha. A folha encosta na ponta da parede (x 2262) e na soleira. |
+| 037 | FEITO | CPD, soleira | A soleira (2388,2-2436,2 x 707,2-716,2) vai de ponta a ponta das paredes, sem passar por cima delas, e a folha sai da quina (x 2389). |
+| 038 | FEITO (Térreo 0112) | DCE, armário de cabides | A coluna da esquerda no tom do armário, sem os tracinhos soltos dos cabides; o contorno da direita no fio fino de cima a baixo. |
+| 039 | FEITO (Térreo 0112) | escada principal, lance abaixo do corte | Os degraus do lance acima do corte voltam em transparência (42%) sobre o travertino, à esquerda da diagonal, sem branco. |
+| 040 | FEITO (Térreo 0112) | escritório, canto de baixo | O travertino veiado volta nos retalhos lisos dos lados da poltrona, sem mexer nela; a borda da sombra da cortina reta. |
+| 041 | FEITO | escritório, mesa | Do lado de cima da mesa está 1 cadeira de escritório de couro; do lado de baixo, as 2 poltroninhas de madeira e linho claro, como pedido. O piso em volta está limpo. |
+| 042 | FEITO | garagem, linha da laje | É um filete contínuo cinza-escuro em y≈486, da face da parede (x 2487) até a linha da borda da garagem (x 3037), sem tracejado. |
+| 043 | FEITO (Térreo 0112) | DCE e WC DCE 1 (6 pedidos) | Armário (item 38); WC DCE 1: a parede atrás da porta reta, sem o toco e a lasca, e a soleira de face a face (a folha começa na face da parede); o traço dentro da parede do DCE saiu. |
+| 044 | FEITO (Térreo 0112) | área de serviço descoberta, parede da direita | A face da parede da direita reta em x 2216, sem os blocos marrons, o ponto azulado e os tracinhos; a quina de cima reta; o traço escuro junto ao X saiu; a folha para na soleira. |
+| 045 | FEITO | living, junto à cortina da esquerda | O tracejado vertical no piso entre a cortina e o tapete saiu. |
+| 046 | FEITO | adega, garrafas | O módulo de cima tem 3 x 12 células, com as garrafas na escala das dos módulos dos lados (célula ≈3,7 un., garrafa ≈2,2 un. de diâmetro). |
+| 047 | FEITO (Térreo 0112) | granito marrom acima da adega | O contorno cinza da bancada de granito e da peça bege saiu (a parede encosta nelas); as pintas brancas do granito saíram. |
+| 048 | FEITO | lavabo, entorno da bacia | Em volta da bacia escura (2433-2454 x 1288-1319) o travertino está limpo, com a sombra curta, sem retângulo de remendo nem tracinhos brancos. |
+| 049 | FEITO (Térreo 0112) | hall de entrada: porta pivotante e vaso | A folha da pivotante num tom só; o remendo e a faixa clara em volta do banco, o pontinho sob a folha, o remendo em volta da seta e as lascas nas pontas do X saíram; o toco da pivotante reto e a folha de vidro de baixo encostada nele; o canto de vidro em L limpo. |
+| 050 | FEITO | BH gourmet, box | O chuveiro quadrado (1250-1268 x 553-570) tem o cano cromado até a parede de baixo (x≈1258, y 570-586), com a canopla. O bloco cinza sobre a parede (1246,5-1269 x 587,5-593) é o registro do PDF. |
+| 051 | FEITO | abrigo de gás | Não há soleira: o piso de pedra de dentro vai até a face de fora (y 422,5). |
+| 052 | FEITO | rótulos do DCE e do WC DCE 1 | Os dois rótulos estão sobre o piso liso, sem caixa nem remendo em volta (o realce confirma). O do WC fica entre a parede e a bancada. |
+| 053 | **PARCIAL** | living, tapete junto à fachada | Os halos cinza sobre o tapete saíram; a crista serrilhada da cortina (os fiapos entre as ondas) fica para a próxima leva. |
+| 054 | FEITO (Térreo 0112) | fachada de vidro de baixo | As 4 folhas num estilo só (vidro claro, fio preto fino, linha do meio); o piso de fora a partir da folha mais baixa, sem a mancha branca; as manchas sob os montantes e no canto saíram. |
+| 055 | — | — | "TERREO DA CASA E APROVADO": aprovação, pedido de processo. |
+| 056 | FEITO | escada para o Subsolo (**repetido**) | A escada está invertida: os 17 degraus (1150-1457 x 411-483), com o ◀ D no degrau 17, à direita (x 1442-1455). A seta aponta para a esquerda (desce). O véu está nos degraus 1-7, à esquerda da diagonal (1258; 411)-(1294; 483), e os degraus 8-17 estão inteiros, com a sombra curta de cada espelho. |
+| 057 | — | escada para o Subsolo (**repetido**) | Pedido de processo ("você atualizou os arquivos do térreo...?"). Conferi: no 12K B atual a escada já está no sentido invertido, com o ◀ D no degrau 17 e a descrição "DESCE PARA O / SUBSOLO" à direita do triângulo, na circulação gourmet (centro ≈1504 x 437), em branco. Tudo coerente. |
+
+## Regras gerais (no Térreo)
+
+| regra | situação | o quê | o que está no 12K B |
+|---|---|---|---|
+| R1 | FEITO (Térreo 0112) | portas quina a quina, sem flutuar, batente na parede | BH gourmet, WC DCE 1, área descoberta (as duas portas), folha de correr da cozinha, despensa, CPD, lavabo gourmet, lavabo e toco da pivotante corrigidos. |
+| R2 | FEITO | sem arco de porta | Nenhuma das 14 portas de giro, nem a pivotante, tem arco ou mancha de arco. |
+| R3 | FEITO (Térreo 0112) | soleiras (onde tem, na espessura da parede, travertino mais escuro, sem sobrepor a parede) | As 12 soleiras no travertino escuro (a pedra das Casas A, C e D), de face a face; o vão do gás no concreto do abrigo, sem soleira. |
+| R4 | **PARCIAL** | esquadrias com contorno fino preto; vidros e boxes claros | Corrigidos: janela do lavabo gourmet, janela da esquerda do BH gourmet, frente de vidro da adega, portas de correr do escritório, canto de vidro do hall, marco do DCE. Fica a fachada de vidro da esquerda do living, que está coberta pela cortina (clarear o vidro esconderia a cortina): A CONFIRMAR com o usuário. |
+| R5 | FEITO (Térreo 0112) | box de vidro claro, sem esquadria preta, encostando na parede | O box do BH gourmet é um vidro claro inteiro de fio fino, da parede de cima à de baixo. |
+| R6 | — | portas dos quartos (vidro mais folhas de madeira por fora) | O Térreo não tem quarto com esquadria de vidro e folhas de madeira. O DCE tem janela de correr comum. |
+| R7 | **PARCIAL** | escada: ▶, S/D, descrição, degraus de outro nível transparentes, sombreamento uniforme | A escada principal ganhou os degraus em transparência (item 39). Fica a sombra entre os degraus da escada do deck e a mancha branca dela: próxima leva. |
+| R8 | **A CONFIRMAR** | tracejados cinza claro e finos, sem projeção, sem lote, X de diagonal a diagonal | Os vazios (área descoberta e hall) têm um lado tracejado, o contorno do vazio do PDF: ficam ou o vazio fica só com o X?. |
+| R9 | FEITO | fundo branco, sem hachurado | Fora da planta, branco puro (255) em cima, embaixo e dos lados. O desenho ocupa x 270-3455, y 5-1810. |
+| R10 | FEITO | rótulos centralizados, padronizados, discretos, fundo = piso | Todos os 28 rótulos estão na Kalam, com o nome e a área em 2 linhas: brancos nos pisos escuros e na grama, pretos nos claros e na água. Com o contraste exagerado, não aparece retângulo nem remendo atrás de nenhum. |
+| R11 | FEITO | Bege Bahia com menos manchas | As manchas foram reduzidas, a 35%, em 17/11. Passou do ponto: hoje o piso está liso (ver R29). |
+| R12 | FEITO | travertino (bruto novo, um tom, sem manchas cinzas nem juntas) | O living, as circulações, o hall, o escritório e o lavabo estão no travertino veiado novo, deitado, num tom só (230,216,198), sem juntas nem manchas cinzas. As bancadas de travertino (BH gourmet 1350-1445 x 562-587 e lavabo 2302-2400 x 1293-1318) estão no tom do piso, com a cuba. Os retalhos sem veio do escritório e da adega estão no R23-h e no R23-f. |
+| R13 | FEITO (Térreo 0112) | Dekton Danae | Os pontinhos brancos da ilha gourmet saíram (os dois lados do cooktop). |
+| R14 | FEITO | cortina C4 | A C4 (linho em ondas, com o trilho grafite) está na fachada da esquerda do living (x 1579-1590, y 912-1550), na de baixo (y 1533-1545, x 1588-2091) e no escritório (x 2460-2470, y 920-1185). Pelo PDF, o DCE e o hall não têm cortina. |
+| R15 | FEITO (Térreo 0112) | armários: closet com cabides; outros em cor sólida, sem veios; L/U contínuos | O L da despensa numa peça contínua, sem a emenda. |
+| R16 | FEITO | camas e mantas | A única cama é de solteiro (DCE, 2264-2386 x 495-550), sem manta de tricô, com a dobra do lençol e o travesseiro. Não há cama de casal nem banco de pé de cama. |
+| R17 | FEITO | banquetas parcialmente sob a bancada | As 4 banquetas da cozinha (1700-1830 x 687-705) e as 7 da ilha gourmet (1185-1430 x 777,5-800) estão cortadas pela borda da bancada: ficam em parte por baixo. |
+| R18 | FEITO | cadeira de escritório parcialmente sob o tampo | A cadeira de couro (2368-2402 x 961-996) tem os braços cortados pela borda da mesa (y 996). As 2 poltroninhas do outro lado também ficam em parte sob o tampo. |
+| R19 | FEITO (Térreo 0112) | sem linhas técnicas | Gás (risco, gancho, tracinho, pontos, filete), despensa (traço na parede), garagem (tracejado da soleira), cozinha (riscos claros) e WC DCE (traço na parede) limpos. |
+| R20 | FEITO | piscina sóbria, com profundidade, água não passa do vidro | A água é cinza-azulada sóbria (piscina 116,135,134), com as pastilhas e os reflexos. A prainha (187,202,197) e o anel do spa (183,198,193) são claros e rasos; o fundo da piscina e o miolo do spa (115,135,134) são escuros, com a sombra do degrau. A água não passa do vidro fino da ponta esquerda (x≈655-657). A parede de dentro está no cinza (687-697, M19). |
+| R21 | FEITO | grama sóbria | O gramado e o jardim interno estão no verde-oliva sóbrio, sem maciço. Só 3 oliveiras pequenas (M31). |
+| R22 | FEITO (Térreo 0112) | peças da biblioteca, alta resolução | O toalheiro do lavabo nítido; o granito da adega sem as pintas. |
+| R23 | FEITO (Térreo 0112) | restos de piso antigo e halos | Lavabo gourmet, BH gourmet, área descoberta, soleiras, despensa, adega (piso refeito), lavabo, escritório, entrada, fachada de baixo do living, janelas e hall limpos. |
+| R24 | FEITO | painel/ripado de madeira (padrão da D) | Escritório: só o ripado em madeira, com fio escuro, por fora (7 ripas, 2488-2502 x 985-1120). A soleira e as 2 folhas de correr da janela foram mantidas (pedido de 17/11 15:42). Há uma lasca branca na grama (2488-2492 x 994-998). |
+| R25 | FEITO (Térreo 0112) | elevador igual ao das outras casas | No modelo das outras casas, o mesmo do Subsolo da E: cabine de aço escovado com o quadro e o X fino, corrimãos nos três lados sem porta, porta telescópica de inox, soleira de inox entre batentes lisos; os tocos pretos fora; o shaft no branco com o X tracejado fino. |
+| R26 | **A CONFIRMAR** | paredes retas, no tom de parede (cinza) | Os dentes e calombos das paredes saíram. Os 4 pilares redondos (997,863; 1222,863; 1222,1490; 1622,1492) estão em preto, não no cinza das paredes: pintar no cinza?. |
+| R27 | FEITO | carros | Os 3 carros da garagem estão intactos e limpos, sem halo nem resto no piso em volta (conferido com o contraste exagerado). |
+| R28 | — | processo e entrega | Não é desenho de planta. |
+| R29 | FEITO (Térreo 0112) | Bege Bahia com as manchas reduzidas, não removidas (como o aprovado do Subsolo da D) | O Bege Bahia de toda a varanda, do deck, da faixa junto ao gourmet, das bordas da piscina e do spa e dos degraus com as manchas reduzidas (o desenho aprovado do Subsolo); as caixas em volta do mobiliário sumiram. |
+| R30 | FEITO (Térreo 0112) | chuveiros encostados na parede cinza, sem nicho claro | O chuveiro do BH gourmet termina na parede cinza, com a canopla encostada nela, sem o nicho claro. |
+| R31 | FEITO (Térreo 0112) | elevador no modelo das Casas A e D (como o do Subsolo da E corrigido) | No modelo das Casas A e D (o mesmo do Subsolo da E corrigido). |
+
+## Notas do Miro (Térreo)
+
+| nota | situação | o quê | o que está no 12K B |
+|---|---|---|---|
+| M01 | FEITO | "Representar o guarda-copro" | Uma lâmina fina de vidro, com fio cinza e brilho, na borda da varanda junto ao gramado (y≈1645), da floreira em L (x 1110) até a fachada do living (x 1580). |
+| M02 | FEITO | "Tirar todo o contorno tracejado" | Não há tracejado do lote nem de projeção: na borda de cima (o ponto da nota, 1740, 321), à direita nem embaixo. Margem branca. |
+| M03 | FEITO | "Faltou a torneira lateral" | Torneira cromada à esquerda da cuba do lavabo gourmet, do lado da parede (991-997 x 528-531). |
+| M04 | FEITO | "Não deixar os degraus cortados branco ... Exemplo casa C" (escada do Subsolo) | Os degraus depois da diagonal estão no véu claro (212,203,195), no tom da escada, sem branco. ◀ D no degrau de cima, junto ao Térreo. |
+| M05 | FEITO | "Tirar a soleira" (BH gourmet, 1448, 525) | O vão da porta do BH gourmet (1445,5-1456 x 495,5-550) está sem soleira: o piso marrom é contínuo. Os defeitos da porta estão no R1-a. |
+| M06 | FEITO | "Cor da bancada é no Dekton Danae" (cozinha e serviço) | A bancada da pia com a cuba dupla e a bancada dos tanques estão no Danae, retas e lisas, sem pontinhos. |
+| M07 | FEITO | "Cor do piso desse Banheiro é no mesmo cinza usado na casa D. A bancada é no marrom tabaco. Representar melhor a cuba e a torneira" | WC DCE 1: piso cinza-claro liso de parede a parede; bancada marrom tabaco (2446-2476 x 590-628); cuba branca com o misturador saindo da parede. |
+| M08 | FEITO | "Representar essas linhas na cor cinza ou preta sem ser tracejada" | Filete escuro contínuo na reta da laje da garagem (y≈485), da parede (x 2488) à borda da garagem (x 3037). |
+| M09 | FEITO | "Tirar a soleira" (lavabo gourmet, 1096, 556) | O vão da porta do lavabo gourmet (1083-1093 x 530,5-582) está sem soleira: o piso marrom é contínuo. Os restos em volta estão no R23-a. |
+| M10 | FEITO | "Aqui tem a churrasqueira" | Grelha no módulo da esquerda da bancada de trás da área gourmet (≈1110-1150 x 605-640). |
+| M11 | FEITO | "Cor da bancada é o marrom tabaco" | A bancada de trás (1095-1340 x 605-645) está em marrom (123,92,72), mais escura que o piso (136,108,87), com a cuba de inox. |
+| M12 | FEITO | "Aqui é uma geladeira" | Geladeira inox no módulo (1340-1384 x 603-645). |
+| M13 | FEITO | "Essa bancada é no travertino" | Bancada clara de travertino com a cuba (1350-1445 x 562-587), junto à parede de baixo do BH gourmet. |
+| M14 | FEITO | "Aqui é um armário" | O módulo da ponta é um armário liso na cor sólida (1388-1438 x 603-645). |
+| M15 | FEITO | "Cor da ilha é no Dekton Danae" (cozinha) | Ilha da cozinha (1680-1860 x 608-687) no Danae, lisa (desvio 2,4), reta, com o cooktop. |
+| M16 | FEITO | "Cor da bancada é o marrom tabaco" (junto à despensa) | A bancada sobre a adega (2128-2216 x 706-742) está escura, em marrom tabaco, ao lado do armário (2083-2128). |
+| M17 | FEITO (Térreo 0112) | "Cor da ilha é no Dekton Danae" (gourmet) | Os pontinhos brancos da ilha gourmet saíram. |
+| M18 | FEITO (Térreo 0112) | "Representar os armários e prateleiras sem textura. Com cor sólida e neutra." | O L da despensa contínuo, sem a emenda. |
+| M19 | FEITO | "Aqui é parede" | A faixa de dentro da borda esquerda da piscina está no cinza das paredes (687-697 x 930-1105), encostada na água. Fica só o vidro fino na face de fora (x≈655-657), como o usuário decidiu em 17/11. |
+| M20 | FEITO | "Deixar o tom de azul para a piscina mais sóbrio" | Água cinza-esverdeada (116,135,134), com o desenho das pastilhas. |
+| M21 | FEITO (Térreo 0112) | "Não deixar os degraus cortados branco..." (escada principal) | Os degraus acima do corte em transparência, sem branco. |
+| M22 | FEITO | "Mostrar melhor a diferença de profundidade" | Prainha e anel do spa claros e rasos; piscina e miolo do spa escuros, com a sombra do degrau. |
+| M23 | FEITO | "Mudar o amadeirado dessa mesa" | Mesa retangular do jantar em nogueira (1665-1745 x 962-1153), com as 10 cadeiras alinhadas, de assento azul-marinho. |
+| M24 | FEITO | "Trocar essa representação do jardim de inverno. Diminuir tamanho e quantidade" | O jardim interno (1880-2215 x 1048-1123) tem a grama do gramado e só 2 plantas pequenas. |
+| M25 | FEITO (Térreo 0112) | "Tirar essa linha contornando a piscina" (spa, 945, 1183) | O fio claro na beira das pastilhas e o fio escuro em volta da borda saíram. |
+| M26 | FEITO | "Colocar textura do travertino igual da casa D" | Travertino veiado novo, deitado, num tom só, sem manchas cinzas nem juntas (é o bruto novo de 25/11, que substituiu o da D). |
+| M27 | FEITO | "Deixar o tracejado mais fino e na cor mais cinza" | O X do hall é cinza, fino, e para em volta do rótulo. O X da área descoberta é claro e fino. O lado tracejado dos vazios está no R8. |
+| M28 | FEITO | "Centralizar a seta com a abertura da porta, usando este modelo de seta" | Triângulo preto cheio (2503-2522 x 1397-1418, centro y≈1407,5) no eixo do vão da pivotante (y 1328-1488, centro 1408). |
+| M29 | FEITO | "Colocar a seta em todas as escadas" | As 3 escadas têm o triângulo cheio, a letra e a descrição em 2 linhas ao lado, sem cair sobre degrau ou parede: "DESCE PARA O / SUBSOLO", "SOBE PARA O / 1º PAVIMENTO" e "DESCE PARA O / JARDIM". |
+| M30 | FEITO (Térreo 0112) | "Fazer as mesmas mudanças ... do subsolo da casa A" | O Bege Bahia com as manchas suaves, como no Subsolo. |
+| M31 | FEITO | "No terreno não precisa representar muitas árvores..." | Gramado sóbrio, sem maciço, com só 3 oliveiras pequenas e afastadas (em cima à esquerda, à direita e embaixo à esquerda). |
+| M32 | — | [fora do quadro do Miro] bancada do DCE em marrom tabaco | Não está no quadro de hoje. O criado-mudo do DCE (2361-2386 x 559-575) está na cor sólida dos armários, como o usuário levou em 17/11. Confirmar com o cliente. |
