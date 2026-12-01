@@ -5753,3 +5753,11 @@ O que a conferência item a item ainda achou aberto depois da 2711i:
 
 Final, prancha e 12K A e B. Com esta leva, a lista conferida da Casa C Térreo
 (`projetos/POE642_Book/checklist/POE642_CasaC_Terreo_checklist.md`) fica com todos os pedidos de desenho feitos.
+
+### Casa D Térreo, 01/12: a prainha e o degrau do spa no cinza das Casas A, B e C (`piscina_casad_3011.py`)
+
+Na conferência dos pedidos da Casa D (regra das piscinas), a prainha e o degrau em volta do spa ainda estavam no
+turquesa claro. Perguntado, o usuário: "aplique o mesmo cinza na casa D". O raso vai ao cinza equilibrado pela mesma
+regra das outras casas (`prainha_cinza_casaa_2511.RASO`, com a parte funda pelos retângulos de
+`piscinas_sobrias_1911.FUNDO["D"]`); o pastilhado, os reflexos, as bordas e os rótulos ficam. A Casa D não tem degraus
+entre o raso e o fundo. Final A e B, prancha e 12K A e B.
