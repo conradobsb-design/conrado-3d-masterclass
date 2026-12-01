@@ -7,6 +7,9 @@ janela da academia também, corrija o piso").
   estreita junto à escada e o canto acima dele) e acima do trilho da porta de correr da academia (a faixa amarelada de
   778 a 836). As três são refeitas com a trama do Bege Bahia limpo do hall, no tom do piso em volta, nítidas nas faces
   da escada, das paredes e do trilho.
+- **escada_faixa** ("tem uma extensão do material da escada no piso. preciso que remova-o."): a faixa do material da
+  escada que saía do primeiro degrau para o piso do hall (à esquerda da seta e do S, de cima a baixo) vira o Bege Bahia
+  do hall; a escada começa na face da parede dela.
 - **rotulo_escada_b** (só nas imagens B): as letras de SOBE PARA O / TÉRREO na Kalam estavam serrilhadas (com dentes
   das emendas do remendo antigo) e havia pontinhos escuros à direita delas. O piso atrás do rótulo é refeito inteiro e
   as duas linhas voltam na Kalam, desenhadas de novo pelos dados do rótulo
@@ -70,6 +73,22 @@ ESCADA = dict(
 def escada_piso(img, s=1.0, o=(0.0, 0.0), q=ESCADA):
     k = _k(s)
     return SC._piso(img, s, o, q["zonas"][k], q["fonte"], fora=list(q["fora"][k]), anel=5.0, sig=3.0, pena=1.2)
+
+
+# A faixa do material da escada para fora do primeiro degrau ("tem uma extensão do material da escada no piso"): de
+# 835,5 a 839,3 no 12K (com o fio escuro em 838,9), de 1250,6 até o batente da porta da academia (1329,3); na final, as
+# colunas 836 a 839, das linhas 1253 a 1328. Ela vira o Bege Bahia do hall e a escada começa na face esquerda da parede
+# dela (839,35 no 12K, 840 na final), alinhada com as paredes de cima e de baixo. (Medido no 12K já com `escada_piso`.)
+ESCADA_FAIXA = dict(
+    zona=((830.0, 1252.5, 840.0, 1329.0), (828.0, 1249.5, 839.35, 1329.3)),
+    fora=([(840.0, 1240.0, 1110.0, 1350.0), (836.0, 1329.0, 845.0, 1350.0), (776.0, 1334.9, 840.0, 1350.0)],
+          [(839.35, 1240.0, 1110.0, 1350.0), (835.5, 1329.3, 845.0, 1350.0), (776.0, 1333.7, 840.0, 1350.0)]),
+    fonte=FONTE_HALL)
+
+
+def escada_faixa(img, s=1.0, o=(0.0, 0.0), q=ESCADA_FAIXA):
+    k = _k(s)
+    return SC._piso(img, s, o, [(q["zona"][k], "l")], q["fonte"], fora=list(q["fora"][k]), anel=5.0, sig=3.0, pena=1.2)
 
 
 # ----------------------------------------------------------------------------------------------------------------------
@@ -144,9 +163,10 @@ def rotulo_escada_a(img, s=1.0, o=(0.0, 0.0)):
 
 # ----------------------------------------------------------------------------------------------------------------------
 # A janela da academia (a fachada de vidro na face esquerda da academia, de 1344 a 1592). Em cada linha da faixa (de
-# 761,5 a 768,3 no 12K, com a beira clara da faixa velha; de 761 a 768 na final), o começo é logo depois do último traço escuro do caixilho e da folha
-# (o px mais escuro que 115 de 761,5 a 765,5); dali até a face (767,7 / 768), o vinílico da mesma linha 8 unidades à
-# direita. As linhas da parede de cima e da de baixo (o meio da faixa escuro) ficam.
+# 761,5 a 768,3 no 12K, com a beira clara da faixa velha; de 761 a 768 na final), o começo é logo depois do último
+# traço escuro do caixilho e da folha (o px mais escuro que 115 de 761,5 a 765,5); dali até a face (768,3 / 768), o
+# vinílico da mesma linha 8 unidades à direita. As linhas da parede de cima e da de baixo (o meio da faixa escuro)
+# ficam.
 JANELA_ACAD = dict(faixa=((761.0, 1344.0, 768.0, 1593.0), (761.5, 1343.5, 768.3, 1593.0)), busca=(761.0, 765.6),
                    d=8.0)
 
@@ -176,13 +196,15 @@ def academia_janela(img, s=1.0, o=(0.0, 0.0), q=JANELA_ACAD):
 
 
 # ======================================================================================================================
-ITENS = {"escada_piso": (600.0, 1230.0, 1010.0, 1400.0), "rotulo_escada_b": (600.0, 1230.0, 1010.0, 1400.0),
-         "rotulo_escada_a": (600.0, 1230.0, 1010.0, 1400.0), "academia_janela": (700.0, 1330.0, 900.0, 1620.0)}
-JANELA = {"escada_piso": (600.0, 1225.0, 1085.0, 1395.0), "rotulo_escada_b": (600.0, 1240.0, 830.0, 1395.0),
-          "rotulo_escada_a": (600.0, 1240.0, 830.0, 1395.0), "academia_janela": (745.0, 1335.0, 790.0, 1600.0)}
+ITENS = {"escada_piso": (600.0, 1230.0, 1010.0, 1400.0), "escada_faixa": (600.0, 1230.0, 1010.0, 1400.0),
+         "rotulo_escada_b": (600.0, 1230.0, 1010.0, 1400.0), "rotulo_escada_a": (600.0, 1230.0, 1010.0, 1400.0),
+         "academia_janela": (700.0, 1330.0, 900.0, 1620.0)}
+JANELA = {"escada_piso": (600.0, 1225.0, 1085.0, 1395.0), "escada_faixa": (600.0, 1240.0, 860.0, 1395.0),
+          "rotulo_escada_b": (600.0, 1240.0, 830.0, 1395.0), "rotulo_escada_a": (600.0, 1240.0, 830.0, 1395.0),
+          "academia_janela": (745.0, 1335.0, 790.0, 1600.0)}
 SO_B = {"rotulo_escada_b"}
 SO_A = {"rotulo_escada_a"}
-ORDEM = ["escada_piso", "rotulo_escada_b", "rotulo_escada_a", "academia_janela"]
+ORDEM = ["escada_piso", "escada_faixa", "rotulo_escada_b", "rotulo_escada_a", "academia_janela"]
 
 
 def item(img, nome, s=1.0, origem=(0.0, 0.0)):

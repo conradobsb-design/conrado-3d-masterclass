@@ -1,6 +1,6 @@
 # Casa D: lista conferida dos pedidos (atualizada a cada rodada)
 
-Todos os pedidos da conversa para a Casa D (79 no Térreo, 26 no Subsolo: os 18 da conferência e os 8 de 01/12) e as regras gerais que valem para ela, conferidos um a um no último 12K B entregue. Pedido trocado depois pelo usuário: vale o mais recente. Nos itens dados como feitos, as observações (restos vistos no caminho) também foram limpas nas levas 3011a–d.
+Todos os pedidos da conversa para a Casa D (79 no Térreo, 27 no Subsolo: os 18 da conferência e os 9 de 01/12) e as regras gerais que valem para ela, conferidos um a um no último 12K B entregue. Pedido trocado depois pelo usuário: vale o mais recente. Nos itens dados como feitos, as observações (restos vistos no caminho) também foram limpas nas levas 3011a–d.
 
 Situação: **FEITO** (com a leva que corrigiu, quando foi corrigido depois da conferência), **EM ANDAMENTO**, — (não é um pedido de desenho: aprovação, pergunta, processo).
 
@@ -120,6 +120,7 @@ Atualizada em 01/12.
 | 024 | FEITO (Subsolo 0112) | WC DCE | Folhas do box lisas de parede a parede, piso em volta delas e entre o box e a bancada refeito, granito limpo, sem a faixa dupla de baixo (pedido: "revise a bancada e o piso - principalmente rente as folhas de box"). |
 | 025 | FEITO (Subsolo 0112) | Hall da escada | O Bege Bahia acima da parede da escada, à esquerda do primeiro degrau e acima do trilho da porta da academia refeito sem as faixas de remendo; SOBE PARA O TÉRREO de novo na Kalam, sem as letras serrilhadas (12K B), e sem o retângulo do remendo atrás das letras (12K A) (Subsolo 0112b) (pedido: "corrija as falhas no piso no entorno da escada e o rótulo"). |
 | 026 | FEITO (Subsolo 0112) | Academia | A faixa clara de piso antigo entre o caixilho da fachada de vidro e o vinílico saiu: o vinílico da academia vai até o caixilho, de cima a baixo da janela (Subsolo 0112b) (pedido: "e em frente a janela da academia também, corrija o piso"). |
+| 027 | FEITO (Subsolo 0112) | Hall da escada | A faixa do material da escada que saía do primeiro degrau para o piso do hall virou Bege Bahia; a escada começa na face da parede dela (Subsolo 0112b) (pedido: "tem uma extensão do material da escada no piso. preciso que remova-o."). |
 
 ## Regras gerais (nas duas plantas)
 

@@ -5855,5 +5855,9 @@ pedidos (Subsolo 019 a 024): `POE642_Book/checklist/POE642_CasaD_checklist.md`.
   ficam intactas.
 - **Janela da academia** (`academia_janela`): a faixa clara de piso antigo entre o caixilho da fachada de vidro e o
   vinílico sai; o vinílico da academia vai até o caixilho (as tábuas da mesma linha), de cima a baixo da janela.
+- **Extensão da escada no piso** (`escada_faixa`): a faixa do material da escada que saía do primeiro degrau para o
+  piso do hall (à esquerda da seta e do S, de cima a baixo) vira o Bege Bahia do hall; a escada começa na face da
+  parede dela, alinhada com as paredes de cima e de baixo.
 
-Antes/depois: `POE642_CasaD/renders/POE642_CasaD_PH_Subsolo_0112b_antes_depois.jpg`; checklist: Subsolo 025 e 026.
+Antes/depois: `POE642_CasaD/renders/POE642_CasaD_PH_Subsolo_0112b_antes_depois.jpg` e
+`..._0112c_antes_depois.jpg` (a extensão da escada); checklist: Subsolo 025 a 027.
