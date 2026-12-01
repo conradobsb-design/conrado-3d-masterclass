@@ -4,7 +4,26 @@ de rótulos, emendas de remendos antigos no vinílico e no tapete, halos e marqu
 Conferidos um a um no 12K B atual (já com as correções de 30/11) e nas duas finais; cada função abaixo é um deles (o
 detalhe de cada uma está no comentário junto dela):
 
-(lista completada no fim do arquivo, junto de ITENS)
+- **rotulo_banho2** (item 1): o piso atrás de BANHO 2 contínuo, sem o retângulo do remendo do rótulo antigo.
+- **vinilico_sm** (item 2): o vinílico da suíte master em volta das poltronas refeito fileira por fileira de réguas,
+  sem as emendas curvas do remendo redondo antigo.
+- **tapete_s3_canto** (item 3): na suíte 3, a beira de cima do tapete junto do sofá sem o cinza azulado, e o canto
+  sob a mesinha redonda no tapete de verdade (sem o remendo cinza, a linha em pé e a emenda de baixo).
+- **descoberta** (item 4): o piso marrom atrás de ÁREA DESCOBERTA sem a caixa mais clara; o X fica.
+- **tapete_estar** (item 5 e Obs. do 45): a beira de cima do tapete do living na cor do tapete, sem o fio verde.
+- **poltronas_estar** (Obs. do 45): o travertino e a beira do tapete em volta das duas poltronas de cima sem o
+  contorno cinza serrilhado, o calombo e os tracinhos.
+- **mesinha_estar** (Obs. do 45): a mesinha redonda de freijó sem a emenda deitada no meio.
+- **jantar** (Obs. do 41): o travertino em volta da mesa e das 10 cadeiras sem o halo cinza chapado e serrilhado.
+- **folha_intima** (Obs. do 43): a folha de vidro da esquerda da sala íntima com o contorno preto fino das vizinhas.
+- **tique_geladeira** (Obs. do 44): sai o tiquinho branco da moldura do refrigerador do gourmet.
+- **junta_l_master** (Obs. dos itens 58 e 78): saem os tracinhos cinza da junta do ripado com a faixa creme.
+- **aparador** (Obs. do 62): a faixa cinza serrilhada e as 4 bolinhas brancas à esquerda do aparador saem.
+- **fantasma_hall** (Obs. do 63): sai a marca cinza fantasma sob a folha da porta de correr do hall.
+- **vasos_hall** (Obs. do 66 e varredura): o halo claro chapado em volta dos dois vasos do hall e a mancha cinza sob a
+  ponta da parede de ripado saem.
+- **tracos_adega** (Obs. do 68): saem os tracinhos cinza na beira do travertino junto ao vão da adega.
+- **parede_gourmet** (Obs. do 77): a beira de baixo da parede de cima do banho gourmet reta, sem os dentes.
 
 Final (A e B), prancha e 12K A e B (pelo registro local). Os rótulos são de fontes diferentes na versão A e na B: as
 funções de rótulo acham as letras em cada imagem e as deixam como estão (só o piso atrás delas muda), e por isso valem

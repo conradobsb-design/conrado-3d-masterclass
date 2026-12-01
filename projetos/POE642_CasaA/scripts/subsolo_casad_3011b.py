@@ -12,6 +12,8 @@ comentário junto dela):
 - **escada_diagonal** (Obs. do item 5): a divisão em diagonal entre os degraus de baixo e os de cima (em
   transparência) fica uma reta só, sem o dente de serra, a lasca no alto e o degrau na quina do espelho.
 - **ponto_academia** (Obs. do item 17): sai o pontinho amarelo solto junto ao pilar de cima das portas da academia.
+- **rotulo_sobe** (varredura, só no 12K B): sai o retângulo do remendo antigo atrás de "SOBE PARA O TÉRREO"; as
+  letras ficam.
 
 As soleiras (o tom delas) ficam para a outra correção: nada aqui mexe nelas.
 
@@ -184,14 +186,29 @@ def ponto_academia(img, s=1.0, o=(0.0, 0.0), q=PONTO_ACADEMIA):
     return SC._copia(img, s, o, r, d, lados="rtb", pena=0.5)
 
 
+# ----------------------------------------------------------------------------------------------------------------------
+# Varredura: atrás de "SOBE PARA O TÉRREO" (no hall da escada), o retângulo de um remendo antigo no Bege Bahia, com a
+# beira de baixo reta em y≈1297,5 (de 700 a 800) e a da direita em x≈800. O Bege Bahia atrás do rótulo é refeito
+# contínuo como em `subsolo_casad_3011.rotulo_sauna` (a trama do Bege Bahia limpo do mesmo hall, no tom do piso em
+# volta); as letras da Kalam ficam como estão. Só no 12K B (`SO_B`; nas finais não há o remendo, e no 12K A, com as
+# letras grossas da outra fonte, também não).
+ROT_SOBE = dict(zona=(692.0, 1248.5, 806.0, 1302.0), lados="ltrb", fonte=(600.0, 1320.0, 680.0, 1390.0))
+
+
+def rotulo_sobe(img, s=1.0, o=(0.0, 0.0), q=ROT_SOBE):
+    if s < 2.0:                                    # nas finais não há o remendo (e as letras grossas da A são da final)
+        return img
+    return SC._rotulo(img, s, o, q)
+
+
 # ======================================================================================================================
 # o retângulo de registro de cada correção no 12K (dentro do 12K com folga: x 534 a 1581, y 1021 a 1726); a janela que
 # se mexe pode ser maior (JANELA)
 ITENS = {"deposito_parede": (1060.0, 1021.0, 1360.0, 1240.0), "vestiario_emenda": (1100.0, 1640.0, 1230.0, 1726.0),
          "deposito_trinco": (1040.0, 1150.0, 1140.0, 1250.0), "escada_diagonal": (900.0, 1230.0, 1040.0, 1340.0),
-         "ponto_academia": (720.0, 1300.0, 820.0, 1390.0)}
+         "ponto_academia": (720.0, 1300.0, 820.0, 1390.0), "rotulo_sobe": (600.0, 1230.0, 840.0, 1400.0)}
 JANELA = {"deposito_parede": (1080.0, 1000.0, 1340.0, 1230.0)}
-SO_B = set()
+SO_B = {"rotulo_sobe"}
 
 
 def item(img, nome, s=1.0, origem=(0.0, 0.0)):

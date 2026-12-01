@@ -5801,3 +5801,16 @@ fica em `projetos/POE642_Book/checklist/POE642_CasaD_checklist.md`.
 A final B da Casa D (`..._final_rotulos_B.png`) estava atrás da final A em alguns trechos (banco B1, mesas da varanda,
 luminárias, banho gourmet, louceiro, porta e painel da garagem); as correções desses trechos não vão a ela (o 12K B, que
 é a entrega, e a final A estão em dia). Para refazê-la inteira pela final A: `rotulos_kalam_casad.py Terreo`.
+- **Soleiras (`soleiras_casad_3011.py`, com `soleiras_terreo_casad_3011.py` e `soleiras_subsolo_casad_3011.py`)**: as
+  23 soleiras das portas (18 no Térreo, 5 no Subsolo) no travertino escuro das Casas A e C (a textura do piso a 84%,
+  ≈193,181,165, sem contorno; regra R3), de face a face da parede, medidas em cada imagem; sem os filetes cinza e os
+  arremates prateados; as folhas por cima. Onde o render não desenha soleira (a pivotante, a garagem, louceiro,
+  despensa, closets, elevador, academia/antessala, como pedido), nada foi acrescentado.
+- **Restos (`terreo_casad_3011d.py`, `subsolo_casad_3011b.py`)**: fundo do rótulo BANHO 2, emendas curvas no vinílico
+  da master, canto e borda do tapete da suíte 3, caixa clara atrás de ÁREA DESCOBERTA, filete esverdeado na borda do
+  tapete do estar, poltronas de cima do estar e emenda da mesinha de freijó, halo cinza em volta do jantar, contorno
+  preto da folha esquerda da sala íntima, halos dos vasos do hall, marca fantasma sob a folha do hall, tracinhos junto
+  à adega, tique na geladeira, face da parede do banho gourmet, pontinhos do aparador e tracinhos da junta da
+  madeira; no Subsolo, a linha escura nas faces das paredes do depósito, a emenda do piso do vestiário, a marca na porta
+  dupla do depósito, a diagonal da escada reta, o pontinho amarelo junto ao pilar e o retângulo atrás de SOBE PARA O
+  TÉRREO (só no 12K B).
