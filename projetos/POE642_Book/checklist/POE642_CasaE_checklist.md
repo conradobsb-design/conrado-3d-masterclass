@@ -88,7 +88,7 @@ Atualizada em 01/12.
 | M13 | FEITO | (o rótulo "AMBIENTE" riscado) | O espaço da ducha, entre a sauna e o vestiário (1190-1327 x 770-910), está sem rótulo. |
 | M14 | FEITO | (referência da cascata) | A cascata está no lugar que o usuário marcou, no pé da piscina principal (lâmina 895-940 x 899-915), vista de cima. O revestimento de mármore vai de fora a fora (870,5-966 x 915-925), a água sai dele, e há respingos e ondas em anéis. O ressalto na parede ao lado está no R26-a. |
 
-## Térreo (57 pedidos)
+## Térreo (70 pedidos)
 
 | nº | situação | ambiente | o que está no 12K B |
 |---|---|---|---|
@@ -144,11 +144,24 @@ Atualizada em 01/12.
 | 050 | FEITO | BH gourmet, box | O chuveiro quadrado (1250-1268 x 553-570) tem o cano cromado até a parede de baixo (x≈1258, y 570-586), com a canopla. O bloco cinza sobre a parede (1246,5-1269 x 587,5-593) é o registro do PDF. |
 | 051 | FEITO | abrigo de gás | Não há soleira: o piso de pedra de dentro vai até a face de fora (y 422,5). |
 | 052 | FEITO | rótulos do DCE e do WC DCE 1 | Os dois rótulos estão sobre o piso liso, sem caixa nem remendo em volta (o realce confirma). O do WC fica entre a parede e a bancada. |
-| 053 | **PARCIAL** | living, tapete junto à fachada | Os halos cinza sobre o tapete saíram; a crista serrilhada da cortina (os fiapos entre as ondas) fica para a próxima leva. |
+| 053 | FEITO (Térreo 0112b) | living, tapete junto à fachada | Os halos cinza sobre o tapete saíram (0112); a cortina inteira foi refeita na C4 (item 065), sem a crista serrilhada. |
 | 054 | FEITO (Térreo 0112) | fachada de vidro de baixo | As 4 folhas num estilo só (vidro claro, fio preto fino, linha do meio); o piso de fora a partir da folha mais baixa, sem a mancha branca; as manchas sob os montantes e no canto saíram. |
 | 055 | — | — | "TERREO DA CASA E APROVADO": aprovação, pedido de processo. |
 | 056 | FEITO | escada para o Subsolo (**repetido**) | A escada está invertida: os 17 degraus (1150-1457 x 411-483), com o ◀ D no degrau 17, à direita (x 1442-1455). A seta aponta para a esquerda (desce). O véu está nos degraus 1-7, à esquerda da diagonal (1258; 411)-(1294; 483), e os degraus 8-17 estão inteiros, com a sombra curta de cada espelho. |
 | 057 | — | escada para o Subsolo (**repetido**) | Pedido de processo ("você atualizou os arquivos do térreo...?"). Conferi: no 12K B atual a escada já está no sentido invertido, com o ◀ D no degrau 17 e a descrição "DESCE PARA O / SUBSOLO" à direita do triângulo, na circulação gourmet (centro ≈1504 x 437), em branco. Tudo coerente. |
+| 058 | FEITO (Térreo 0112b) | prainha e spa ("tons mais cinzas para parte rasas, conforme fizemos nas outras casas") | A prainha e o banco do spa saíram do verde-água claro (HSV 78/20/202) para o cinza do raso das Casas A, B e D: o matiz e a saturação do fundo e o claro 1,26 vez o dele. A borda de Bege Bahia e o fundo ficam como estavam. |
+| 059 | FEITO (Térreo 0112b) | escada para o Subsolo ("não deixar os degraus cortados no branco, mas sim no transparente") | O véu claro dos degraus 1 a 7 saiu. Esses degraus estão na transparência das escadas da Casa A: o tom dos degraus cheios com o desenho por cima a 55%, sem branco. |
+| 060 | FEITO (Térreo 0112b) | BH gourmet, bancada e cuba esculpida | A bancada de travertino com a cuba esculpida da biblioteca da E, girada 180° (a torneira para a parede), com a cuba no tamanho e no lugar de antes (20,9 x 12). A pedra segue de ponta a ponta no tom de antes, sem os riscos borrados. |
+| 061 | FEITO (Térreo 0112b) | ilha gourmet, tampo e banquetas | O tampo é a chapa do Dekton Danae da foto oficial, com a quina arredondada e a beira um pouco mais escura, e o cooktop de 4 bocas é o da biblioteca. Das 7 banquetas ficam 5 (as das pontas saíram), empurradas 55% para baixo do tampo, com o encosto para fora, e distribuídas por igual no comprimento ("distribua igualmente as cadeiras"): 54,6 entre elas e meio vão em cada ponta. O piso da faixa e a borda do tampo de antes em volta foram refeitos. |
+| 062 | FEITO (Térreo 0112b) | varanda, "mancha de tapete" | O retângulo mais escuro (1250 a 1545 x 1195 a 1515) era a zona nivelada em 01/12 no tom dela, 2% abaixo do piso em volta. Ela e as outras três zonas foram levadas ao tom do piso de fora, junto de cada lado. O grão e as manchas ficam (o realce de contraste confirma que não há borda). |
+| 063 | FEITO (Térreo 0112b) | living, banco junto ao tapete azul ("banco com textura estofada") | O banco de madeira lisa é o banco estofado capitonê da biblioteca, no tom caramelo de antes e no mesmo retângulo. |
+| 064 | FEITO (Térreo 0112b) | living, 4 poltronas da mesa redonda | O piso em volta de cada poltrona foi refeito, sem os halos e as sombras irregulares. As poltronas creme com o aro de madeira da biblioteca voltaram nítidas, no lugar do PDF e viradas para a mesa. |
+| 065 | FEITO (Térreo 0112b) | living, cortina da fachada de baixo | O pano e os halos de antes saíram (o tapete segue por baixo). A cortina é a C4 das outras casas (o linho em ondas, o trilho grafite do lado do vidro), contínua de 1603 a 2093, sem emenda. |
+| 066 | FEITO (Térreo 0112b) | living, esquadrias e cortina da fachada da esquerda | As 4 folhas de correr do PDF estão escalonadas, no desenho das folhas de baixo (o vidro claro, o fio preto fino, a linha do meio). Por fora, o Bege volta sem a faixa escura nem a sombra junto à fachada. Por dentro, o travertino volta. A cortina é a C4, de 913 até o canto. |
+| 067 | FEITO (Térreo 0112b) | hall, soleira da porta principal | O trecho de cima da soleira (da parede ao caixilho) recebeu a pedra escura do trecho de baixo; a soleira tem o mesmo tom de ponta a ponta. |
+| 068 | FEITO (Térreo 0112b) | cozinha, parede de baixo | A parede é o grafite liso de face reta, sem o fio claro e o escuro por dentro e sem a lasca branca no canto; o piso do canto foi refeito. |
+| 069 | FEITO (Térreo 0112b) | gourmet, brises | A franja cinza serrilhada do lado de baixo das 4 lâminas saiu (o piso de logo além). Dentro das lâminas nada mudou. |
+| 070 | FEITO (Térreo 0112b) | plataforma da gourmet, guarda-corpo | O guarda-corpo do PDF, na folha de vidro dos guarda-corpos da Casa A. Em cima, a 4 unidades da borda, de 862 até o T de CIRCULAÇÃO GOURMET (1582,7). À esquerda, de 308 até a piscina (908,7). |
 
 ## Regras gerais (no Térreo)
 

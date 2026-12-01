@@ -5992,3 +5992,63 @@ pela cortina).
 
 Antes/depois: `POE642_CasaE/renders/POE642_CasaE_PH_Terreo_0112_antes_depois.jpg`; checklist: seção Térreo de
 `POE642_Book/checklist/POE642_CasaE_checklist.md`.
+
+### Casa E Térreo, 01/12 (2): os pedidos sobre o 12K B depois da conferência (`terreo_casae_0112b.py`)
+
+Os 15 pedidos do usuário sobre o 12K B do Térreo da Casa E, numa rodada só. Imagens corrigidas:
+- a final;
+- a prancha;
+- os 12K A e B, pelo registro local de cada item (0,991 a 1,000).
+
+Antes/depois: `POE642_CasaE/renders/POE642_CasaE_PH_Terreo_0112b_antes_depois.jpg`.
+
+- **Prainha e banco do spa** (`raso_cinza`): saem do verde-água claro (HSV 78/20/202) para o cinza do raso das Casas A, B e D: o matiz e a
+  saturação do fundo e o claro 1,26 vez o dele (H +10, S x 1,8, V x 0,846). Só o raso muda (o peso pelo claro
+  desfocado); o Bege Bahia das bordas e o fundo não.
+- **Escada DESCE PARA O SUBSOLO** (`escada_desce`): o véu claro (38% do 236) dos degraus antes da diagonal sai pela conta inversa, na
+  mesma rampa. Esses degraus vão à transparência das escadas da Casa A: o tom dos degraus cheios com o desenho deles a
+  55%.
+- **Varanda, a "mancha de tapete"** (`nivel_borda`): era a zona do estar nivelada em 01/12 (`terreo_casae_0112.bege_nivel`) no tom
+  mediano dela, 2% abaixo do piso em volta. Cada uma das quatro zonas do nivelamento é multiplicada, nos mesmos px de
+  Bege, pela razão entre o piso de fora e o de dentro: junto de cada lado (σ 10 unidades) e, no miolo, pela razão geral.
+  O degrau na borda some; o grão e as manchas ficam.
+- **Soleira da porta principal** (`soleira_hall`): o trecho de cima (da parede ao caixilho de correr) recebe a pedra escura do trecho de baixo,
+  em espelho a partir do caixilho; o fio da direita vira o piso.
+- **Parede de baixo da cozinha** (`parede_cozinha`): o grafite liso (80) de face reta, da parede da esquerda à soleira da circulação. O piso do
+  canto é refeito.
+- **Brises da gourmet** (`brises`): cada lâmina é o retângulo girado a 45° (52 x 6,5 unidades). Dentro dele nada muda. Do lado de baixo,
+  a franja serrilhada vira o piso de logo além, na perpendicular.
+- **Guarda-corpo da plataforma da gourmet** (`guarda_topo`, `guarda_esq`): o guarda-corpo do PDF, a linha dupla a 4 unidades da borda.
+  Em cima, de 862 a 1582,7 (até o T de CIRCULAÇÃO GOURMET); à esquerda, de 308 até a piscina (908,7). Desenho: a folha
+  de vidro dos guarda-corpos da Casa A, com o vidro claro, as faces em fio, o brilho no meio e a sombra curta.
+- **Cortinas e esquadrias do living** (`cortinas_living`):
+  - Na fachada da esquerda entram as 4 folhas de correr escalonadas do PDF, no desenho das folhas de baixo.
+  - Por fora, o Bege é refeito com o grão de uma faixa limpa da varanda, no tom de cada linha medido logo ao lado (a
+    mesinha e os vasos fora da conta). A faixa escura e a sombra junto à fachada saem.
+  - Por dentro, o travertino de logo além, em espelho.
+  - Em baixo, saem os px cinza do pano e dos halos (o tapete fica), mais o resto do trilho de antes.
+  - As duas cortinas são a C4: o PNG de linho em ondas da biblioteca, num trecho de 10 ondas inteiras (o passo de 148,2
+    px), repetido sem emenda; o trilho grafite do lado do vidro; 0,20 m de pano; o linho 0,88; a sombra dos móveis.
+- **Banco junto ao tapete azul** (`banco_estofado`): o banco estofado capitonê da biblioteca (Casa A, closet master), no tom caramelo do banco de antes
+  e no mesmo retângulo.
+- **As 4 poltronas da mesa redonda** (`poltronas_mesa`): o piso em volta de cada uma é refeito (o travertino das mesmas colunas, mais acima,
+  num disco de 33 unidades com a emenda suave). A poltrona creme com o aro de madeira da biblioteca da E volta nítida,
+  no lugar do PDF, virada para a mesa.
+- **BH gourmet** (`bh_bancada`): a bancada de travertino com a cuba esculpida da biblioteca da E, girada 180° (a torneira para a parede),
+  com a cuba no tamanho e no lugar de antes. A pedra segue de ponta a ponta com as faixas da própria peça em espelho,
+  no tom de antes.
+- **Ilha gourmet** (`ilha_gourmet`):
+  - O tampo é a chapa do Dekton Danae da foto oficial (`danae_foto.textura`), com a quina arredondada e a beira mais
+    escura.
+  - O cooktop de 4 bocas é o da biblioteca.
+  - Das 7 banquetas ficam 5: a banqueta da biblioteca da E, com o encosto para fora, empurrada 55% para baixo do tampo.
+    Depois, a pedido do usuário ("distribua igualmente as cadeiras ao longo da bancada da ilha"), elas ficam
+    distribuídas por igual no comprimento: 54,6 entre elas e meio vão em cada ponta.
+  - O piso da faixa é refeito, junto com uma volta de 4 unidades em torno do tampo (a borda do tampo de antes, um pouco
+    maior no 12K) e o retângulo claro antigo à esquerda; a sombra curta do tampo cai só aí.
+
+Como foi aplicado:
+- a final e a prancha numa passada, e a ilha de novo, com as banquetas redistribuídas (`OPCOES=""`, só a final);
+- os 12K, restaurados do commit anterior e refeitos de uma vez com `SO_12K=1 BASE=<final de antes>`, com a final do commit
+  anterior no registro. Uma segunda passada da ilha registrada contra a final já mudada deixava a borda do tampo
+  deslocada.
