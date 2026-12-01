@@ -6052,3 +6052,56 @@ Como foi aplicado:
 - os 12K, restaurados do commit anterior e refeitos de uma vez com `SO_12K=1 BASE=<final de antes>`, com a final do commit
   anterior no registro. Uma segunda passada da ilha registrada contra a final já mudada deixava a borda do tampo
   deslocada.
+
+### Casa E Térreo, 01/12 (3): os 12 pedidos seguintes sobre o 12K B (`terreo_casae_0112c.py`)
+
+Doze pedidos do usuário sobre o 12K B do Térreo da Casa E, numa rodada só. Imagens corrigidas:
+- a final;
+- a prancha;
+- os 12K A e B, pelo registro local de cada item (0,992 a 1,000).
+
+Antes/depois: `POE642_CasaE/renders/POE642_CasaE_PH_Terreo_0112c_antes_depois.jpg`.
+
+- **Piscina no tom da Casa D** (`piscina_tom`): a água da E (fundo HSV 88/36/135, raso 88/36/171) vai ao tom da D (108/46/127 e
+  108/45/165). O matiz sobe 40°, a saturação x 1,27 e o claro x 0,95, em todos os px de água da piscina, da prainha e
+  do spa. Os reflexos claros no meio da água recebem o matiz novo (não ficam amarelados). O Bege, os vidros e os
+  rótulos ficam.
+- **Bancada da gourmet** (`bancada_gourmet`): a linha cinza-clara em volta do granito sai. Cada borda recebe o granito de logo para
+  dentro; junto da churrasqueira e da cuba, o de mais adiante na mesma linha. O granito vai até a geladeira (o vão cinza
+  sai). A frente do tampo ganha o fio escuro e a sombra curta no piso.
+- **Jardim** (`jardim_contorno`): o retângulo do PDF (1876,8 a 2217,2 x 1048,3 a 1121,9). Por fora, os halos e as barras escuras saem (o
+  travertino de logo ao lado). Por dentro, a grama de logo para dentro nas bordas, com uma sombra interna curta: a
+  borda nítida do canteiro.
+- **Portas do escritório** (`portas_escritorio`): as duas folhas de correr da parede esquerda se encontram no meio do vão (y 1054,3),
+  com o fio da junta.
+- **Piso em frente ao armário do escritório** (`piso_escritorio`): a faixa clara com pontinhos logo abaixo do armário sai. Vem o travertino de logo abaixo;
+  atrás da cadeira, o da mesma linha mais à esquerda.
+- **Poltrona e vaso do escritório** (`canto_escritorio`): o piso do canto (a poltrona de antes, o vaso cortado pela cortina e as sombras)
+  é refeito com o travertino limpo do living, no tom do escritório. Entram a poltrona creme com o aro de madeira da
+  biblioteca (a das poltronas do living), no lugar e no giro de antes, e o vaso de folhagem do hall, inteiro e fora da
+  cortina.
+- **Cortina do escritório** (`cortina_escritorio`): a cortina da fachada direita na C4, como no living. O PNG de linho em ondas, 12 de
+  pano, o trilho junto ao vidro, de 919,5 a 1187,3. A sobra da cortina de antes vira o armário (no tom de logo ao lado)
+  e o piso de logo ao lado; na altura da mesa, o piso de logo abaixo.
+- **4 folhas do living** (`folhas_living`): as folhas 3 e 4 da fachada de baixo (só os fios, sem o vidro) recebem o vidro da folha 2.
+  É o perfil dela, linha a linha, no centro de cada uma.
+- **Degraus do jardim** (`degraus`): os 10 degraus num tom só, um pouco mais escuro que o dos degraus estreitos (173/196/214). Os
+  patamares 1 e 4, os maiores, eram mais claros e com degradê. Cada nível visível é levado a esse tom pelo tom local
+  dele: a média numa janela larga, sem as sombras e os fios. O grão, as sombras e os fios de cada degrau ficam.
+- **Parede da garagem** (`parede_garagem`): o fio escuro a 3 unidades da face, ao longo da parede da direita, sai (o cinza da parede).
+- **Paredes do lavabo** (`paredes_lavabo`): o mesmo fio sai da parede do escritório e do lavabo (x 2486). O bloco à direita do lavabo
+  (2488 a 2638 x 1288,7 a 1328,4) vira o retângulo cinza chapado, sem o disco claro embaixo nem a grama no canto.
+- **Soleiras do hall** (`soleiras_hall`): a fachada de baixo do hall, pelo PDF. Três soleiras no travertino mais escuro da porta
+  principal (o grão dela):
+  - a da esquerda (2114 a 2213,6 x 1548,5 a 1560);
+  - a de baixo (2328 a 2488 x 1575 a 1587,5);
+  - a da direita (2476 a 2488 x 1497 a 1587,5).
+  
+  Os halos e os tracejados em volta saem. O bloco e os batentes ficam no cinza chapado, e as folhas no vidro das
+  folhas do living.
+
+Notas de aplicação:
+- Uma cópia de piso que pega a mesa: a sobra da cortina de antes, na altura da mesa, vinha da esquerda e trazia a ponta
+  da mesa. Agora vem de logo abaixo. As imagens foram restauradas do HEAD e a rodada reaplicada uma vez só.
+- Os 12K são corrigidos numa execução só, com a final de antes como base do registro (lida antes de gravar a final
+  nova).

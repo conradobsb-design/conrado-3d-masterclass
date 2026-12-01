@@ -88,7 +88,7 @@ Atualizada em 01/12.
 | M13 | FEITO | (o rótulo "AMBIENTE" riscado) | O espaço da ducha, entre a sauna e o vestiário (1190-1327 x 770-910), está sem rótulo. |
 | M14 | FEITO | (referência da cascata) | A cascata está no lugar que o usuário marcou, no pé da piscina principal (lâmina 895-940 x 899-915), vista de cima. O revestimento de mármore vai de fora a fora (870,5-966 x 915-925), a água sai dele, e há respingos e ondas em anéis. O ressalto na parede ao lado está no R26-a. |
 
-## Térreo (70 pedidos)
+## Térreo (82 pedidos)
 
 | nº | situação | ambiente | o que está no 12K B |
 |---|---|---|---|
@@ -162,6 +162,18 @@ Atualizada em 01/12.
 | 068 | FEITO (Térreo 0112b) | cozinha, parede de baixo | A parede é o grafite liso de face reta, sem o fio claro e o escuro por dentro e sem a lasca branca no canto; o piso do canto foi refeito. |
 | 069 | FEITO (Térreo 0112b) | gourmet, brises | A franja cinza serrilhada do lado de baixo das 4 lâminas saiu (o piso de logo além). Dentro das lâminas nada mudou. |
 | 070 | FEITO (Térreo 0112b) | plataforma da gourmet, guarda-corpo | O guarda-corpo do PDF, na folha de vidro dos guarda-corpos da Casa A. Em cima, a 4 unidades da borda, de 862 até o T de CIRCULAÇÃO GOURMET (1582,7). À esquerda, de 308 até a piscina (908,7). |
+| 071 | FEITO (Térreo 0112c) | piscina, prainha e spa | No tom da piscina da Casa D ("esse é o tom da piscina da casa D, façamos o mesmo na casa E"): o fundo e o raso no azul acinzentado da D (H 108), os reflexos claros sem o amarelado. |
+| 072 | FEITO (Térreo 0112c) | gourmet, bancada | A linha cinza em volta do granito saiu; o granito vai até a geladeira; a frente do tampo com o fio escuro e a sombra curta no piso. |
+| 073 | FEITO (Térreo 0112c) | jardim (living) | O contorno no retângulo do PDF, nítido, com a sombra interna curta; os halos e as barras escuras em volta saíram. |
+| 074 | FEITO (Térreo 0112c) | escritório, portas | As duas folhas de correr da parede esquerda se encontram no meio do vão, com o fio da junta. |
+| 075 | FEITO (Térreo 0112c) | escritório, cortina | A cortina da fachada direita na C4, como no living, com o trilho junto ao vidro; a sobra da de antes saiu. |
+| 076 | FEITO (Térreo 0112c) | escritório, piso e armário | A faixa clara com pontinhos em frente ao armário saiu (o travertino de logo abaixo). |
+| 077 | FEITO (Térreo 0112c) | living, fachada de baixo | As folhas 3 e 4 no mesmo vidro das folhas 1 e 2 ("mantenha o mesmo material das folhas de vidro para as quatro"). |
+| 078 | FEITO (Térreo 0112c) | escada do jardim (DESCE PARA O JARDIM) | Os 10 degraus num tom só, um pouco mais escuro; os dois patamares maiores sem o tom claro e o degradê. As sombras e os fios de cada degrau ficam. |
+| 079 | FEITO (Térreo 0112c) | garagem, parede da direita | A linha preta vertical dentro da parede saiu; a parede é o cinza chapado. |
+| 080 | FEITO (Térreo 0112c) | lavabo e escritório, paredes | A mesma linha saiu da parede do escritório e do lavabo; o bloco à direita do lavabo no cinza chapado, retângulo exato. |
+| 081 | FEITO (Térreo 0112c) | escritório, poltrona e vaso | A poltrona creme com o aro de madeira da biblioteca (a do living) no lugar da de antes; o vaso de folhagem do hall inteiro, fora da cortina; o piso do canto refeito. |
+| 082 | FEITO (Térreo 0112c) | hall, fachada de baixo | As três soleiras pelo PDF, no travertino mais escuro da porta principal, sem os halos e tracejados; o bloco e os batentes no cinza chapado; as folhas no vidro das folhas do living. |
 
 ## Regras gerais (no Térreo)
 
