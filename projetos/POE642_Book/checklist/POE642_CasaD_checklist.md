@@ -1,6 +1,6 @@
 # Casa D: lista conferida dos pedidos (atualizada a cada rodada)
 
-Todos os pedidos da conversa para a Casa D (79 no Térreo, 24 no Subsolo: os 18 da conferência e os 6 de 01/12) e as regras gerais que valem para ela, conferidos um a um no último 12K B entregue. Pedido trocado depois pelo usuário: vale o mais recente. Nos itens dados como feitos, as observações (restos vistos no caminho) também foram limpas nas levas 3011a–d.
+Todos os pedidos da conversa para a Casa D (79 no Térreo, 26 no Subsolo: os 18 da conferência e os 8 de 01/12) e as regras gerais que valem para ela, conferidos um a um no último 12K B entregue. Pedido trocado depois pelo usuário: vale o mais recente. Nos itens dados como feitos, as observações (restos vistos no caminho) também foram limpas nas levas 3011a–d.
 
 Situação: **FEITO** (com a leva que corrigiu, quando foi corrigido depois da conferência), **EM ANDAMENTO**, — (não é um pedido de desenho: aprovação, pergunta, processo).
 
@@ -118,6 +118,8 @@ Atualizada em 01/12.
 | 022 | FEITO (Subsolo 0112) | Vestiário | Granito marrom limpo de parede a parede, sem os pontinhos brancos e sem a faixa dupla à direita; cuba e torneira mantidas (pedido: "revise essa bancada também"). |
 | 023 | FEITO (Subsolo 0112) | WC DCE e DCE 1 | Nas duas janelas, a soleira no vão de face a face (do caixilho à face de fora), as pontas das paredes retas e o travertino em frente refeito (pedido: "revise o piso em frente as janelas"). |
 | 024 | FEITO (Subsolo 0112) | WC DCE | Folhas do box lisas de parede a parede, piso em volta delas e entre o box e a bancada refeito, granito limpo, sem a faixa dupla de baixo (pedido: "revise a bancada e o piso - principalmente rente as folhas de box"). |
+| 025 | FEITO (Subsolo 0112) | Hall da escada | O Bege Bahia acima da parede da escada, à esquerda do primeiro degrau e acima do trilho da porta da academia refeito sem as faixas de remendo; SOBE PARA O TÉRREO de novo na Kalam, sem as letras serrilhadas (12K B), e sem o retângulo do remendo atrás das letras (12K A) (Subsolo 0112b) (pedido: "corrija as falhas no piso no entorno da escada e o rótulo"). |
+| 026 | FEITO (Subsolo 0112) | Academia | A faixa clara de piso antigo entre o caixilho da fachada de vidro e o vinílico saiu: o vinílico da academia vai até o caixilho, de cima a baixo da janela (Subsolo 0112b) (pedido: "e em frente a janela da academia também, corrija o piso"). |
 
 ## Regras gerais (nas duas plantas)
 

@@ -5843,3 +5843,17 @@ finais, na prancha e nos 12K A e B (pelo registro local de cada correção):
 
 Antes/depois: `POE642_CasaD/renders/POE642_CasaD_PH_Subsolo_0112_antes_depois.jpg`. Checklist da Casa D com os 6
 pedidos (Subsolo 019 a 024): `POE642_Book/checklist/POE642_CasaD_checklist.md`.
+
+### Casa D Subsolo, 01/12 (3): o entorno da escada, o rótulo dela e o piso em frente à janela da academia (`subsolo_casad_0112b.py`)
+
+- **Entorno da escada SOBE PARA O TÉRREO** (`escada_piso`): o Bege Bahia acima da parede de cima da escada (a faixa
+  esbranquiçada e manchada), à esquerda do primeiro degrau e acima do trilho da porta de correr da academia refeito com
+  a trama do hall limpo, no tom do piso em volta, nítido nas faces da escada, das paredes e do trilho.
+- **Rótulo** (`rotulo_escada_b`, `rotulo_escada_a`): no 12K B as letras da Kalam estavam serrilhadas (dentes das
+  emendas do remendo antigo): o piso atrás é refeito e as duas linhas voltam na Kalam pelos dados do rótulo, no mesmo
+  corpo, meio e base de antes. No 12K A, o retângulo claro do remendo antigo atrás das letras da Inter sai; as letras
+  ficam intactas.
+- **Janela da academia** (`academia_janela`): a faixa clara de piso antigo entre o caixilho da fachada de vidro e o
+  vinílico sai; o vinílico da academia vai até o caixilho (as tábuas da mesma linha), de cima a baixo da janela.
+
+Antes/depois: `POE642_CasaD/renders/POE642_CasaD_PH_Subsolo_0112b_antes_depois.jpg`; checklist: Subsolo 025 e 026.
