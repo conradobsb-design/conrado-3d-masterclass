@@ -5761,3 +5761,43 @@ turquesa claro. Perguntado, o usuário: "aplique o mesmo cinza na casa D". O ras
 regra das outras casas (`prainha_cinza_casaa_2511.RASO`, com a parte funda pelos retângulos de
 `piscinas_sobrias_1911.FUNDO["D"]`); o pastilhado, os reflexos, as bordas e os rótulos ficam. A Casa D não tem degraus
 entre o raso e o fundo. Final A e B, prancha e 12K A e B.
+
+### Casa D, 30/11–01/12: a conferência item a item dos pedidos no 12K B (`subsolo_casad_3011.py`, `terreo_casad_3011a.py`, `terreo_casad_3011b.py`, `terreo_casad_3011c.py`, `travertino_casad_3011.py`)
+
+Como na Casa C, todos os pedidos da conversa para a Casa D (79 no Térreo, 18 no Subsolo e as regras gerais) foram
+conferidos um a um no último 12K B entregue; o que estava pela metade foi corrigido em cima dessa versão, na final A e B,
+na prancha e nos 12K A e B, em quatro levas que não se sobrepõem (cada uma pela sua área da planta). A lista conferida
+fica em `projetos/POE642_Book/checklist/POE642_CasaD_checklist.md`.
+
+- **Subsolo (`subsolo_casad_3011.py`)**: o contorno preto antigo do chuveiro e das paredes do WC DCE e do DCE 1 sai
+  (item 9, R19); os dentes e o arremate no pé da porta do WC DCE, a faixa suja atrás da folha do DCE 1 (R1, R23, R26);
+  a cama do DCE 1 sem o contorno da cama antiga (item 13); o elevador sem os braços pretos da porta e com os batentes de
+  parede, e o shaft com o X tracejado fino (item 10, R25); a faixa entre as portas do box do vestiário num cinza de
+  parede só (item 12); os arremates prateados do vestiário e da sauna, a folha da sauna começando na quina do vão (R1); a
+  fachada de vidro da sauna sem os dentes (R26); os filetes pretos da ducha (R19) e a janela da ducha no padrão (R4); as
+  faixas sujas em volta das folhas do depósito e atrás da porta da escada (R23); o fundo dos rótulos SAUNA e VESTIÁRIO
+  contínuo com o Bege Bahia (só na opção B, R10).
+- **Térreo, ala norte (`terreo_casad_3011a.py`)**: o fantasma da bacia antiga no WC DCE (item 5) e os restos do DCE e da
+  cama (itens 40 e 70), o trilho de cabides metálico (39); o piso do banho gourmet sem a faixa clonada (55/73), a bacia
+  da biblioteca no banho gourmet (R22); o deck contínuo sob as banquetas da ilha (38); o cooktop sem o retângulo técnico
+  (60); a ponta da parede de baixo da cozinha reta (27, R26); o aparador sem os riscos antigos (36); o X único fino da
+  área descoberta (R8); louceiro e despensa (61); as máquinas de lavar da biblioteca (R22) e a bancada do serviço (52);
+  a porta do serviço para a garagem e a quina do GÁS (64, 22); o painel ripado da garagem (69); o rótulo GARAGEM no
+  piso livre e o tracejado dos vãos refeito (R10); as floreiras do norte sem as linhas pretas duplas (25).
+- **Térreo, faixa do meio (`terreo_casad_3011b.py`)**: as folhas de correr da varanda e do living encostadas (56); as
+  linhas retas cinza do travertino no living e no hall (R12); as mesas da varanda com bordas limpas (59); a mancha do
+  banco da varanda (28, R23); os halos das poltronas terracota e das 4 poltronas do estar (12, 13, 21, 23); o banco B1
+  sem a linha branca (46, 53); o elevador no modelo das outras casas (R25); a bacia da biblioteca no lavabo (R22) e a
+  bancada do lavabo (1); o X único fino do jardim do lavabo (R8).
+- **Térreo, quartos e lote (`terreo_casad_3011c.py`)**: o tracejado do lote nas bordas esquerda e direita (29); o disco
+  da luminária antiga atrás das L2 (19/54); a parede do banho 2 reta (31); a borda pedra/grama e a marca na parede da
+  suíte 3 (57); a cortina da sala íntima terminando na geladeira (17); o fantasma de rótulo no vinílico da master (R10);
+  a cama da master sem as manchas laranja (35/47); o rótulo da sala íntima no piso livre (49); o piso em volta da mesa
+  do escritório (74) e as manchas de folha no vinílico (20); o tracejado do banho master em cinza claro e fino (33, R8);
+  o tapete da suíte 3 refeito (34, R23); a cunha clara no vinílico da master (8).
+- **Travertino (`travertino_casad_3011.py`)**: o living, o jantar, o hall e o lavabo sem os poros cinza do piso antigo,
+  pela mesma regra da Casa C (`travertino_casac_2611.py`; item 9, regra 12).
+
+A final B da Casa D (`..._final_rotulos_B.png`) estava atrás da final A em alguns trechos (banco B1, mesas da varanda,
+luminárias, banho gourmet, louceiro, porta e painel da garagem); as correções desses trechos não vão a ela (o 12K B, que
+é a entrega, e a final A estão em dia). Para refazê-la inteira pela final A: `rotulos_kalam_casad.py Terreo`.
