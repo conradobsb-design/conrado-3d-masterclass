@@ -5898,3 +5898,24 @@ cabine sem o X e os corrimãos das Casas A e D) fica a confirmar com o usuário.
 
 Antes/depois: `POE642_CasaE/renders/POE642_CasaE_PH_Subsolo_0112_antes_depois.jpg`; checklist:
 `POE642_Book/checklist/POE642_CasaE_checklist.md` (Subsolo).
+
+### Casa E Subsolo, 01/12 (2): o elevador no modelo das outras casas (`subsolo_casae_0112b.py`)
+
+R25, confirmada pelo usuário ("mesmo modelo das outras casa"). A cabine da Casa E era um quadrado cinza liso com
+moldura branca e uma barra só em cima, o shaft uma faixa branca com fios, e saíam da porta dois tocos pretos com a base
+marrom sobre o vinílico. Na final, na prancha e nos 12K A e B (pelo registro local):
+
+- **Cabine** (`elevador`): o desenho de `final3840_casaa.elevador` (a cabine da Casa A de 26/10, a mesma das Casas B,
+  C e D), nas proporções da Casa A e na escala do poço da Casa E (medido no 12K B: 1954,2 a 2049,25 x 716,1 a 811,3).
+  O poço em cinza escuro com a sombra curta da cabine; a cabine em aço escovado (o fio em pé, em unidades da planta,
+  igual em qualquer escala, e o brilho largo no meio), o piso um tom mais claro com o quadro do painel e o X fino; os
+  corrimãos nos três lados sem porta, com as pontas redondas e a sombra; a porta telescópica embaixo (as quatro folhas
+  de inox no vão escuro); a soleira de inox escovado da face da cabine à face de fora da parede, entre os batentes,
+  que ficam a parede lisa. O rótulo ELEVADOR de cada imagem (`vetor_2511.letras`: Inter na final e no 12K A, Kalam no
+  12K B) é tirado antes e volta por cima, no mesmo lugar.
+- **Tocos** (`elevador_tocos`): os tocos pretos e as bases marrons viram o vinílico da mesma linha, 7 unidades para
+  dentro (as réguas correm deitadas).
+- **Shaft** (`elevador_shaft`): o fundo branco liso e o X tracejado fino de canto a canto, no cinza 172 dos
+  tracejados (`subsolo_casad_3011.elevador_shaft`, o shaft da Casa D).
+
+Antes/depois: `POE642_CasaE/renders/POE642_CasaE_PH_Subsolo_0112b_elevador_antes_depois.jpg`; checklist: R25 feita.
