@@ -5814,3 +5814,32 @@ luminárias, banho gourmet, louceiro, porta e painel da garagem); as correções
   madeira; no Subsolo, a linha escura nas faces das paredes do depósito, a emenda do piso do vestiário, a marca na porta
   dupla do depósito, a diagonal da escada reta, o pontinho amarelo junto ao pilar e o retângulo atrás de SOBE PARA O
   TÉRREO (só no 12K B).
+
+### Casa D Subsolo, 01/12 (2): portas quina a quina, boxes, bancadas e o piso junto às janelas e portas (`subsolo_casad_0112.py`)
+
+Os pedidos do cliente no 12K B do Subsolo (sauna, antessala da ducha, vestiário, WC DCE e DCE 1), aplicados nas duas
+finais, na prancha e nos 12K A e B (pelo registro local de cada correção):
+
+- **Portas quina a quina** (`porta_sauna`, `porta_vestiario`, `portas_box`): a folha da porta da sauna e a do vestiário
+  começam na quina da parede (a face do vão e a face de baixo da parede de cima), sem a lasca clara, a peça prateada,
+  o arremate e o puxador em pé; as duas folhas da divisória do vestiário (WC e ducha) vão da quina da divisória até a
+  parede, encostadas nas faces dela, no desenho das outras portas (vidro cinza com o contorno preto fino), e a
+  divisória fica na espessura da parede que segue (sem o degrau).
+- **Box e bancada do WC DCE** (`wc_box`, `wc_bancada`): as folhas de correr redesenhadas lisas, de parede a parede, no
+  vidro claro do próprio box (sem esquadria); o piso em volta delas e entre o box e a bancada refeito (sem a faixa de
+  outro tom e o retângulo antigo); o granito marrom limpo (sem os pontinhos brancos e a faixa dupla de baixo), de
+  parede a parede, com a borda escura fina só nos lados livres; a cuba e a torneira ficam.
+- **Bancada do vestiário** (`vest_bancada`): o mesmo granito limpo; a faixa de outro tom à direita do contorno vira o
+  Bege Bahia do vestiário (sem o fio claro em pé).
+- **Piso em frente às janelas do WC DCE e do DCE 1** (`janelas_dce`): o vão abaixo do caixilho, que mostrava o
+  travertino de fora manchado e as pontas das paredes arredondadas, recebe a soleira (a pedra da soleira da porta do
+  DCE), de face a face e do caixilho à face de fora; as pontas das paredes ficam retas e o travertino em frente é
+  refeito.
+- **Piso da sauna e da antessala** (`sauna_vidro`, `ducha_piso`, `pontinhos`): a faixa junto à fachada de vidro da
+  sauna sem o fio rosado e as manchas (na final, também a linha rosada junto à parede de cima); na ducha, as faixas
+  sob e sobre o trilho do box, a emenda em pé e a faixa clara junto à janela, o fio escuro e o degrau na face da parede
+  da esquerda e a face direita da parede retos (o registro, o cano e a base do chuveiro ficam); os pontinhos brancos e
+  escuros soltos no Bege Bahia da sauna, da antessala e do vestiário (só no 12K).
+
+Antes/depois: `POE642_CasaD/renders/POE642_CasaD_PH_Subsolo_0112_antes_depois.jpg`. Checklist da Casa D com os 6
+pedidos (Subsolo 019 a 024): `POE642_Book/checklist/POE642_CasaD_checklist.md`.

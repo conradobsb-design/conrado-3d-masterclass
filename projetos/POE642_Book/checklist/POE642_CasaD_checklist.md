@@ -1,6 +1,6 @@
 # Casa D: lista conferida dos pedidos (atualizada a cada rodada)
 
-Todos os pedidos da conversa para a Casa D (79 no Térreo, 18 no Subsolo) e as regras gerais que valem para ela, conferidos um a um no último 12K B entregue. Pedido trocado depois pelo usuário: vale o mais recente. Nos itens dados como feitos, as observações (restos vistos no caminho) também foram limpas nas levas 3011a–d.
+Todos os pedidos da conversa para a Casa D (79 no Térreo, 24 no Subsolo: os 18 da conferência e os 6 de 01/12) e as regras gerais que valem para ela, conferidos um a um no último 12K B entregue. Pedido trocado depois pelo usuário: vale o mais recente. Nos itens dados como feitos, as observações (restos vistos no caminho) também foram limpas nas levas 3011a–d.
 
 Situação: **FEITO** (com a leva que corrigiu, quando foi corrigido depois da conferência), **EM ANDAMENTO**, — (não é um pedido de desenho: aprovação, pergunta, processo).
 
@@ -112,6 +112,12 @@ Atualizada em 01/12.
 | 016 | FEITO | contorno do pátio | O contorno cinza de parede existe na borda esquerda do pátio (x≈556-558, y 1200-1749), na de baixo (y≈1747-1749) e na de cima (y≈1200 e y≈997). |
 | 017 | FEITO | academia, portas de vidro para o pátio | Estão no estilo do Subsolo da Casa A: 4 folhas em 2 trilhos, contorno preto fino, montantes nos encontros e a soleira clara entre as folhas e o vinílico (758-768 x 1342-1590). |
 | 018 | — | — | "Aprovado o Subsolo da casa D. Rode as versões 12k": é pedido de processo. |
+| 019 | FEITO (Subsolo 0112) | Sauna, antessala, vestiário | Sauna junto à fachada de vidro sem o fio rosado e as manchas; na antessala, a ducha sem as faixas sob e sobre o trilho do box, a emenda em pé e a faixa clara junto à janela, a face da parede reta (sem o fio escuro e o degrau) e a face direita reta; os pontinhos soltos da sauna, da antessala e do vestiário fora (pedido: "revise essas falhas no piso, principalmente próximo as janelas e portas"). |
+| 020 | FEITO (Subsolo 0112) | Porta da sauna | Folha começando na quina da parede (face do vão e face de baixo da parede), sem a lasca clara, o arremate prateado e o puxador em pé; piso logo abaixo da folha refeito (pedido: "revise essa porta - deixe-a quina a quina com a parede"). |
+| 021 | FEITO (Subsolo 0112) | Vestiário | As duas folhas da divisória (WC e ducha) da quina da divisória até a parede, encostadas nas faces, no desenho das outras portas, sem arremates e tiques; a divisória na espessura da parede; a porta do vestiário também desde a face do vão (pedido: "revise essas portas também deixando-as quina a quina"). |
+| 022 | FEITO (Subsolo 0112) | Vestiário | Granito marrom limpo de parede a parede, sem os pontinhos brancos e sem a faixa dupla à direita; cuba e torneira mantidas (pedido: "revise essa bancada também"). |
+| 023 | FEITO (Subsolo 0112) | WC DCE e DCE 1 | Nas duas janelas, a soleira no vão de face a face (do caixilho à face de fora), as pontas das paredes retas e o travertino em frente refeito (pedido: "revise o piso em frente as janelas"). |
+| 024 | FEITO (Subsolo 0112) | WC DCE | Folhas do box lisas de parede a parede, piso em volta delas e entre o box e a bancada refeito, granito limpo, sem a faixa dupla de baixo (pedido: "revise a bancada e o piso - principalmente rente as folhas de box"). |
 
 ## Regras gerais (nas duas plantas)
 
