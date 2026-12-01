@@ -301,15 +301,15 @@ def jantar(img, s=1.0, o=(0.0, 0.0), q=JANTAR):
 
 # ----------------------------------------------------------------------------------------------------------------------
 # Obs. do item 62 (o aparador do jantar, 2058 a 2093,5 x 801 a 920,4): à esquerda dele, uma faixa cinza de 3 unidades
-# (2055 a 2057,6) com a beira serrilhada, tracinhos cinza deitados e 4 bolinhas brancas soltas na beira (x≈2057; y≈823,
+# (2055 a 2057,55) com a beira serrilhada, tracinhos cinza deitados e 4 bolinhas brancas soltas na beira (x≈2057; y≈823,
 # 840, 846 e 883). A faixa vira o travertino do piso (`_trav`), até o filete escuro da beira do móvel (no 12K de
 # 2057,6; na final, a coluna 2058), com só a sombra curta e macia do móvel (`BT.SOMBRAS["movel"]`, a do retângulo
-# dele). O móvel, o filete e a base clara embaixo (até 923,3) ficam.
+# dele). O móvel, o filete e a base clara embaixo (até 924) ficam.
 # As bolinhas ficam sobre o filete: cada uma (o filete e a beira do móvel, 2057 a 2059,4) recebe o mesmo filete de
 # 4 a 5 unidades acima ou abaixo, onde ele é limpo (o filete é reto em pé).
 APARADOR = dict(zona=(2044.0, 797.0, 2093.5, 927.5), lados="ltb", pena=2.5, fora=[(2093.5, 780.0, 2110.0, 940.0)],
-                ret_peca=((2058.0, 801.0, 2093.5, 923.3), (2057.6, 801.0, 2093.5, 923.3)), sombras=BT.SOMBRAS["movel"],
-                bolinhas=[(823.9, 4.0), (840.9, -5.0), (846.5, 5.0), (883.4, 5.0)], filete=(2057.0, 2059.4), meia=1.8)
+                ret_peca=((2058.0, 801.0, 2093.5, 924.0), (2057.55, 801.5, 2093.5, 924.0)), sombras=BT.SOMBRAS["movel"],
+                bolinhas=[(824.3, 4.0), (841.3, -5.0), (846.9, 5.0), (883.8, 5.0)], filete=(2057.0, 2059.4), meia=1.8)
 
 
 def aparador(img, s=1.0, o=(0.0, 0.0), q=APARADOR):
@@ -395,7 +395,7 @@ def poltronas_estar(img, s=1.0, o=(0.0, 0.0), q=POLTRONAS, p=POLTRONA):
 # passa para o tapete à direita (2083 a 2089). No tampo, as linhas 1063,2 a 1065,4 (por dentro da beira do círculo)
 # recebem as do próprio tampo 2,6 unidades acima (os veios são deitados); no tapete, a trama 3 unidades abaixo; na
 # beira, o tampo girado (o degrau do contorno sai).
-MESINHA = dict(centro=(2072.32, 1064.92), raio=10.45, faixa=(1062.9, 1065.6), giro=17.0, anel=1.8,
+MESINHA = dict(centro=(2072.32, 1065.3), raio=10.45, faixa=(1062.9, 1065.6), giro=17.0, anel=1.8,
                miolo=((2063.0, 1062.9, 2081.7, 1065.6), (0.0, -2.6)), tapete=((2084.0, 1062.9, 2090.0, 1065.6), (0.0, 3.0)))
 
 
@@ -435,7 +435,7 @@ def mesinha_estar(img, s=1.0, o=(0.0, 0.0), q=MESINHA):
 # folhas vizinhas (a da direita: o fio preto de 0,7 unidade em volta, e na final uma linha preta inteira em cima e
 # embaixo). A folha ganha o mesmo contorno, por fora do vidro (o vidro fica inteiro), no preto medido no fio da folha
 # vizinha: no 12K, de 0,7 unidade; na final, de 1 px (as linhas 1222 e 1225 e as colunas das pontas).
-FOLHA_INTIMA = dict(caixa=((1453.0, 1222.0, 1552.0, 1226.0), (1453.2, 1222.2, 1552.1, 1225.25)), larg=(1.0, 0.7),
+FOLHA_INTIMA = dict(caixa=((1453.0, 1222.0, 1552.0, 1226.0), (1453.2, 1222.75, 1552.1, 1225.8)), larg=(1.0, 0.7),
                     vizinha=(1570.0, 1218.6, 1600.0, 1221.0))
 
 
@@ -460,19 +460,280 @@ def folha_intima(img, s=1.0, o=(0.0, 0.0), q=FOLHA_INTIMA):
 # (`_trav`); o vaso (o disco medido, de raio 23,3 e 23,6) e as folhas (o verde, também as que passam da borda) ficam
 # por cima, com a sombra curta e macia dos móveis (`BT.SOMBRAS["movel"]`); as paredes, o ripado e a faixa clara da ponta
 # da parede ficam como estão (e fazem a mesma sombra curta).
-VASOS = [dict(zona=(2362.0, 912.5, 2452.0, 993.0), lados="lrb", disco=(2396.3, 940.1, 23.3),
-              fora=[(2330.0, 880.0, 2470.0, 912.5), (2426.6, 900.0, 2444.8, 977.8), (2430.3, 977.0, 2440.6, 979.0)],
-              sombra_ret=[(2426.6, 912.5, 2444.8, 978.0)]),
-         dict(zona=(2362.0, 1124.0, 2426.6, 1200.6), lados="ltb", disco=(2397.2, 1170.2, 23.6),
-              fora=[(2330.0, 1200.6, 2470.0, 1230.0), (2426.6, 1100.0, 2444.8, 1215.0)],
-              sombra_ret=[(2426.6, 1100.0, 2444.8, 1215.0)])]
+VASOS = [dict(zona=(2349.0, 912.5, 2452.0, 993.0), lados="lrb", disco=(2396.3, 940.6, 23.3),
+              fora=([(2330.0, 880.0, 2470.0, 912.5), (2426.15, 900.0, 2445.45, 978.1), (2430.2, 977.0, 2440.7, 980.0)],
+                    [(2330.0, 880.0, 2470.0, 912.5), (2426.7, 900.0, 2444.85, 978.3), (2430.2, 977.0, 2440.7, 979.4)]),
+              sombra_ret=[(2426.4, 912.5, 2445.0, 978.2)]),
+         dict(zona=(2362.0, 1122.0, 2452.0, 1200.6), lados="ltr", disco=(2397.2, 1170.7, 23.6),
+              fora=([(2330.0, 1200.6, 2470.0, 1230.0), (2426.15, 1129.0, 2445.45, 1215.0), (2430.2, 1127.9, 2440.7, 1130.0)],
+                    [(2330.0, 1200.6, 2470.0, 1230.0), (2426.7, 1129.2, 2444.85, 1215.0), (2430.2, 1128.3, 2440.7, 1130.0)]),
+              sombra_ret=[(2426.4, 1129.1, 2445.0, 1215.0)])]
 VASO = dict(sat=6.0, verde=True, alisa=0.5, fecha=0.8, pena=3.0, sombras=BT.SOMBRAS["movel"])
 
 
 def vasos_hall(img, s=1.0, o=(0.0, 0.0), q=VASOS):
-    for v in q:
-        img = _pecas_trav(img, s, o, dict(VASO, **v))
+    for v in q:                                    # (as faces das paredes, em par: final, 12K)
+        img = _pecas_trav(img, s, o, dict(VASO, **dict(v, fora=v["fora"][0 if s < 2.0 else 1])))
     return img
+
+
+# ----------------------------------------------------------------------------------------------------------------------
+# Restos pequenos no travertino junto a portas (refeito na textura do piso, `_trav`, no retângulo, com a beira do lado
+# da peça fechada e as outras macias):
+# - Obs. do item 63 (a porta de correr do hall, folha 2314 a 2463 x 1095,5 a 1100,2): logo abaixo do meio da folha, a
+#   marca cinza fantasma (2391 a 2396 x 1100,3 a 1101,8; na final, a linha 1101).
+# - Obs. do item 68 (o vão da adega, 2431 a 2441 x 703,6 a 766,6): na beira do travertino junto ao vão (x 2429,3 a
+#   2430,7), os tracinhos cinza deitados (y≈727, 740, 747, 753 a 764). O vão e a soleira (com as manchinhas claras) não
+#   entram (outra correção cuida das soleiras).
+# Os retângulos vão em par (final, 12K): a beira da peça difere um pouco entre os dois.
+TRAV_RESTOS = {"fantasma_hall": (((2388.5, 1101.0, 2399.5, 1105.0), (2388.5, 1100.8, 2399.5, 1105.0)), "lrb"),
+               "tracos_adega": (((2424.5, 697.0, 2431.0, 766.4), (2424.5, 697.0, 2430.45, 766.6)), "lt")}
+
+
+def _trav_ret(img, s, o, nome, q=TRAV_RESTOS):
+    zs, lados = q[nome]
+    z = zs[0 if s < 2.0 else 1]
+    return _pecas_trav(img, s, o, dict(zona=z, lados=lados, pena=2.0, sat=999.0))
+
+
+def fantasma_hall(img, s=1.0, o=(0.0, 0.0)):
+    return _trav_ret(img, s, o, "fantasma_hall")
+
+
+def tracos_adega(img, s=1.0, o=(0.0, 0.0)):
+    return _trav_ret(img, s, o, "tracos_adega")
+
+
+# ----------------------------------------------------------------------------------------------------------------------
+# Obs. do item 44 (o refrigerador inox da biblioteca do gourmet): o tiquinho branco na moldura de cima (1648,6 a 1649,6
+# x 476,3 a 478): a moldura (deitada) de 4 unidades à direita, nas mesmas linhas.
+TIQUE_GELADEIRA = ((1646.8, 475.2, 1651.4, 478.8), (4.6, 0.0))
+
+
+def tique_geladeira(img, s=1.0, o=(0.0, 0.0), q=TIQUE_GELADEIRA):
+    r, d = q
+    return _copia(img, s, o, r, d, "lr", 0.5)
+
+
+# ----------------------------------------------------------------------------------------------------------------------
+# Obs. do item 77 (a parede de cima do banho gourmet, 1556 a 1591,5): a beira de baixo da parede (y≈372,9 no 12K e
+# 373,3 na final A) tem dentes e pontinhos escuros serrilhados para dentro do granito. A beira fica reta: até ela, a
+# parede de 2,5 unidades acima; depois dela, o granito de 2,2 unidades abaixo (a face nítida pela cobertura). Onde a
+# folha preta da porta está desenhada junto da parede (a final B), nada muda (a porta é de outra correção).
+PAREDE_GOURMET = dict(x=(1556.2, 1591.4), face=(373.3, 372.9))
+
+
+def _aresta_h(img, s, o, x0, x1, y, antes, depois, d_antes, d_depois, pena=0.5):
+    """A face reta de parede na linha y (de x0 a x1): a faixa de `antes` unidades acima recebe a imagem `d_antes`
+    unidades acima (a parede), a de `depois` abaixo a de `d_depois` abaixo (o piso), com a borda nítida pela
+    cobertura; as pontas com a emenda suave."""
+    r = (x0, y - antes, x1, y + depois)
+    jan, reg = _reg(img, s, o, r, folga=2)
+    A, B = _desloc(img, jan, s, (0.0, d_antes)), _desloc(img, jan, s, (0.0, d_depois))
+    c = V.cob([V.ret(x0 - 5, y - antes - 5, x1 + 5, y)], jan, s, o)[..., None]
+    a = G._pena(jan, s, o, r, "lr", pena)[..., None]
+    return _por(img, jan, reg * (1 - a) + (A * c + B * (1 - c)) * a)
+
+
+def parede_gourmet(img, s=1.0, o=(0.0, 0.0), q=PAREDE_GOURMET):
+    x0, x1 = q["x"]
+    y = q["face"][0 if s < 2.0 else 1]
+    jan, reg = _reg(img, s, o, (x0 + 6, y - 1.5, x1 - 2, y + 0.5), folga=0)
+    if reg.mean(2).min() < 45:                     # a folha preta da porta (final B): fica
+        return img
+    return _aresta_h(img, s, o, x0, x1, y, 1.0, 1.6, -2.5, 2.2)
+
+
+# ----------------------------------------------------------------------------------------------------------------------
+# Item 3 (a suíte 3/escritório, o tapete de 2307,3 a 2486,6 x 1366,3 a 1484,6, com a beira creme de ~2,2 unidades;
+# o miolo já refeito em `terreo_casad_3011c.tapete_s3`, menos o canto sob a mesinha redonda):
+# 1. A beira de cima, junto do braço esquerdo do sofá (2318 a 2340,5, as linhas 1366 a 1369): escurece até um cinza
+#    azulado colado no sofá (como uma sombra que só pega a beira). Recebe a própria beira limpa logo à esquerda (2310,8
+#    a 2318,6, longe da beira em pé da ponta), nas mesmas linhas, refletida em vaivém (a beira é deitada).
+# 2. O canto entre o braço direito do sofá (2458,8) e a beira da direita do tapete (2484,45), de 1366,3 a 1400: em vez
+#    do tapete, um remendo cinza azulado chapado com uma linha escura em pé (x≈2462) e a emenda mole embaixo (y≈1399,5),
+#    e uma tira clara em pé junto ao sofá. O miolo do tapete é tecido de novo (image quilting da trama limpa do mesmo
+#    tapete, a mesma fonte de `tapete_s3`) no tom do tapete logo abaixo; a beira de cima é a mesma beira limpa (146
+#    unidades à esquerda, nas mesmas linhas). A mesinha redonda de nogueira (o tampo escuro e o friso claro em volta)
+#    fica por cima, como está, com a sombra curta e macia dos móveis (`BT.SOMBRAS["movel"]`) no tapete novo.
+TAPETE_S3_BEIRA = dict(faixa=(2318.0, 1365.6, 2340.5, 1369.4), fonte=(2310.8, 2318.6))
+CANTO_S3 = dict(zona=(2458.8, 1366.3, 2484.45, 1401.5), lados="b", pena=1.5, fonte=(2392.0, 1409.0, 2440.0, 1425.0),
+                beira=((2458.8, 1365.6, 2470.0, 1369.4), (-146.0, 0.0)), anel=(2440.0, 1401.5, 2484.0, 1412.0),
+                mesa=(2481.9, 1371.3, 18.6), friso=0.9)
+
+
+def _vaivem_x(img, s, o, r, fonte, pena=0.5):
+    """A faixa r (deitada) recebe as mesmas linhas da `fonte` (x0, x1) refletidas em vaivém ao longo dela (sem emenda:
+    o material deitado continua), com a emenda suave na ponta da esquerda."""
+    jan, reg = _reg(img, s, o, r, folga=2)
+    X0, Y0, X1, Y1 = jan
+    xs, _ = V.coords(jan, s, o)
+    f0, f1 = fonte
+    L = f1 - f0
+    u = np.mod(xs - f0, 2 * L)
+    xf = f0 + np.where(u < L, u, 2 * L - u)
+    cols = np.clip(np.round((xf - o[0]) * s - 0.5).astype(int), 0, img.shape[1] - 1)
+    fon = img[Y0:Y1][:, cols].astype(np.float32)
+    a = G._pena(jan, s, o, r, "l", pena)
+    return _por(img, jan, reg * (1 - a[..., None]) + fon * a[..., None])
+
+
+def tapete_s3_canto(img, s=1.0, o=(0.0, 0.0), q=CANTO_S3):
+    img = _vaivem_x(img, s, o, TAPETE_S3_BEIRA["faixa"], TAPETE_S3_BEIRA["fonte"])
+    z = q["zona"]
+    jan, reg = _reg(img, s, o, (z[0] - 3, z[1] - 8, z[2] + 15, z[3] + 12), folga=2)
+    Hh, W = reg.shape[:2]
+    xs, ys = V.coords(jan, s, o)
+    # a mesinha: o tampo escuro (dentro do círculo medido: a linha escura em pé ao lado fica de fora) e o friso claro
+    # em volta (`friso` u)
+    cx, cy, rmax = q["mesa"]
+    perto = (np.hypot(xs[None, :] - cx, ys[:, None] - cy) < rmax)
+    L, sat = reg.mean(2), reg[..., 2] - reg[..., 0]
+    tampo = ((L < 115) & (sat > 30) & perto).astype(np.uint8)
+    n, lab, st, _ = cv2.connectedComponentsWithStats(tampo, 8)
+    if n > 1:
+        tampo = (lab == 1 + int(np.argmax(st[1:, cv2.CC_STAT_AREA]))).astype(np.uint8)
+    from scipy import ndimage
+    tampo = ndimage.binary_fill_holes(tampo).astype(np.uint8)
+    mesa = cv2.dilate(tampo, _disco(q["friso"], s))
+    lisa = cv2.GaussianBlur(mesa.astype(np.float32), (0, 0), max(0.8, 0.5 * s))
+    a = cv2.GaussianBlur((lisa > 0.5).astype(np.float32), (0, 0), max(0.5, 0.28 * s))
+    # o tapete novo: a trama tecida, no tom do tapete logo abaixo (o anel); a beira de cima, a mesma beira limpa
+    T = TH._quilt_cru(img, s, o, q["fonte"], Hh, W, semente=3012, p=9.0)
+    anel = V.cob([V.ret(*q["anel"])], jan, s, o) > 0.99
+    sg = 4.0 * s
+    Tl = cv2.GaussianBlur(T, (0, 0), sg)
+    num = cv2.GaussianBlur(np.where(anel[..., None], reg, 0), (0, 0), sg)
+    den = cv2.GaussianBlur(anel.astype(np.float32), (0, 0), sg)[..., None]
+    razao = (num / np.maximum(den, 1e-4)) / np.maximum(Tl, 1.0)
+    g_anel = np.median(razao[anel & (den[..., 0] > 0.3)], axis=0)
+    c = 0.08
+    novo = T * (razao * den + g_anel[None, None] * c) / (den + c)
+    rb, db = q["beira"]
+    b = V.cob([V.ret(*rb)], jan, s, o)[..., None]
+    novo = novo * (1 - b) + _desloc(img, jan, s, db) * b
+    novo = novo * _sombra(a, s, BT.SOMBRAS["movel"])[..., None]
+    w = np.maximum(G._pena(jan, s, o, z, q["lados"], q["pena"]), b[..., 0]) * (1 - a)
+    return _por(img, jan, reg * (1 - w[..., None]) + novo * w[..., None])
+
+
+# ----------------------------------------------------------------------------------------------------------------------
+# Obs. dos itens 58 e 78 (o L de ripado de nogueira por fora das folhas de vidro da suíte master): na junta entre o fio
+# escuro do ripado em pé (até x≈628) e a faixa creme ao lado, tracinhos cinza e pontinhos brancos soltos, um a cada 2 a
+# 3 unidades (x 628 a 628,6, y 1334 a 1468). A junta é reta e igual de alto a baixo: as colunas dela recebem, px a px,
+# a mediana da própria coluna em 7 unidades em pé (os tracinhos, curtos e esparsos, saem; o fio e a beira do creme
+# ficam). A faixa creme (é a soleira do vão) e o canto de cima dela ficam para a correção das soleiras.
+JUNTA_L = dict(faixa=(627.75, 1334.5, 628.75, 1468.5), altura=7.0)
+
+
+def junta_l_master(img, s=1.0, o=(0.0, 0.0), q=JUNTA_L):
+    x0, y0, x1, y1 = q["faixa"]
+    jan, reg = _reg(img, s, o, (x0, y0 - q["altura"], x1, y1 + q["altura"]), folga=1)
+    k = max(3, int(q["altura"] * s) | 1)
+    med = np.stack([_mediana_y(reg[..., c], k) for c in range(3)], 2).astype(np.float32)
+    a = G._pena(jan, s, o, q["faixa"], "tb", 1.0)
+    return _por(img, jan, reg * (1 - a[..., None]) + med * a[..., None])
+
+
+def _mediana_y(canal, k):
+    """A mediana de cada px na própria coluna, numa janela de k px em pé."""
+    from scipy import ndimage
+    return ndimage.median_filter(canal, size=(k, 1), mode="nearest")
+
+
+# ----------------------------------------------------------------------------------------------------------------------
+# Item 2 (o vinílico da suíte master em volta das poltronas e da mesinha): as emendas curvas de um remendo redondo
+# antigo — à direita das poltronas, em x≈745 a 754 de y 1430 a 1500 (e a curva de baixo, até 737 x 1500), e à esquerda,
+# junto da cortina, em 650 a 670 x 1470 a 1510 —, onde as réguas de dentro e as de fora não casam. O vinílico é refeito
+# régua por régua, na faixa inteira entre a cortina e o tapete (649 a 769), das juntas deitadas de ~1445 às de ~1513
+# (as beiras da faixa nas juntas das réguas, medidas em cada imagem): cada linha recebe a mesma fileira de réguas de
+# um múltiplo inteiro do passo das réguas acima (o deslocamento achado pela correlação das juntas na faixa limpa à
+# direita, entre a emenda e o tapete), no tom do lugar (a razão lenta); as peças (as poltronas, a mesinha de nogueira,
+# a cortina e o tapete: o que não tem a cor do vinílico) ficam como estão; junto dos móveis fica o px de antes até
+# 0,7 unidade (o contorno e a sombra macia deles), passando para o piso novo em 2 unidades; junto da cortina, só a
+# beira dela (onde a fileira de cima tem a onda da cortina, as mesmas linhas já refeitas 9, 15 ou 21 unidades à
+# direita, onde ali não há peça).
+VINIL_SM = dict(zona=(649.0, 1445.0, 769.0, 1513.0), faixa=(757.0, 768.0), busca=(-95.0, -55.0), sigma=6.0,
+                dx_cortina=(9.0, 15.0, 21.0))
+
+
+def _juntas(reg, cols, s):
+    """O perfil das juntas deitadas (a variação vertical média da luminância nas colunas `cols`), linha a linha."""
+    L = reg[:, cols].mean(2)
+    g = np.abs(np.diff(L, axis=0)).mean(1)
+    return np.concatenate([g, g[-1:]])
+
+
+def vinilico_sm(img, s=1.0, o=(0.0, 0.0), q=VINIL_SM):
+    z = q["zona"]
+    b0, b1 = q["busca"]
+    jan, reg = _reg(img, s, o, (z[0], z[1] + b0 - 4, z[2], z[3] + 4), folga=2)
+    X0, Y0, X1, Y1 = jan
+    xs, ys = V.coords(jan, s, o)
+    cols = (xs >= q["faixa"][0]) & (xs < q["faixa"][1])
+    g = _juntas(reg, cols, s)
+    gz = g - cv2.GaussianBlur(g[:, None], (0, 0), sigmaX=0.1, sigmaY=3.0 * s)[:, 0]
+    # as beiras de cima e de baixo nas juntas mais perto das pedidas
+    def junta(y, r=3.0):
+        sel = np.where(np.abs(ys - y) <= r)[0]
+        return float(ys[sel[np.argmax(gz[sel])]] + 0.5 / s)
+    yt, yb = junta(z[1]), junta(z[3])
+    # o deslocamento (múltiplo do passo das réguas): a correlação das juntas da faixa limpa
+    lin = (ys >= yt) & (ys < yb)
+    a = gz[lin] - gz[lin].mean()
+    melhor, D = -2.0, int(round(-70.0 * s))
+    for d in range(int(b0 * s), int(b1 * s) + 1):
+        idx = np.where(lin)[0] + d
+        if idx.min() < 0:
+            continue
+        bb = gz[idx] - gz[idx].mean()
+        c = float((a * bb).sum() / np.sqrt((a * a).sum() * (bb * bb).sum() + 1e-9))
+        if c > melhor:
+            melhor, D = c, d
+    fon = _desloc(img, jan, s, (0.0, D / s))
+    # as peças: o que não tem a cor do vinílico (o couro claro, a nogueira escura, a cortina, o tapete)
+    L, sat = reg.mean(2), reg[..., 2] - reg[..., 0]
+    vin = (sat > 58) & (L > 100) & (L < 185)
+    nao = (~vin).astype(np.uint8)
+    nao = cv2.morphologyEx(nao, cv2.MORPH_OPEN, _disco(0.5, s))
+    from scipy import ndimage
+    nao = ndimage.binary_fill_holes(cv2.morphologyEx(nao, cv2.MORPH_CLOSE, _disco(0.8, s))).astype(np.uint8)
+    # perto dos móveis fica o px de antes (o contorno e a sombra macia deles), passando para o piso novo em 2 unidades;
+    # junto da cortina (cinza, sem cor), só a beira dela
+    nao = (cv2.GaussianBlur(nao.astype(np.float32), (0, 0), max(0.6, 0.5 * s)) > 0.5).astype(np.uint8)
+    cortina = nao * ((cv2.GaussianBlur(sat, (0, 0), max(0.6, 0.5 * s)) < 30) | (xs[None, :] < z[0] + 6)).astype(np.uint8)
+    n, lab, st, _ = cv2.connectedComponentsWithStats(nao, 8)
+    cort_ids = np.unique(lab[cortina > 0])
+    cort = np.isin(lab, cort_ids[cort_ids > 0]).astype(np.uint8)
+    movel = nao * (1 - cort)
+    d_mov = cv2.distanceTransform((1 - movel).astype(np.uint8), cv2.DIST_L2, 5) / s
+    d_cor = cv2.distanceTransform((1 - cort).astype(np.uint8), cv2.DIST_L2, 5) / s
+    perto = np.minimum(np.clip((d_mov - 0.7) / 2.0, 0, 1), np.clip((d_cor - 0.3) / 0.8, 0, 1)).astype(np.float32)
+    # o tom do lugar: a razão lenta entre o vinílico daqui e o da fonte
+    vf = (fon[..., 2] - fon[..., 0] > 58) & (fon.mean(2) > 100) & (fon.mean(2) < 185)
+    ok = (vin & vf).astype(np.float32)
+    sg = q["sigma"] * s
+    ganho = cv2.GaussianBlur(reg * ok[..., None], (0, 0), sg) / np.maximum(
+        cv2.GaussianBlur(fon * ok[..., None], (0, 0), sg), 1e-3)
+    ganho = np.clip(ganho, 0.8, 1.25)
+    novo = fon * ganho
+    fonte_ok = cv2.GaussianBlur(cv2.erode(vf.astype(np.uint8), _disco(0.6, s)).astype(np.float32), (0, 0),
+                                max(0.5, 0.4 * s))          # (onde a fonte tem peça, a cortina de cima, fica o de antes)
+    zona = G._pena(jan, s, o, (z[0], yt, z[2], yb), "tb", 0.8) * perto
+    w = zona * fonte_ok
+    out = reg * (1 - w[..., None]) + novo * w[..., None]
+    # onde a fonte tem a cortina (as ondas dela não casam), as mesmas linhas já refeitas à direita (a primeira das
+    # distâncias `dx_cortina` em que ali é vinílico, sem peça)
+    falta = zona * (1 - fonte_ok)
+    for dxc in q["dx_cortina"]:
+        D2 = int(round(dxc * s))
+        lado = np.concatenate([out[:, D2:], np.repeat(out[:, -1:], D2, axis=1)], 1)
+        nao_l = np.concatenate([nao[:, D2:], np.repeat(nao[:, -1:], D2, axis=1)], 1)
+        ok_l = cv2.GaussianBlur((1 - cv2.dilate(nao_l, _disco(0.8, s))).astype(np.float32), (0, 0), max(0.5, 0.4 * s))
+        w2 = falta * ok_l
+        out = out * (1 - w2[..., None]) + lado * w2[..., None]
+        falta = falta * (1 - ok_l)
+    return _por(img, jan, out)
 
 
 # ======================================================================================================================
@@ -481,7 +742,10 @@ ITENS = {"rotulo_banho2": (1990.0, 1540.0, 2160.0, 1720.0), "descoberta": (2150.
          "jantar": (1850.0, 700.0, 2050.0, 1000.0), "aparador": (1990.0, 760.0, 2130.0, 960.0),
          "tapete_estar": (1900.0, 990.0, 2260.0, 1110.0), "poltronas_estar": (1940.0, 1000.0, 2200.0, 1110.0),
          "mesinha_estar": (2000.0, 1020.0, 2140.0, 1110.0), "folha_intima": (1420.0, 1180.0, 1620.0, 1260.0),
-         "vasos_hall": (2330.0, 890.0, 2480.0, 1230.0)}
+         "vasos_hall": (2330.0, 890.0, 2480.0, 1230.0), "fantasma_hall": (2300.0, 1040.0, 2480.0, 1160.0),
+         "tracos_adega": (2360.0, 650.0, 2480.0, 800.0), "tique_geladeira": (1580.0, 420.0, 1720.0, 540.0),
+         "parede_gourmet": (1490.0, 330.0, 1640.0, 420.0), "tapete_s3_canto": (2290.0, 1330.0, 2500.0, 1490.0),
+         "junta_l_master": (580.0, 1300.0, 700.0, 1500.0), "vinilico_sm": (620.0, 1340.0, 800.0, 1540.0)}
 JANELA = {}
 SO_B = set()
 
