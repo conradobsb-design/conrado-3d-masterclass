@@ -5919,3 +5919,24 @@ marrom sobre o vinílico. Na final, na prancha e nos 12K A e B (pelo registro lo
   tracejados (`subsolo_casad_3011.elevador_shaft`, o shaft da Casa D).
 
 Antes/depois: `POE642_CasaE/renders/POE642_CasaE_PH_Subsolo_0112b_elevador_antes_depois.jpg`; checklist: R25 feita.
+
+### Casa E Subsolo, 01/12 (3): o Bege Bahia com as manchas reduzidas (não removidas) e os chuveiros na parede (`subsolo_casae_0112c.py`)
+
+- **Bege Bahia** (`bege_manchas`; usuário: "o piso em marmore bege bahia do subsolo da casa E está sem manchas.
+  havíamos pedido para reduzir, não remover."): a circulação, o depósito e a casa de máquinas de 5,83 m² estavam lisos.
+  Volta o desenho das manchas do Bege Bahia aprovado das outras casas: uma amostra limpa do corredor do Subsolo da Casa D
+  no 12K (o Bege Bahia do Subsolo da Casa A, com as manchas a 45%), guardada em
+  `POE642_CasaE/biblioteca-objetos/01-subsolo/bege-bahia/bege-bahia-manchas-casa-d-12k.jpg`, dividida pela luz larga dela
+  (desfoque de 200 px: ficam as nuvens e os fósseis, sai a luz do render) e tecida por image quilting (os espelhos dela,
+  retalhos de 48 px na metade da escala do 12K, semente fixa) do tamanho do Subsolo da E. O piso atual é multiplicado
+  por esse desenho, por canal: o tom, a luz e as sombras continuam os da E. Só nos px perto do tom do Bege Bahia de cada
+  ambiente (ΔE < 9 no Lab; as letras, as portas, as soleiras, a escada e as paredes ficam de fora), com a beira suave.
+  Na final, o mesmo desenho reduzido por área à escala dela. A foto da biblioteca a 45%, testada antes, saiu rosada e
+  com manchas menores que as aprovadas.
+- **Chuveiros** (`chuveiros_parede`; usuário: "mantenha os chuveiros encostados na parede cinza."): os nichos claros
+  na parede onde terminavam os braços (o da ducha embaixo, o do vestiário à direita) viram a parede de logo ao lado, com
+  o perfil dela (a mediana da mesma linha, ou coluna, nos trechos de parede dos dois lados; no 12K a parede clareia
+  junto à face e um cinza chapado aparecia como um retângulo); o braço acaba na face da parede, com a canopla encostada
+  nela. Na ducha, a mancha cinza no piso logo acima do nicho vira o travertino dos lados.
+
+Antes/depois: `POE642_CasaE/renders/POE642_CasaE_PH_Subsolo_0112c_bege_chuveiros_antes_depois.jpg`.
