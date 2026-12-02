@@ -6196,3 +6196,18 @@ Antes/depois: `POE642_CasaE/renders/POE642_CasaE_PH_Terreo_0112f_antes_depois.jp
   - **Correção:** os traços velhos saem, com o travertino de logo ao lado (na horizontal, ao longo dos veios). Entram as mesmas linhas do PDF, contínuas: o X do vazio de canto a canto (da parede de cima até o caixilho de baixo e o bloco escuro) e a linha de projeção da esquerda.
   - **Traço:** o mesmo da área de serviço descoberta, no cinza claro dos tracejados no piso claro (172, o das outras plantas). As pontas vão até o rótulo (a 2 unidades de cada linha do texto); as linhas param no aparador, no trilho de vidro e no vaso.
   - **Restos junto à soleira** ("corrija e remova os tracejados que remanesceram, junto a soleira"): no canto de baixo à direita ficavam a mancha cinza ao longo da soleira de baixo, o quadradinho escuro na beira da soleira da direita e a ponta do traço velho na quina. As faixas de piso junto às duas soleiras recebem o piso da mesma beira, copiado ao longo dela (não para dentro, onde passava o traço velho). A beira interna das soleiras recebe a própria soleira.
+
+### Casa E Térreo, 02/12 (4): o Bege em volta dos vasos da varanda (`terreo_casae_0112g.py`)
+
+O pedido "corrija o piso nessa região. note que ficou acinzentado o bege bahia" sobre o 12K B. Imagens corrigidas:
+- a final;
+- a prancha;
+- os 12K A e B, pelo registro local.
+
+Antes/depois: `POE642_CasaE/renders/POE642_CasaE_PH_Terreo_0112g_antes_depois.jpg`.
+
+- **Bege em volta dos vasos** (`vasos_varanda`):
+  - **O que estava errado:** em volta dos 2 vasos de folhagem junto ao vidro do living, o Bege ficou o antigo, mais escuro e acinzentado. No 12K B ficava entre 180 e 194, contra 208 a 215 do Bege tratado em volta, e menos quente. A causa é a máscara da troca do Bege (0112e, `bege_terreo_casae_0112e.png`): ela tem um buraco em volta de cada vaso e termina em x 1575, antes do caixilho do vidro (1583,3).
+  - **Correção:** a caixa dos vasos (1514 a 1583,2 x 1441 a 1557) recebe o Bege tratado. É a luz lisa vezes o mesmo desenho da pedra de 0112e, nas mesmas coordenadas, e por isso emenda sem marca. A luz lisa é um plano por canal, ajustado no anel de Bege em volta (fora do banco e do caixilho), depois de dividido pelo desenho.
+  - **Vasos:** os 2 vasos da biblioteca (`varanda/vaso-folhagem-b`, 44 unidades) voltam por cima, nos mesmos centros, com a sombra de móvel. No 12K saem desenhados na resolução dele, mais nítidos que os de antes, que eram ampliados da final.
+
