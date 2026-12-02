@@ -6511,3 +6511,33 @@ Pedidos do usuário, aplicados na final, na prancha e nos 12K A e B:
 
 Antes/depois: `POE642_CasaE/renders/POE642_CasaE_PH_1Pavimento_0212c_antes_depois.jpg`; checklist: seção 1º Pavimento de
 `POE642_Book/checklist/POE642_CasaE_checklist.md`.
+
+### Casa E 1º Pavimento, 02/12 (4): o Bege Bahia do Térreo nas varandas, portas mais escuras e a mesinha em nogueira com o livro (`um_pav_casae_0212d.py`)
+
+Pedidos do usuário, aplicados na final, na prancha e nos 12K A e B:
+
+- **Bege Bahia do Térreo** ("aplique o bege bahia do terreo nas varandas"): as 3 varandas recebem a pedra do Térreo da
+  própria Casa E. A fonte é o deck de baixo do Térreo (1115 a 1520 x 1505 a 1636 da final do Térreo, sem móveis,
+  rótulos nem pilares): na final, da final do Térreo; no 12K, do 12K do Térreo da mesma opção (a mesma escala, 3,62).
+  A pedra entra em blocos da largura da varanda e 131 unidades de altura, tirados ao acaso da fonte (com espelhamentos),
+  no tom médio dela e emendados com 24 unidades de mescla. Perto dos vasos e dos móveis fica a sombra de antes (a luz
+  larga do Bege velho, até 0,25 m deles).
+  - **Borda dos vasos no 12K:** a máscara do Bege vem da final e, no 12K, fica em degraus. O px colado ao vaso (até
+    0,55 unidade) leva só a diferença entre a pedra nova e a velha, e assim o fio de contorno do vaso fica; o resto
+    troca inteiro, também na sombra. Sem o halo serrilhado do Bege velho e sem o degrau da sombra antiga.
+- **Portas** ("deixe o tom das portas um pouco mais escuro, para diferenciar do piso"): as 10 folhas de madeira (as de
+  giro das suítes e dos banhos e a do vaso do banho master, as de `portas_casae_1711`) a 76%. A madeira clara do padrão
+  da D (BGR 134, 166, 202) vai a cerca de 102, 126, 154; o vinílico é 108, 143, 185. A passagem do banho master para o
+  closet master não tem folha, só a soleira.
+- **Mesinha do canto da varanda grande** ("tom nogueira e corrija para que o livro fique visivel"): a mesa tinha uma
+  sobra cinza listrada por cima, que cobria metade do livro. O lugar dela vira Bege (com o resto) e a peça da biblioteca
+  (`varanda-principal/mesa-lateral-externa`) volta na nogueira da mesa do jantar do Térreo (BGR 50, 76, 112), com o
+  livro de linho sálvia inteiro por cima (`livro-linho-salvia`, a mesma pose).
+  - **Poltrona ao lado:** a moldura creme dela tem a cor do piso e, no 12K, estava em degraus. Ela volta nítida, a
+    mesma peça e pose de `pedidos_1pav_casae_1811.VARANDA_CANTO` (`poltrona-externa-b`, 48 unidades, a frente para o
+    canto de cima à esquerda), sobre o Bege novo e com a sombra de móvel. O vaso de concreto ao lado volta por cima da
+    ponta dela, como antes.
+- Os rótulos VARANDA voltam por cima: na final e no 12K A na Inter, no 12K B na Kalam.
+
+Antes/depois: `POE642_CasaE/renders/POE642_CasaE_PH_1Pavimento_0212d_antes_depois.jpg`; checklist: seção 1º Pavimento de
+`POE642_Book/checklist/POE642_CasaE_checklist.md`.
