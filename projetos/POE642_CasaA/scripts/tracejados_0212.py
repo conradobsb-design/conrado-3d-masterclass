@@ -42,6 +42,12 @@ CLARO = dict(cor=(172.0, 172.0, 172.0), traco_claro=False, lim_traco=175.0, text
 ESCURO = dict(cor=(200.0, 200.0, 200.0), traco_claro=True, lim_traco=145.0, texto_claro=True, lim_texto=150.0)
 
 
+# piso de tábuas horizontais: o piso de logo ao lado vem primeiro do lado (a mesma tábua), depois de cima/baixo;
+# as diagonais por último (o canto encostado no rótulo)
+DESL_TABUA = ((4.0, 0.0), (-4.0, 0.0), (6.0, 0.0), (-6.0, 0.0), (0.0, 4.0), (0.0, -4.0), (8.0, 0.0), (-8.0, 0.0),
+              (0.0, 6.0), (0.0, -6.0), (0.0, 8.0), (0.0, -8.0), (-4.0, -4.0), (4.0, -4.0))
+
+
 def ret_linhas(x0, y0, x1, y1, lados="tblr"):
     """As linhas de um retângulo tracejado (t: topo, b: base, l: esquerda, r: direita)."""
     L = {"t": ((x0, y0), (x1, y0)), "b": ((x0, y1), (x1, y1)), "l": ((x0, y0), (x0, y1)), "r": ((x1, y0), (x1, y1))}
@@ -158,6 +164,51 @@ PLANOS = {
                                  piso=(2349.0, 1190.0, 2541.5, 1278.0), verde=dict(lim=6.0, area=40.0, folga=1.0),
                                  rotulo=(2440.0, 1240.0, 2504.0, 1277.0), texto=(2444.0, 1244.0, 2500.0, 1275.0)),
     },
+    "C_Terreo": {
+        # os jardins de inverno: o X de canto a canto (o do 1 não tinha o canto de cima à direita), até as 3 linhas do
+        # rótulo; os pedaços do X velho que passavam por dentro do rótulo saem, ficando só as letras
+        "jardim_inverno_2": dict(
+            ESCURO, lim_traco=105.0, linhas=x_linhas(1892.0, 820.0, 2024.0, 919.5),
+            velhas=[((1890.75, 818.0), (2024.77, 919.0)), ((2025.73, 818.0), (1889.19, 919.0))],
+            piso=(1892.0, 820.0, 2024.0, 919.5), rotulo=(1920.0, 842.0, 2000.0, 893.0),
+            texto=[(1925.0, 845.5, 1997.0, 860.0), (1928.0, 861.0, 1997.0, 874.5), (1930.0, 876.0, 1997.0, 889.5)],
+            inpaint_rot=True, lim_texto=118.0, linhas_rot=3),
+        "jardim_inverno": dict(
+            ESCURO, lim_traco=105.0, linhas=x_linhas(1775.0, 934.0, 2024.5, 1193.0),
+            velhas=[((1773.58, 934.0), (2025.76, 1192.0)), ((2025.05, 934.0), (1772.5, 1192.0))],
+            piso=(1775.0, 934.0, 2024.5, 1193.0), rotulo=(1840.0, 988.0, 1972.0, 1024.0),
+            texto=[(1846.0, 991.5, 1967.0, 1005.0), (1866.0, 1006.5, 1940.0, 1021.0)],
+            inpaint_rot=True, lim_texto=125.0),
+        # a área de serviço descoberta: o mesmo X, de canto a canto, agora até as 3 linhas do rótulo (parava a 9-12
+        # unidades dele); para na fileira das portas de vidro
+        "servico_descoberta": dict(
+            ESCURO, lim_traco=140.0, linhas=x_linhas(2475.0, 67.0, 2705.5, 246.5),
+            velhas=[((2474.92, 67.0), (2703.06, 243.0)), ((2705.72, 67.0), (2477.37, 243.0))],
+            piso=(2475.0, 67.0, 2705.5, 246.5), objetos=[(2470.0, 99.5, 2710.0, 105.0)],
+            rotulo=(2549.0, 154.0, 2637.0, 200.0), texto=(2553.0, 157.0, 2633.0, 197.5), linhas_rot=3),
+        # os retângulos dos closets (sobre a madeira): o traço fino claro; o do master 1 encosta no rótulo embaixo
+        "closet_master_1": dict(
+            ESCURO, desl=DESL_TABUA, cinza_max=50.0, mesmo_lado=True, melhor=True, lim_traco=150.0, perto=2.5, linhas=ret_linhas(950.5, 410.5, 979.5, 488.2),
+            velhas=ret_linhas(950.5, 410.5, 979.5, 488.2), piso=(944.0, 404.0, 986.0, 488.8),
+            rotulo=(925.0, 488.8, 1005.0, 520.0), texto=(928.0, 488.9, 1002.0, 518.0),
+            texto_claro=False, lim_texto=100.0, texto_px=100.0),
+        "closet_master_2": dict(
+            ESCURO, desl=DESL_TABUA, cinza_max=50.0, mesmo_lado=True, melhor=True, lim_traco=152.0, perto=2.5, linhas=ret_linhas(967.5, 867.5, 1039.5, 898.2),
+            velhas=ret_linhas(967.5, 867.5, 1039.5, 898.2), piso=(961.0, 861.0, 1046.0, 902.5)),
+        # o banho master 1: só a linha de baixo, no piso, parando no vidro e no vaso; os lados de cima e dos lados
+        # ficavam na beira do piso, junto às paredes, e saem
+        "banho_master_1": dict(
+            CLARO, lim_traco=205.0, perto=2.5,
+            linhas=[((750.0, 355.0), (895.0, 355.0))],
+            velhas=[((750.0, 355.0), (895.0, 355.0))] + ret_linhas(750.5, 327.5, 894.5, 355.0, "tlr"),
+            piso=(750.0, 327.0, 895.0, 358.5),
+            objetos=[(829.0, 320.0, 831.8, 360.0), (852.5, 326.0, 873.0, 359.5), (758.0, 324.0, 773.0, 334.0)]),
+        # o deck: os restos de traço cinza sobre as tábuas
+        "deck": dict(
+            CLARO, piso=(945.0, 1027.0, 1015.0, 1045.0), so_final=True,
+            copias=[((993.5, 1029.3, 997.5, 1031.2), (-8.0, 0.0), "", 0.5),
+                    ((947.5, 1040.6, 1013.5, 1043.0), (0.0, -2.6), "lr", 1.0)]),
+    },
     "E_1Pavimento": {
         # o vazio sobre o hall: o X de canto a canto (o canto de baixo à esquerda no topo do bloco escuro), parando no
         # guarda-corpo de vidro; o trecho do guarda-corpo clareado pelo traço velho volta inteiro (copiado ao longo dele)
@@ -204,8 +255,8 @@ PLANOS = {
 
 
 def _janela(q):
-    x0, y0, x1, y1 = q["piso"]
-    return (x0 - 12.0, y0 - 12.0, x1 + 12.0, y1 + 12.0)
+    x0, y0, x1, y1 = q["piso"]                    # (o registro pega mais 60 em volta: fica dentro da prancha)
+    return (max(x0 - 12.0, 61.0), max(y0 - 12.0, 61.0), min(x1 + 12.0, 3779.0), min(y1 + 12.0, 2099.0))
 
 
 def item_q(planta, nome):
@@ -244,6 +295,8 @@ def _faixa(img, s, o, q):
 
 def aplicar(img, planta, nome, s=1.0, o=(0.0, 0.0)):
     q = item_q(planta, nome)
+    if q.get("so_final") and s > 1.5:             # o 12K já está limpo ali (o Topaz apagou o resto): nada a fazer
+        return img
     if q.get("fundo"):
         # o piso inteiro num tom só (vazios e shafts brancos lisos): o desenho velho sai todo
         r = q["piso"]

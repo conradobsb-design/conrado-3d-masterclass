@@ -6300,3 +6300,26 @@ Antes/depois:
   - A linha para nas lâminas do brise e no pilar. Entre as duas últimas lâminas ficam uns 15 unidades do traço antigo, sob a sombra delas.
 
 A área de serviço descoberta do Térreo não tem X (não foi acrescentado). O rótulo do jardim de inverno na final (Inter) tem letras falhadas; no 12K B (Kalam) ele está inteiro.
+
+### Tracejados no padrão, 02/12: Casa C Térreo (`tracejados_0212.py C_Terreo`)
+
+Antes/depois: `POE642_CasaC/renders/POE642_CasaC_PH_Terreo_0212_tracejados_antes_depois.jpg`.
+
+- **Jardins de inverno 1 e 2 e área de serviço descoberta:**
+  - Um X só, de canto a canto, contínuo até 2 unidades de cada linha do rótulo.
+  - Os rótulos têm 3 linhas (`linhas_rot=3`, "JARDIM DE / INVERNO 2 / A: 3,78 m²" e "A. SERVIÇO / DESCOBERTA / A: 11,7 m²"), e `texto` é uma caixa por linha.
+  - O X velho cruzava o rótulo. O resto dele dentro do rótulo é preenchido em volta das letras (`inpaint_rot`).
+  - As caixas das linhas são largas o bastante para o Kalam do 12K B (mais largo que o Inter).
+  - Na área de serviço, o X para na fileira de esquadrias (`objetos`).
+- **Closets da suíte master (1 e 2):**
+  - O contorno no traço fino (cinza 200).
+  - O traço velho sai com opções novas para piso de tábuas:
+    - `DESL_TABUA`: o piso vem primeiro do lado, da mesma tábua.
+    - `cinza_max`: só o cinza conta como traço, não a tábua clara do 12K.
+    - `mesmo_lado`: a fonte fica do mesmo lado da linha velha, com uma 2ª passada sem a restrição para o que sobrar junto ao rótulo.
+    - `melhor`: entre as fontes válidas, a de tom mais perto do piso em volta, sem trazer a junta da tábua vizinha.
+  - No closet 1, `texto_px` protege só os pixels das letras de CLOSET. O cinza do traço velho colado no "T" sai.
+- **Banho master 1:** só a linha do piso, parando no vidro e no vaso, no cinza 172 (piso claro).
+- **Deck:** saíram os restos de traço sob "DESCE PARA O JARDIM", copiando a mesma tábua 2,6 unidades acima. Só na final e na prancha (`so_final`): nos 12K A e B ali já estava limpo.
+
+A janela do registro no 12K (`_janela`) agora fica dentro da prancha: a área de serviço encosta na borda de cima.

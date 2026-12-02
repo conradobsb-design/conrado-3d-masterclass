@@ -137,6 +137,7 @@ Atualizada em 30/11, com as levas 2711e a 2711j aplicadas (a entrega das levas e
 | 125 | FEITO | garagem | Os 3 carros têm o contorno limpo e o piso em volta foi refeito, sem o anel. |
 | 126 | FEITO | sala TV, mesa redonda | O tapete em volta da mesa está sem falha, e há adornos sobre ela (livros ART e vaso). |
 | 127 | — | geral | "Revise completamente": é pedido de processo. O que falta está nos PARCIAL acima e nas regras abaixo. |
+| 128 | FEITO (0212) | tracejados no padrão | Jardins de inverno 1 e 2 e área de serviço descoberta com um X só, de canto a canto, fino (0,6), cinza 200, contínuo até 2 unidades de cada linha do rótulo e parando na esquadria. Os contornos dos 2 closets da suíte master (cinza 200) e a linha do piso do banho master 1 (cinza 172, piso claro) estão no traço fino. No deck, saíram os restos de traço sob DESCE PARA O JARDIM. Os traços velhos saíram e o piso foi refeito. |
 
 ## Regras gerais
 
@@ -149,7 +150,7 @@ Atualizada em 30/11, com as levas 2711e a 2711j aplicadas (a entrega das levas e
 | R5 | FEITO | box de vidro claro, sem esquadria preta | Os boxes dos BH 1, 2, 3, master 1, master 2 e serviço estão em vidro claro, fino e sem moldura preta. Resta o pedaço de perfil antigo no BH master 1 (ver 099-4 e R19). |
 | R6 | FEITO | portas dos quartos (vidro + folhas ripadas de madeira) | Nos quartos 1, 2 e 3 e na suíte master estão as folhas de madeira ripada por fora, as de vidro e a cortina, com as folhas se encontrando. |
 | R7 | FEITO | escadas: letra e descrição | "▲ D / DESCE PARA O SUBSOLO" e "◀ D / DESCE PARA O JARDIM" (descrição à direita da seta). O triângulo do hall é a seta de acesso da entrada, não de escada. |
-| R8 | FEITO (2711i + 2711j) | tracejados cinza claro e finos, sem tracejado de projeção | X único fino e claro na área de serviço descoberta e nos 2 jardins de inverno; as 5 claraboias em cinza claro (172), finas. |
+| R8 | FEITO (2711i + 2711j + 0212) | tracejados cinza claro e finos, sem tracejado de projeção | X único fino e claro na área de serviço descoberta e nos 2 jardins de inverno, de canto a canto e até o rótulo (0212, ver 128). As 5 claraboias estão em cinza claro (172), finas. |
 | R9 | FEITO | fundo branco, sem hachura | O fundo é branco e não há tracejado do lote. |
 | R10 | FEITO (2711h) | rótulos padronizados e discretos | Fundos dos rótulos contínuos com o piso. |
 | R14 | FEITO | cortina C4 (hall e estar) | Ver item 114. |
@@ -163,5 +164,5 @@ Atualizada em 30/11, com as levas 2711e a 2711j aplicadas (a entrega das levas e
 
 ## Contagem
 
-- pedidos: — 6 · FEITO 121
+- pedidos: — 6 · FEITO 122
 - regras: FEITO 18

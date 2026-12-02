@@ -253,8 +253,12 @@ def _x_unico(img, s, o, q):
             ok &= ~dentro_r(Xa, Ya, r, m)
         return ok
 
-    def traco(La):
-        return La > q["lim_traco"] if q["traco_claro"] else La < q["lim_traco"]
+    def traco(La, Ca=None):
+        m = La > q["lim_traco"] if q["traco_claro"] else La < q["lim_traco"]
+        # `cinza_max` (madeira): o traço velho é cinza (R - B pequeno); a tábua clara do 12K não conta como traço
+        if q.get("cinza_max") is not None and Ca is not None:
+            m &= Ca < q["cinza_max"]
+        return m
 
     def dist(Xa, Ya):
         return np.min([_dist_linha(Xa, Ya, a, b) for a, b in q["velhas"]], axis=0)
@@ -280,10 +284,26 @@ def _x_unico(img, s, o, q):
     # 1. os traços velhos: a faixa das linhas velhas e o que for claro perto delas, fora do rótulo; o piso de logo
     #    ao lado (o primeiro deslocamento que cai no piso, longe das linhas, do rótulo e dos objetos)
     L = reg.mean(2)
+    C = reg[..., 2] - reg[..., 0]
     dm = dist(X, Y)
     sem_txt = (-1e9, -1e9, -1e9 + 1, -1e9 + 1)
     tex, rot = q.get("texto") or sem_txt, q.get("rotulo") or sem_txt
-    livre = no_piso(X, Y) & ~dentro_r(X, Y, tex)
+    # `texto` pode ser uma caixa ou uma lista delas (uma por linha do texto)
+    texs = list(tex) if isinstance(tex[0], (tuple, list)) else [tex]
+    tex = texs[0]
+    livre = no_piso(X, Y)
+    for tx in texs:
+        livre &= ~dentro_r(X, Y, tx)
+    # `texto_px`: o traço velho passa por dentro do rótulo; ficam só os pixels das letras (claros ou escuros além de
+    # `texto_px`), não a caixa inteira
+    letras = np.zeros((Hh, W), bool)
+    if q.get("texto_px") is not None:
+        lp = q["texto_px"]
+        letras = dentro_r(X, Y, rot) & ((L > lp) if q["texto_claro"] else (L < lp))
+        letras = cv2.dilate(letras.astype(np.uint8), np.ones((3, 3), np.uint8)) > 0
+        if q.get("cinza_max") is not None and q["texto_claro"] != q["traco_claro"]:
+            letras &= ~traco(L, C)            # o cinza do traço velho colado na letra não é letra
+        livre &= ~letras
     # as plantas (`verde`: o verde das folhas sobre a grama, G - R acima de `lim`, manchas de `area` unidades² ou
     # mais): ficam como estão (menos os traços cinza velhos por cima delas) e as linhas novas param a `folga` delas
     verde = np.zeros((Hh, W), bool)
@@ -306,7 +326,7 @@ def _x_unico(img, s, o, q):
         livre &= ~(borda & ~(traco(L) & cinza) & (dm >= q["meia"] + 0.5))   # na faixa do traço velho: folha por folha
         e_ = max(1, int(round(v.get("folga", 1.0) * s)))
         verde = cv2.dilate(verde.astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * e_ + 1,) * 2)) > 0
-    claro = traco(L) & (dm < q["perto"]) & livre
+    claro = traco(L, C) & (dm < q["perto"]) & livre
     e_ = max(1, int(round(0.4 * s)))
     claro = cv2.dilate(claro.astype(np.uint8), np.ones((2 * e_ + 1,) * 2, np.uint8)) > 0
     a = np.maximum(np.clip((q["meia"] + 0.5 - dm) / 0.5, 0, 1), claro.astype(np.float32)) * livre
@@ -318,18 +338,70 @@ def _x_unico(img, s, o, q):
         pr = cv2.inpaint(np.clip(reg, 0, 255).astype(np.uint8), m8, max(2, int(round(q.get("inpaint_r", 2.0) * s))),
                          cv2.INPAINT_TELEA).astype(np.float32)
         out = reg * (1 - a[..., None]) + pr * a[..., None]
-    for dx, dy in (() if q.get("inpaint") else q["desl"]):
+    if q.get("mesmo_lado"):
+        # `mesmo_lado` (tábuas): o piso de logo ao lado vem do mesmo lado da linha velha mais próxima (não atravessa
+        # a linha e não traz a tábua do outro lado)
+        def lado(Xa, Ya):
+            S = []
+            for (ax, ay), (bx, by) in q["velhas"]:
+                n = max(np.hypot(bx - ax, by - ay), 1e-6)
+                S.append(((Xa - ax) * (by - ay) - (Ya - ay) * (bx - ax)) / n)
+            return np.stack(S)
+        kk = np.argmin(np.stack([_dist_linha(X, Y, a, b) for a, b in q["velhas"]]), axis=0)[None]
+        Sp = np.take_along_axis(lado(X, Y), kk, 0)[0]
+    # com `mesmo_lado`, uma segunda passada sem a restrição para o que não achou piso do mesmo lado (junto ao rótulo)
+    passos = [(True, d) for d in q["desl"]] + [(False, d) for d in q["desl"]] if q.get("mesmo_lado") else \
+        [(False, d) for d in q["desl"]]
+    # `melhor` (tábuas): entre as fontes válidas, a de tom mais perto do piso em volta da faixa (não a primeira da
+    # lista), para não trazer a junta de uma tábua vizinha
+    melhor = bool(q.get("melhor"))
+    if melhor:
+        sg = max(1.0, 1.5 * s)
+        w_ = ((a < 0.01) & no_piso(X, Y)).astype(np.float32)
+        ref = cv2.GaussianBlur(reg * w_[..., None], (0, 0), sg) / np.maximum(
+            cv2.GaussianBlur(w_, (0, 0), sg), 1e-3)[..., None]
+        regb = cv2.GaussianBlur(reg, (0, 0), max(0.5, 0.6 * s))
+        custo = np.full((Hh, W), np.inf, np.float32)
+        fase = True
+    for lado_ok, (dx, dy) in (() if q.get("inpaint") else passos):
         Xs, Ys = X + dx, Y + dy
         ok = no_piso(Xs, Ys, 0.8) & (dist(Xs, Ys) > q["meia"] + 0.6) & ~dentro_r(Xs, Ys, rot, 0.5)
+        if lado_ok:
+            Ss = np.take_along_axis(lado(Xs, Ys), kk, 0)[0]
+            ok &= (np.sign(Ss) == np.sign(Sp)) | (np.abs(Sp) < 0.3)
         ui = np.clip(np.arange(W)[None, :] + int(round(dx * s)), 0, W - 1)
         vi = np.clip(np.arange(Hh)[:, None] + int(round(dy * s)), 0, Hh - 1)
-        ok &= ~traco(L[vi, ui])
+        ok &= ~traco(L[vi, ui], C[vi, ui])
         if q.get("verde"):
             ok &= borda[vi, ui] == borda
-        usa = ok & ~feito & (a > 0)
         f = reg[vi, ui]
+        if melhor:
+            if lado_ok != fase:                   # a 2ª passada só para o que a 1ª não resolveu
+                feito |= custo < np.inf
+                fase = lado_ok
+            c_ = np.abs(regb[vi, ui] - ref).sum(2)
+            usa = ok & ~feito & (a > 0) & (c_ < custo)
+            custo[usa] = c_[usa]
+            out[usa] = reg[usa] * (1 - a[usa, None]) + f[usa] * a[usa, None]
+            continue
+        usa = ok & ~feito & (a > 0)
         out[usa] = reg[usa] * (1 - a[usa, None]) + f[usa] * a[usa, None]
         feito |= usa
+    if melhor:
+        feito |= custo < np.inf
+    if q.get("inpaint_rot") and q.get("texto_px") is None:
+        letras = np.zeros((Hh, W), bool)
+        for tx in texs:
+            letras |= dentro_r(X, Y, tx, 0.5)
+    if q.get("texto_px") is not None or q.get("inpaint_rot"):
+        # dentro do rótulo o piso de logo ao lado é rótulo também: a faixa que sobrou é preenchida pela grama em volta,
+        # sem as letras ensinarem
+        resto = (a > 0.01) & ~feito & dentro_r(X, Y, rot, 2.0) & livre
+        if resto.any():
+            m8 = (resto | letras | ~no_piso(X, Y)).astype(np.uint8) * 255
+            pr = cv2.inpaint(np.clip(out, 0, 255).astype(np.uint8), m8, max(2, int(round(2.0 * s))),
+                             cv2.INPAINT_TELEA).astype(np.float32)
+            out[resto] = reg[resto] * (1 - a[resto, None]) + pr[resto] * a[resto, None]
     # 2. o rótulo de cada imagem (Inter na final e no A, Kalam no B): os px claros dentro da caixa dele, linha a linha
     #    ("prolongue os tracejados em X até o rótulo"): uma caixa para cada linha do texto e o vão entre as duas onde
     #    elas se sobrepõem; os traços chegam até `folga_rot` de cada caixa
@@ -340,9 +412,11 @@ def _x_unico(img, s, o, q):
         lin = np.where(t.any(axis=1))[0]
         cortes = np.where(np.diff(Y[lin, 0]) > 1.0)[0]
         todos = sorted(np.split(lin, cortes + 1), key=lambda g: -t[g].sum())
-        grupos = sorted(todos[:2], key=lambda g: g[0])
+        # as linhas do texto (`linhas_rot`, 2 por padrão; 3 em "A. SERVIÇO / DESCOBERTA / A: 11,7 m²")
+        nl = q.get("linhas_rot", 2)
+        grupos = sorted(todos[:nl], key=lambda g: g[0])
         # os pedacinhos soltos (o acento, a cedilha) vão com a linha a menos de 2,5 unidades deles; o resto é ignorado
-        for g in todos[2:]:
+        for g in todos[nl:]:
             dy = [min(abs(Y[g[0], 0] - Y[h[-1], 0]), abs(Y[h[0], 0] - Y[g[-1], 0])) for h in grupos]
             k = int(np.argmin(dy))
             if dy[k] <= 2.5:
@@ -351,11 +425,11 @@ def _x_unico(img, s, o, q):
             tg = np.zeros_like(t)
             tg[g] = t[g]
             caixas.append((X[tg].min(), Y[tg].min(), X[tg].max(), Y[tg].max()))
-        if len(caixas) == 2:
-            (a0, b0, c0, d0), (a1, b1, c1, d1) = caixas
+        # o vão entre duas linhas seguidas, onde elas se sobrepõem
+        for (a0, b0, c0, d0), (a1, b1, c1, d1) in list(zip(caixas[:-1], caixas[1:])):
             caixas.append((max(a0, a1), d0, min(c0, c1), b1))
     if not caixas:
-        caixas = [tex]
+        caixas = list(texs)
     F = q["folga_rot"]
     drot = np.min([np.maximum(np.maximum(c[0] - X, X - c[2]), np.maximum(c[1] - Y, Y - c[3])) for c in caixas],
                   axis=0)
