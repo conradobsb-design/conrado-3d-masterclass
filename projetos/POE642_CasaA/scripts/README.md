@@ -6436,3 +6436,34 @@ saturado que o da grande).
 
 Antes/depois: `POE642_CasaE/renders/POE642_CasaE_PH_1Pavimento_0212_conferencia_antes_depois.jpg`; checklist: seção 1º
 Pavimento de `POE642_Book/checklist/POE642_CasaE_checklist.md`.
+
+### Casa E 1º Pavimento, 02/12 (2): as respostas às perguntas (`um_pav_casae_0212b.py`)
+
+As cinco perguntas da conferência de 02/12, respondidas pelo usuário, aplicadas na final, na prancha e nos 12K A e B
+(no 12K, pelo registro local de cada item, como em `um_pav_casae_0212`):
+
+- **Criados da suíte master** (`criados`; "sim, troque"): as duas caixas quadradas e a sombra delas saem (a madeira da
+  mesma fiada, 37 unidades para fora) e entram os criados redondos do PDF (Ø 35, nos círculos do layout humanizado),
+  com o criado redondo da biblioteca da E tingido no carvalho claro dos criados de antes.
+- **Poltrona da sala íntima** (`poltrona`; "gire"): a poltrona reta sai e volta girada como no PDF, de frente para o
+  tapete e o sofá, no tamanho do PDF (a mesma peça da biblioteca, `poltrona-intima-e`, com a alfa erodida e
+  pré-multiplicada, sem halo). No lugar da antiga, o tapete e a madeira vêm de cópias em pedaços (a borda do tapete
+  medida, a faixa da esquerda, as metades de cima e de baixo e o piso à direita), sem a sombra velha.
+- **Portas dos banhos** (`porta_b1`, `_b2`, `_b3`, `_b4`, `porta_vaso`; "portas de madeira"): a barra de bronze das
+  portas de giro do vaso do banho master e dos banhos 1 a 4 sai (o piso da mesma fiada ao lado) e entra a folha de
+  madeira clara com o fio escuro das suítes (`portas_casae_1711.folha`, o padrão da Casa D), no retângulo da folha do
+  PDF. No vaso, a pinta clara na face da parede volta ao cinza da parede.
+- **Escada DESCE PARA O TÉRREO** (`escada`; "travertino veiado"): os degraus trocam a textura escovada pelo travertino
+  da opção 2 dos pisos do Térreo (`travertino_terreo_casaa_2511`), o veio ao comprido do degrau. Cada degrau guarda o
+  tom de antes (a mediana por coluna e o fator por linha, suavizados), então as sombras dos espelhos, a diagonal do
+  corte e o ▶ D ficam como estavam; os fios entre os degraus não são tocados.
+- **Varandas das suítes** (`varandas_tom`; "iguala o tom"): o Bege Bahia das varandas das suítes 2 e 1 recebe o ganho
+  por canal que leva a mediana de cada uma à da varanda grande, na mesma imagem, só na máscara do Bege
+  (`bege_1pav_casae_0212.png`): cerca de +5 a +9% na da suíte 2 e +8 a +13% na da suíte 1.
+
+Ficam como estavam: a porta de correr da suíte master para o banho master (bronze, de batente a batente); dois toquinhos
+de bronze de meia unidade na quina da parede junto à porta do vaso. A lista do que ficou para a próxima leva na seção
+anterior continua valendo, menos as cinco perguntas.
+
+Antes/depois: `POE642_CasaE/renders/POE642_CasaE_PH_1Pavimento_0212b_antes_depois.jpg`; checklist: seção 1º Pavimento de
+`POE642_Book/checklist/POE642_CasaE_checklist.md`.
