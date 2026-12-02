@@ -6163,3 +6163,30 @@ Antes/depois: `POE642_CasaE/renders/POE642_CasaE_PH_Terreo_0112e_antes_depois.jp
 - **Lavadoras mais modernas** (`lavadoras`): a lavadora de abertura frontal grafite, com o painel de vidro preto e o visor de toque. Foi gerada no Higgsfield, escolhida pelo usuário ("quero essa") e guardada em `02-terreo/area-de-servico/lavadora-frontal-moderna.png`. Vai nos 2 vãos do PDF, com o painel para o lado da área.
 - **MacBook na mesa do escritório** (`macbook`): o notebook prateado aberto, gerado no Higgsfield e guardado em `02-terreo/escritorio/macbook-aberto.png`. Tem 31 x 22 cm (o de 14"), fica na frente da cadeira e tem o teclado para ela.
 - **Bancada da área de serviço** (`bancada_servico`): a faixa marrom com pontinhos brancos logo abaixo das cubas vira a pedra da bancada, no tom das linhas limpas de logo abaixo.
+
+### Casa E Térreo, 02/12 (3): piso das lavadoras, bancada gourmet, garagem, mesa, manchas, brise e X da área descoberta (`terreo_casae_0112f.py`)
+
+Os pedidos de 02/12 (3) sobre o 12K B do Térreo da Casa E. Imagens corrigidas:
+- a final;
+- a prancha;
+- os 12K A e B, pelo registro local de cada item.
+
+Antes/depois: `POE642_CasaE/renders/POE642_CasaE_PH_Terreo_0112f_antes_depois.jpg`.
+
+- **Piso em volta das lavadoras** (`lavadoras_piso`): "corrija o entorno da máquina com o piso correto".
+  - **O que estava errado:** em volta das lavadoras grafite de 0112e ficou o retângulo cinza claro das máquinas antigas.
+  - **Correção:** o retângulo inteiro (2067,3 a 2162 x 563,8 a 617) vira o piso marrom limpo de logo abaixo do rótulo ÁREA DE SERVIÇO, em duas metades com a emenda sob as máquinas. As lavadoras voltam por cima, com a sombra delas no piso novo.
+- **Piso sob as banquetas da bancada gourmet** (`banquetas_emenda`): "corrija o piso aqui". O fio mais escuro em y ≈ 800 (o fim do remendo de quando as banquetas foram refeitas) recebe o Bege de 4 unidades abaixo, com a emenda suave.
+- **Ponta esquerda da bancada gourmet** (`bancada_gourmet`): "corrija a bancada aqui". As faixas esticadas entre a parede em L e a grelha viram o granito limpo de entre a grelha e a cuba, nas mesmas linhas.
+- **Garagem** (`garagem_borda`): "repita o efeito de baixo da garagem na parte de cima. E remova essa linha preta na vertical do piso".
+  - **Borda de cima:** o fio grafite da borda de baixo (2,2 unidades, a cor medida nele em cada imagem) também na linha do limite do PDF em cima (305,4), entre a grama e o piso.
+  - **Linha vertical:** a linha preta junto à grama na borda da direita (x 3037, de 486 a 641) sai; o piso marrom vai até a grama.
+- **Adorno da mesa de jantar** (`mesa_jantar_adorno`): "coloque outro adorno aqui". O arranjo de folhagem borrado sai (a nogueira de 46 unidades abaixo, ao longo do veio). No centro da mesa entra a tigela clara de cerâmica da biblioteca, a mesma das mesas do tapete azul e da varanda, com 40 cm.
+- **Manchas no travertino** (`manchas_escritorio`): "remova essas manchas do piso, tanto no escritório quanto na área de circulação". As quatro manchinhas cinzas junto à parede da esquerda do escritório recebem o travertino das mesmas linhas, ao lado.
+- **Brise da varanda** (`brises_varanda`): "corrija o contorno desse brise na varanda". As 4 lâminas diagonais (a 45°, 55,8 x 7,1 unidades) ficam no padrão das lâminas do deck (0112b).
+  - **O que estava errado:** a 1ª lâmina tinha os pontinhos brancos na beira de cima e o corpo liso, a 2ª a ponta arredondada, a 4ª um vinco escuro no meio. Todas tinham, embaixo e à esquerda, a face lateral clara e o halo cinza borrado.
+  - **Correção:** a franja de baixo e a beira de cima recebem o piso de logo além, na perpendicular. O corpo da 3ª lâmina (a de contorno limpo) vai nas outras três, no centro de cada uma.
+- **X da área de serviço descoberta** (`x_servico`): "corrija esse tracejado conforme estamos fazendo nas demais casas".
+  - **O que estava errado:** o X estava em 4 pontas brancas abertas longe do rótulo, além da linha de baixo.
+  - **Correção:** os traços velhos saem, com o piso de logo acima ou abaixo. Entra a regra do X único da Casa C: as mesmas linhas do PDF, contínuas. São o X do vazio de canto a canto (do canto sob o GÁS e do canto de cima à direita até a linha de projeção em 538) e a própria linha de projeção.
+  - **Traço:** fino (0,6 unidade, traços de 6 e vãos de 4, cheios nas pontas), em cinza claro (200) sobre o piso marrom, parando só em volta do rótulo de cada imagem e da folha da porta.
