@@ -6366,3 +6366,73 @@ Opções novas do motor:
 - `velhas_12k`/`linhas_12k`/`meia_12k` (em `aplicar`);
 - `janela` (em `_janela`);
 - `_perp`.
+
+### Casa E 1º Pavimento, 02/12: conferência dos pedidos, das regras e das notas do Miro no 12K B (`um_pav_casae_0212.py`)
+
+Conferência do 1º Pavimento da Casa E item a item no 12K B entregue (os 43 pedidos da lista mestra, as regras R1-R37 e
+as 9 notas do Miro), com os recortes de prova. O que estava parcial ou não feito foi corrigido nas imagens finais (a
+final, a prancha e os 12K A e B, pelo registro local de cada item; o Bege, pelo registro global dos blocos bem
+registrados). Os itens do módulo, na ordem em que entram:
+
+- **Bege Bahia das varandas** (`bege_*`, `bege_restos_s1`, `_s2`, `_vg`; item 1, R29, M08): as 3 varandas no Bege novo
+  do Térreo (`terreo_casae_0112e`): as manchas largas achatadas pela luz larga e o desenho tecido do Bege da D por cima,
+  na máscara das varandas (`bege_1pav_casae_0212.png`). Antes, os restos dos remendos viram o tom liso do Bege da própria
+  varanda: na da suíte 1, as manchas claras de borda dura em volta do vaso, a emenda em pé junto ao vidro, a faixa clara
+  à esquerda do vaso e o fundo de outro tom do rótulo VARANDA (as letras voltam por cima; a sombra do vaso é refeita);
+  na da suíte 2, a mancha branca junto ao vidro; na grande, o fio em pé com o risco marrom e o retalho claro junto à
+  borda da esquerda (o tom linha a linha, da faixa limpa ao lado) e o rabisco junto à borda de baixo.
+- **Elevador** (`elevador`, `elevador_tocos`; R25, R31): o modelo das Casas A e D, o mesmo do Térreo da E (poço, cabine
+  de aço escovado com o quadro e o X fino, corrimãos, porta telescópica e soleira de inox); os dois tocos e a régua
+  escura da soleira antiga viram a madeira da mesma fiada.
+- **Closet master** (`closet_master`, `_resto`, `_piso`, `_pintas`; item 21, R37): os cabides duplicados e
+  semitransparentes saem; o miolo de cada armário é refeito no degradê dos closets 1 a 4, com os cabides de través e o
+  varão de metal; as pontas do piso (réguas estreitas com emendas em pé) recebem as fiadas do miolo; o carimbo e os
+  pontinhos junto ao rótulo saem.
+- **Chuveiros dos banhos 1 a 4** (`chuveiros`; R30): o nicho claro aberto na parede vira a parede cinza, uma ponte entre
+  as duas pontas da parede (o tom linha a linha de uma ponta à outra, com o grão da parede); o braço sai da face.
+- **Portas** (`correr_master`, `vaso_porta`; R1, R36): a folha de correr da suíte master para o banho master vai de
+  batente a batente e a do bolsão da parede fica no mesmo bronze; a tampa em C da porta do vaso, colada fora da parede,
+  sai.
+- **Vão, claraboia e gancho** (`x_parede`, `claraboia`, `gancho_closet`; item 39, R26, R32, R33, M09): o vão na parede
+  de cima da suíte master (o tracejado pedido em 19/11) virou no 12K um traço branco grosso, em pedaços, com o X
+  encolhido no meio; a parede fica lisa e o vão volta no padrão de 02/12: o retângulo e o X de canto a canto, traço de
+  0,6, traços de 6 e vãos de 4, cheios nas pontas, no cinza 200 dos fundos escuros. A linha da claraboia do banho
+  master para no vaso e os tiques claros da linha velha nas faces das paredes saem; o gancho de bronze na quina do
+  armário do closet master sai.
+- **Vazios** (`bloco_vazio`, `vazio_escada`, `vazio_hall`, `pivotante`; R19, R23, R26, R33): o bloco escuro do vazio de
+  baixo num retângulo de parede exato, sem gancho nem lasca; as gotas pretas, os borrões, os pontinhos e os retângulos
+  claros do vazio da escada saem (o traço do X fica); a cunha cinza e a faixa clara do vazio do hall saem; a folha da
+  pivotante do Térreo vista pelo vazio esmaece como o resto do Térreo.
+- **Restos no piso** (`restos_piso`; itens 8, 21, 23, R23, R34, R37): o rótulo antigo da circulação (a mesma fiada 64
+  unidades à direita), o desenho fantasma e as manchas da copinha, o carimbo e os pontinhos do closet 2, o carimbo junto
+  à porta da suíte 1 e a folhagem antiga no pé da porta de vidro da sala íntima.
+- **Rouparia** (`rouparia`; item 17): o fio escuro que dividia o L do armário sai.
+- **Aparadores** (`aparadores`, `aparadores_fundo_e`, `_d`; item 11, R4): nas suítes master, 4, 2 e 1 o móvel parava 1,3
+  a 3,5 unidades antes da parede, com faixas claras e um fio dourado nesse vão; a parte de trás de cada aparador (com a
+  TV) desce até a face da parede. No banho 4, as linhas da esquadria que corriam pela face da parede saem (o vidro da
+  janela fica).
+- **Pontos e restos miúdos** (`pontos`, `sala_pontinhos`, `box_mancha`, `vao_suite_pontos`, `sofa_topo`,
+  `porta_s2_regua`; itens 18 e 40, R1, R23): a mancha ciano na folha da suíte 4; o resto marrom e o borrão de bronze na
+  aresta da parede da suíte 3; a mancha na quina do sofá, a emenda do tapete, a linha escura acima do encosto e a marca
+  marrom na quina do sofá; os pontinhos do piso da sala íntima; a mancha marrom no box do banho master; os pontinhos
+  dourados no vão da suíte master; o pedaço de régua da circulação que entrava na suíte 2.
+- **Janelas e cortinas** (`janelas_banhos`, `cortinas_pontas`; R4, R22): as janelas dos banhos 1 e 2 para as suítes (duas
+  placas cinza borradas) viram o vidro das outras janelas internas, com os fios de cima e de baixo; os pontinhos
+  dourados e o branco nas pontas das cortinas junto à parede das suítes 2 e 1 saem.
+- **Soleiras** (`sol_*`; R3): as 7 (banhos 1 a 4, closet master e as duas metades do correr da suíte master) no
+  travertino um tom mais escuro das Casas A, C e D (`soleiras_casad_3011.soleira`), de face a face da parede: a faixa
+  clara com o fio cinza que sobrava entre a pedra antiga e a face do lado do banho entra na pedra.
+
+Ficaram, para a próxima leva: o piso que passa por cima da cortina junto à esquadria nas suítes 1 a 4; a troca reta de
+régua no vão da porta de cada suíte; remendos leves de outra régua (master junto à porta, 1700-1733 x 795-870; sala
+íntima junto ao aparador, 2063-2083 x 1405-1440); os pontinhos sob a folha da suíte 2 e os verdes no pé da cama da
+master (tirá-los cortava a linha da folha e o tapete); os tiques e ganchos miúdos nas dobradiças das suítes 1, 2 e 3 e
+dos banhos 3 e 4; o canto de cima à direita do vazio de baixo; a canopla esquerda do banho master, metade no ar na
+quina do degrau da parede; o contorno preto grosso de algumas esquadrias (floreira, janela da sala para o vazio, fachada
+do vazio de baixo). A confirmar com o usuário: os criados da suíte master (quadrados; no PDF, redondos); a poltrona da
+sala íntima (reta; no PDF, girada ~30°); as portas dos banhos (barra de bronze ou o modelo de madeira das suítes); a
+textura da escada (passar ao travertino veiado do Térreo); o tom das varandas das suítes (um pouco mais escuro e
+saturado que o da grande).
+
+Antes/depois: `POE642_CasaE/renders/POE642_CasaE_PH_1Pavimento_0212_conferencia_antes_depois.jpg`; checklist: seção 1º
+Pavimento de `POE642_Book/checklist/POE642_CasaE_checklist.md`.
