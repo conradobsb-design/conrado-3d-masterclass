@@ -273,7 +273,9 @@ def _x_unico(img, s, o, q):
     #    ao lado (o primeiro deslocamento que cai no piso, longe das linhas, do rótulo e dos objetos)
     L = reg.mean(2)
     dm = dist(X, Y)
-    livre = no_piso(X, Y) & ~dentro_r(X, Y, q["texto"])
+    sem_txt = (-1e9, -1e9, -1e9 + 1, -1e9 + 1)
+    tex, rot = q.get("texto") or sem_txt, q.get("rotulo") or sem_txt
+    livre = no_piso(X, Y) & ~dentro_r(X, Y, tex)
     claro = traco(L) & (dm < q["perto"]) & livre
     e_ = max(1, int(round(0.4 * s)))
     claro = cv2.dilate(claro.astype(np.uint8), np.ones((2 * e_ + 1,) * 2, np.uint8)) > 0
@@ -282,7 +284,7 @@ def _x_unico(img, s, o, q):
     feito = np.zeros((Hh, W), bool)
     for dx, dy in q["desl"]:
         Xs, Ys = X + dx, Y + dy
-        ok = no_piso(Xs, Ys, 0.8) & (dist(Xs, Ys) > q["meia"] + 0.6) & ~dentro_r(Xs, Ys, q["rotulo"], 0.5)
+        ok = no_piso(Xs, Ys, 0.8) & (dist(Xs, Ys) > q["meia"] + 0.6) & ~dentro_r(Xs, Ys, rot, 0.5)
         ui = np.clip(np.arange(W)[None, :] + int(round(dx * s)), 0, W - 1)
         vi = np.clip(np.arange(Hh)[:, None] + int(round(dy * s)), 0, Hh - 1)
         ok &= ~traco(L[vi, ui])
@@ -294,7 +296,7 @@ def _x_unico(img, s, o, q):
     #    ("prolongue os tracejados em X até o rótulo"): uma caixa para cada linha do texto e o vão entre as duas onde
     #    elas se sobrepõem; os traços chegam até `folga_rot` de cada caixa
     Lo = out.mean(2)
-    t = ((Lo > q["lim_texto"]) if q["texto_claro"] else (Lo < q["lim_texto"])) & dentro_r(X, Y, q["rotulo"])
+    t = ((Lo > q["lim_texto"]) if q["texto_claro"] else (Lo < q["lim_texto"])) & dentro_r(X, Y, rot)
     caixas = []
     if t.any():
         lin = np.where(t.any(axis=1))[0]
@@ -315,7 +317,7 @@ def _x_unico(img, s, o, q):
             (a0, b0, c0, d0), (a1, b1, c1, d1) = caixas
             caixas.append((max(a0, a1), d0, min(c0, c1), b1))
     if not caixas:
-        caixas = [q["texto"]]
+        caixas = [tex]
     F = q["folga_rot"]
     drot = np.min([np.maximum(np.maximum(c[0] - X, X - c[2]), np.maximum(c[1] - Y, Y - c[3])) for c in caixas],
                   axis=0)
