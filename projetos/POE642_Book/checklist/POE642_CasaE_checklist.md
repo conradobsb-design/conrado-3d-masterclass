@@ -88,7 +88,7 @@ Atualizada em 01/12.
 | M13 | FEITO | (o rótulo "AMBIENTE" riscado) | O espaço da ducha, entre a sauna e o vestiário (1190-1327 x 770-910), está sem rótulo. |
 | M14 | FEITO | (referência da cascata) | A cascata está no lugar que o usuário marcou, no pé da piscina principal (lâmina 895-940 x 899-915), vista de cima. O revestimento de mármore vai de fora a fora (870,5-966 x 915-925), a água sai dele, e há respingos e ondas em anéis. O ressalto na parede ao lado está no R26-a. |
 
-## Térreo (89 pedidos)
+## Térreo (100 pedidos)
 
 | nº | situação | ambiente | o que está no 12K B |
 |---|---|---|---|
@@ -181,6 +181,17 @@ Atualizada em 01/12.
 | 087 | FEITO (Térreo 0112d) | living, tapete azul | Adornos: na mesa gota, a tigela clara e os livros de linho; na mesinha quadrada, o nó de cerâmica. |
 | 088 | FEITO (Térreo 0112d) | varanda | Adornos: na mesa gota, os livros ART e o vaso com o ramo verde; na mesinha quadrada, a tigela clara. |
 | 089 | FEITO (Térreo 0112d) | hall, aparador | Adornos: o vaso com o ramo verde, a pilha de livros e o nó de cerâmica. |
+| 090 | FEITO (Térreo 0112e) | Bege Bahia (entrada, faixa de baixo, pisantes, varanda, deck, bordas) | "Igual ao das outras casas": as manchas largas e borradas da E saíram e o Bege ganhou o desenho do Bege da D (o grão e as nuvens finas, das amostras do deck da D), no tom da E. |
+| 091 | FEITO (Térreo 0112e) | escada que desce (DESCE PARA O SUBSOLO) | A mesma divisão da escada que sobe, no lugar dela: a diagonal escura com a sombra para a direita e os degraus de antes dela clareados. |
+| 092 | FEITO (Térreo 0112e) | living, parede da esquerda (junto à área gourmet) | As duas pontas em 90°: o retângulo exato na cor sólida, sem o friso, o dente e o pé torto; o vidro e o trilho encostados nas faces. |
+| 093 | FEITO (Térreo 0112e) | pilares redondos (2 no deck, 2 na varanda/living) | Círculos exatos na cor sólida; o piso em volta refeito (sem o contorno torto, o quase quadrado e o halo branco). |
+| 094 | FEITO (Térreo 0112e) | área de serviço, bancada das duas cubas | A faixa marrom com pontinhos abaixo das cubas virou a pedra da bancada. |
+| 095 | FEITO (Térreo 0112e) | área de serviço, máquinas de lavar | A lavadora de abertura frontal grafite com o painel de vidro preto (a escolhida, gerada no Higgsfield, na biblioteca da E), nos 2 vãos do PDF. |
+| 096 | FEITO (Térreo 0112e) | escritório, mesa | O MacBook prateado aberto, 31 x 22 cm, na frente da cadeira. |
+| 097 | FEITO (Térreo 0112e) | piscina, rótulo PRAINHA | Sem o fundo liso em volta das letras: os ladrilhos voltam por baixo do rótulo. |
+| 098 | FEITO (Térreo 0112e) | cozinha, refrigeradores | A geladeira inox G2 da biblioteca nos 2 módulos, a frente para a cozinha. |
+| 099 | FEITO (Térreo 0112e) | adega, garrafas | Redesenhadas deitadas, vistas de cima, na mesma escala, com vidro, rótulo e cápsula; as ripas e as prateleiras de madeira. |
+| 100 | FEITO (Térreo 0112e) | living, tapete azul junto ao pilar | A borda do tapete refeita no círculo dele (sem o corte reto e o entalhe branco); o pilar fora do tapete. |
 
 ## Regras gerais (no Térreo)
 

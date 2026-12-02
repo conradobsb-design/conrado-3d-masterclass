@@ -6130,3 +6130,36 @@ Antes/depois: `POE642_CasaE/renders/POE642_CasaE_PH_Terreo_0112d_antes_depois.jp
   - **Tapete azul:** na mesa gota, a tigela clara e a pilha de livros de linho bege; na mesinha quadrada, o nó de cerâmica.
   - **Varanda:** na mesa gota, os livros ART e o vaso com o ramo verde; na mesinha quadrada, a tigela clara.
   - **Aparador do hall:** o vaso com o ramo verde, a pilha de livros e o nó de cerâmica.
+
+### Casa E Térreo, 02/12 (2): Bege Bahia, escada, parede, pilares, rótulo, adega e peças novas (`terreo_casae_0112e.py`)
+
+Os pedidos de 02/12 (2) sobre o 12K B do Térreo da Casa E. Imagens corrigidas:
+- a final;
+- a prancha;
+- os 12K A e B, pelo registro local de cada item.
+
+Antes/depois: `POE642_CasaE/renders/POE642_CasaE_PH_Terreo_0112e_antes_depois.jpg`.
+
+- **Bege Bahia igual ao das outras casas** (`bege_*`, 36 blocos de 360 unidades): "corrigir as manchas do bege bahia" e "o bege bahia deve ficar igual ao das outras casas".
+  - **O que estava errado:** a redução das manchas a 35% de 17/11 deixou manchas largas e borradas (a baixa frequência inteira) e quase nada do grão da pedra. Nas outras casas, o Bege tem o grão e as nuvens finas da D.
+  - **Desenho:** duas amostras limpas do deck do Térreo da D no 12K, guardadas em `POE642_CasaE/biblioteca-objetos/02-terreo/bege-bahia/`. Cada uma é dividida pela luz larga dela (o desenho fica em torno de 1, por canal) e tecida por image quilting do tamanho do Bege da E, na metade da escala do 12K da D. As casas têm a mesma escala (59,7 unidades por metro).
+  - **Onde:** a máscara do piso da legenda 232 sem o mobiliário (`bege_terreo_casae_0112e.png`), e em cada imagem só os px no tom do Bege (sem as letras, as setas, a grama e a água).
+  - **Como:** as manchas largas da E saem: os px a menos de 3,5 a 7,5% da luz larga (a média de 60 unidades no Bege) vão a ela. Ficam as sombras, as quinas, os filetes, as letras e os degraus do jardim. Por cima vem o desenho da D. O tom continua o da E, que já é o da D.
+  - **12K:** em blocos, cada um com o registro local dele e 120 unidades de contexto para a luz; só o miolo de cada bloco é gravado.
+- **Escada que desce com a divisão da que sobe** (`escada_desce`): "aplique a mesma divisão da escada que sobe para a escada que desce. eu me refiro a forma, não ao lugar".
+  - **A forma, medida no 12K B da escada que sobe:** a diagonal escura (o fio a 80% do tom do degrau) com a sombra para a direita (até 6 unidades); antes dela, os degraus clareados (46,5% do bege claro (212, 231, 247)), com os espelhos fracos.
+  - **Na que desce:** no lugar da diagonal dela, o fio claro que havia (de 1258,2 x 410,5 a 1294,1 x 483), achado em cada imagem.
+- **Parede do living com as quinas em 90°** (`parede_living`): a parede da esquerda do living, junto à área gourmet, vira o retângulo exato na cor sólida dela (1574,2 a 1592,8/1596,2 x 744 a 912,4). Saem a ponta de cima arredondada, com o friso claro e o dente escuro, e o pé torto de baixo. Fora dela, o piso de cada lado. O vidro de cima e o vidro e o trilho da cortina de baixo encostam nas faces.
+- **Pilares redondos** (`pilares_deck`, `pilares_varanda`): os 4 pilares viram círculos exatos de 23 unidades (o PDF dá 23,9), na cor deles e no centro de antes. O piso em volta é refeito com o mesmo piso logo ao lado, num disco com a emenda suave: saem o contorno torto, o quase quadrado junto ao tapete e o halo branco do pilar da varanda.
+- **Borda do tapete azul** ("corrija a falha no tapete azul"; "o pilar não fica por cima do tapete"):
+  - **Borda:** o tapete é um círculo (centro 1731,32 x 1418,0, raio 117,83). No arco de 138° a 154°, o corte reto e o entalhe branco dão lugar à própria borda limpa 15° acima, girada em torno do centro: a beira, a barra e o halo seguem o círculo.
+  - **Pilar:** fica fora do tapete, com 1,5 unidade de folga.
+- **Rótulo PRAINHA sem o fundo em volta das letras** (`prainha_rotulo`): os ladrilhos apagados em volta do rótulo voltam com os ladrilhos de 5 fiadas abaixo (43 unidades, a grade casa). As letras de cada imagem voltam por cima, com o alfa medido nela (Kalam no B, Inter no A e na final).
+- **Garrafas da adega** (`adega`): as garrafas são redesenhadas deitadas, vistas de cima, na mesma escala (2,84 unidades de diâmetro e 15,4 de comprimento).
+  - **Desenho:** o fundo para a parede; o gargalo e a cápsula para dentro da adega; o brilho do vidro.
+  - **Variedade:** vidros verde-escuro, âmbar e quase preto, rótulos em parte das garrafas, cápsulas variadas.
+  - **Onde:** as 35 de cima (passo de 3,685 unidades, com as ripas entre elas) e as 13 fileiras de cada coluna, com as prateleiras de madeira.
+- **Geladeiras da biblioteca** (`geladeiras`): a geladeira inox G2 das outras casas nos 2 módulos do PDF, com a frente e os puxadores para a cozinha e o contorno fino do corpo.
+- **Lavadoras mais modernas** (`lavadoras`): a lavadora de abertura frontal grafite, com o painel de vidro preto e o visor de toque. Foi gerada no Higgsfield, escolhida pelo usuário ("quero essa") e guardada em `02-terreo/area-de-servico/lavadora-frontal-moderna.png`. Vai nos 2 vãos do PDF, com o painel para o lado da área.
+- **MacBook na mesa do escritório** (`macbook`): o notebook prateado aberto, gerado no Higgsfield e guardado em `02-terreo/escritorio/macbook-aberto.png`. Tem 31 x 22 cm (o de 14"), fica na frente da cadeira e tem o teclado para ela.
+- **Bancada da área de serviço** (`bancada_servico`): a faixa marrom com pontinhos brancos logo abaixo das cubas vira a pedra da bancada, no tom das linhas limpas de logo abaixo.
