@@ -88,7 +88,7 @@ Atualizada em 01/12.
 | M13 | FEITO | (o rótulo "AMBIENTE" riscado) | O espaço da ducha, entre a sauna e o vestiário (1190-1327 x 770-910), está sem rótulo. |
 | M14 | FEITO | (referência da cascata) | A cascata está no lugar que o usuário marcou, no pé da piscina principal (lâmina 895-940 x 899-915), vista de cima. O revestimento de mármore vai de fora a fora (870,5-966 x 915-925), a água sai dele, e há respingos e ondas em anéis. O ressalto na parede ao lado está no R26-a. |
 
-## Térreo (82 pedidos)
+## Térreo (89 pedidos)
 
 | nº | situação | ambiente | o que está no 12K B |
 |---|---|---|---|
@@ -174,6 +174,13 @@ Atualizada em 01/12.
 | 080 | FEITO (Térreo 0112c) | lavabo e escritório, paredes | A mesma linha saiu da parede do escritório e do lavabo; o bloco à direita do lavabo no cinza chapado, retângulo exato. |
 | 081 | FEITO (Térreo 0112c) | escritório, poltrona e vaso | A poltrona creme com o aro de madeira da biblioteca (a do living) no lugar da de antes; o vaso de folhagem do hall inteiro, fora da cortina; o piso do canto refeito. |
 | 082 | FEITO (Térreo 0112c) | hall, fachada de baixo | As três soleiras pelo PDF, no travertino mais escuro da porta principal, sem os halos e tracejados; o bloco e os batentes no cinza chapado; as folhas no vidro das folhas do living. |
+| 083 | FEITO (Térreo 0112d) | paredes do bloco de serviço (CPD, despensa, elevador, DCE e WC DCE 1, área de serviço descoberta e GÁS) | "Sem linhas pretas e sem falhas": as paredes na geometria do PDF, no grafite chapado, sem as linhas por dentro, os chanfros e as falhas; as faces retas. |
+| 084 | FEITO (Térreo 0112d) | despensa, borda de baixo da parede | Os tracinhos na face de baixo da parede saíram; a borda é reta, sobre o travertino do corredor. |
+| 085 | FEITO (Térreo 0112d) | corredor sob o CPD, piso | As falhas no piso junto à parede saíram (o travertino de logo além). |
+| 086 | FEITO (Térreo 0112d) | living, mesa redonda | Adornos: os livros ART e o vaso de cerâmica com flores secas. |
+| 087 | FEITO (Térreo 0112d) | living, tapete azul | Adornos: na mesa gota, a tigela clara e os livros de linho; na mesinha quadrada, o nó de cerâmica. |
+| 088 | FEITO (Térreo 0112d) | varanda | Adornos: na mesa gota, os livros ART e o vaso com o ramo verde; na mesinha quadrada, a tigela clara. |
+| 089 | FEITO (Térreo 0112d) | hall, aparador | Adornos: o vaso com o ramo verde, a pilha de livros e o nó de cerâmica. |
 
 ## Regras gerais (no Térreo)
 

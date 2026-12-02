@@ -6105,3 +6105,28 @@ Notas de aplicação:
   da mesa. Agora vem de logo abaixo. As imagens foram restauradas do HEAD e a rodada reaplicada uma vez só.
 - Os 12K são corrigidos numa execução só, com a final de antes como base do registro (lida antes de gravar a final
   nova).
+
+### Casa E Térreo, 02/12: paredes do bloco de serviço e adornos das mesas (`terreo_casae_0112d.py`)
+
+Os pedidos de 02/12 sobre o 12K B do Térreo da Casa E. Imagens corrigidas:
+- a final;
+- a prancha;
+- os 12K A e B, pelo registro local de cada item (0,992 a 0,999).
+
+Antes/depois: `POE642_CasaE/renders/POE642_CasaE_PH_Terreo_0112d_antes_depois.jpg`.
+
+- **Paredes sem linhas pretas e sem falhas** (`paredes_gas_descoberta`, `paredes_dce`, `paredes_elevador`, `paredes_despensa`, `paredes_cpd`):
+  - **Escopo:** GÁS e área de serviço descoberta, DCE e WC DCE 1, elevador, despensa e CPD. Cada cômodo é um item, com o registro local dele (com uma janela só, a parede da direita do CPD saía 1 unidade fora).
+  - **Geometria:** os polígonos de parede do PDF (o cinza 91) já estão no quadro da final, em `paredes_servico_casae_0112d.json`, com os retângulos pequenos das esquadrias e dos batentes. As paredes do PDF são repintadas no grafite chapado (80), com a borda pela cobertura. Somem as linhas pretas por dentro e os chanfros dos cantos, e as faces ficam retas.
+  - **Faces:** o px da face (parede em parte) recebe por baixo o piso de logo além, suavizado. Na faixa de 1,6 unidade por fora vale o mesmo para o que destoa desse piso: as linhas pretas, os tracinhos claros e escuros e o resto de parede com o ruído de cor do JPEG. Sem isso, ficavam os tracinhos que o usuário apontou na borda de baixo da despensa e no piso do corredor sob o CPD.
+  - **Fica como estava:**
+    - a madeira clara das folhas das portas;
+    - as esquadrias e os batentes (1 unidade em volta);
+    - a adega;
+    - as áreas claras e neutras grandes, que o grafite não cobre: as soleiras, a cabine e o vão do elevador, os pisos cinza-claros.
+  - **Elevador:** vai só até a face de baixo do render (y 821), porque o PDF tem ali tocos de batente que entram no corredor.
+- **Adornos** (`adornos_mesa_redonda`, `adornos_tapete_azul`, `adornos_varanda`, `adornos_hall`): os recortes da biblioteca (`POE642_CasaA/biblioteca-objetos/02-terreo/sala-de-estar/adornos`, os mesmos da Casa B 2611i), no tamanho real e com a sombra curta.
+  - **Mesa redonda do living:** os livros ART e o vaso de cerâmica com flores secas.
+  - **Tapete azul:** na mesa gota, a tigela clara e a pilha de livros de linho bege; na mesinha quadrada, o nó de cerâmica.
+  - **Varanda:** na mesa gota, os livros ART e o vaso com o ramo verde; na mesinha quadrada, a tigela clara.
+  - **Aparador do hall:** o vaso com o ramo verde, a pilha de livros e o nó de cerâmica.
