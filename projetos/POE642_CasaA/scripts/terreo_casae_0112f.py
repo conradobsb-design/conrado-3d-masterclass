@@ -326,6 +326,28 @@ def _x_unico(img, s, o, q):
         livre &= ~(borda & ~(traco(L) & cinza) & (dm >= q["meia"] + 0.5))   # na faixa do traço velho: folha por folha
         e_ = max(1, int(round(v.get("folga", 1.0) * s)))
         verde = cv2.dilate(verde.astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * e_ + 1,) * 2)) > 0
+    if q.get("obj_auto"):
+        # `obj_auto`: os móveis sobre o piso (escuros e com cor, ou saturados, em manchas grandes, com o miolo claro
+        # preenchido): as linhas novas param rente a eles
+        oa = q["obj_auto"]
+        Sx = reg.max(2) - reg.min(2)
+        # (o traço velho é cinza, de saturação baixa: não conta como móvel)
+        m = (((L < oa.get("lim", 185.0)) & (Sx > oa.get("cinza", 18.0))) | (Sx > oa.get("sat", 60.0))).astype(np.uint8)
+        _n, lab, st, _c = cv2.connectedComponentsWithStats(m, connectivity=8)
+        grande = st[:, cv2.CC_STAT_AREA] >= oa.get("area", 60.0) * s * s
+        grande[0] = False
+        om = grande[lab].astype(np.uint8)
+        e_ = max(1, int(round(oa.get("fecha", 1.5) * s)))
+        om = cv2.morphologyEx(om, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * e_ + 1,) * 2))
+        cs, _h = cv2.findContours(om, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+        om = np.zeros_like(om)
+        cv2.drawContours(om, cs, -1, 1, -1)                 # o miolo claro (as almofadas) dentro
+        e_ = max(1, int(round(oa.get("folga", 1.0) * s)))
+        om = cv2.dilate(om, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * e_ + 1,) * 2)) > 0
+        verde = verde | om
+        livre &= ~om
+        if os.environ.get("DEBUG_OBJ"):
+            cv2.imwrite(os.environ["DEBUG_OBJ"], om.astype(np.uint8) * 255)
     claro = traco(L, C) & (dm < q["perto"]) & livre
     e_ = max(1, int(round(0.4 * s)))
     claro = cv2.dilate(claro.astype(np.uint8), np.ones((2 * e_ + 1,) * 2, np.uint8)) > 0
@@ -371,7 +393,8 @@ def _x_unico(img, s, o, q):
             ok &= (np.sign(Ss) == np.sign(Sp)) | (np.abs(Sp) < 0.3)
         ui = np.clip(np.arange(W)[None, :] + int(round(dx * s)), 0, W - 1)
         vi = np.clip(np.arange(Hh)[:, None] + int(round(dy * s)), 0, Hh - 1)
-        ok &= ~traco(L[vi, ui], C[vi, ui])
+        if not q.get("fonte_livre"):          # (`fonte_livre`: o rejunte escuro da prainha pode ser fonte)
+            ok &= ~traco(L[vi, ui], C[vi, ui])
         if q.get("verde"):
             ok &= borda[vi, ui] == borda
         f = reg[vi, ui]

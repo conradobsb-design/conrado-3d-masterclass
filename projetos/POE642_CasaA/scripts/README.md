@@ -6323,3 +6323,46 @@ Antes/depois: `POE642_CasaC/renders/POE642_CasaC_PH_Terreo_0212_tracejados_antes
 - **Deck:** saíram os restos de traço sob "DESCE PARA O JARDIM", copiando a mesma tábua 2,6 unidades acima. Só na final e na prancha (`so_final`): nos 12K A e B ali já estava limpo.
 
 A janela do registro no 12K (`_janela`) agora fica dentro da prancha: a área de serviço encosta na borda de cima.
+
+### Tracejados no padrão, 02/12: Casa A (`tracejados_0212.py A_Subsolo`, `A_Terreo`, `A_1Pavimento`)
+
+Antes/depois:
+- `POE642_CasaA/renders/POE642_CasaA_PH_Subsolo_0212_tracejados_antes_depois.jpg`;
+- `POE642_CasaA/renders/POE642_CasaA_PH_Terreo_0212_tracejados_antes_depois.jpg`;
+- `POE642_CasaA/renders/POE642_CasaA_PH_1Pavimento_0212_tracejados_antes_depois.jpg`.
+
+**Térreo:**
+- **Varanda e sala de estar (a projeção do 1º Pav):**
+  - O retângulo e o X de canto a canto, no traço fino 172. Eles param na viga entre as duas salas (x 1872,5–1877,5).
+  - As linhas param rente às poltronas e às mesinhas (`obj_auto`). É uma máscara dos móveis: os pixels escuros e com cor, ou saturados, em manchas grandes, com o miolo claro (as almofadas) preenchido. O traço velho é cinza, de saturação baixa, e não entra.
+  - O X não passa pelos rótulos (eles ficam no alto, no meio).
+- **Pergolado (entre a prainha e a varanda):**
+  - A moldura e os 12 retângulos das vigas (`_PA_LIN`), no traço fino: 172 sobre o Bege e 200 sobre a prainha.
+  - Embaixo (y 1206) e à direita (x 1512) a grade termina na borda sólida do piso, sem linha tracejada.
+  - Na prainha o traço velho é mais escuro que a água e o rejunte. O piso de logo ao lado vem um rejunte inteiro adiante (8,7 unidades). O rejunte escuro pode ser fonte (`fonte_livre`), também no friso da borda.
+  - As duas áreas se sobrepõem 0,8 unidade na divisa, onde a fonte de cada uma não chega.
+  - As pontas coladas na borda sólida da direita são copiadas ao longo dela (`bordas`). O vidro da borda da prainha fica.
+  - Ficam uns pontinhos de menos de 1 unidade no friso irregular da borda direita da prainha.
+- **Área de serviço descoberta:**
+  - O X de canto a canto, contínuo até 2 unidades de cada linha do rótulo (3 linhas).
+  - Na pedra portuguesa (média, ~178) o cinza é 135, o mesmo contraste do 172 sobre o Bege.
+  - O traço velho do 12K está até 2 unidades ao lado do da final. Ele foi medido no próprio 12K (`velhas_12k`, `meia_12k`).
+  - O X novo é o do 12K, de canto a canto, nas duas imagens. O piso de logo ao lado vem na perpendicular de cada diagonal (`_perp`).
+- **Claraboia do lavabo:**
+  - O retângulo fino sem X. Os outros lados são as paredes, então fica só a linha de baixo, da parede até o vaso.
+- **Shaft e faixa:** o fundo liso e o X novo de canto a canto.
+
+**Subsolo:**
+- Os 2 shafts: o fundo liso e o X novo de canto a canto, com traço no meio.
+- O 12K do Subsolo termina em x ≈2448. A janela do registro dos dois (`janela`, mais 60 em volta) fica antes disso. Sem isso, o registro era puxado pela borda e deslocava o shaft em ~2 unidades.
+
+**1º Pavimento:**
+- Os vazios da varanda e da sala de estar: o X de canto a canto, fino 172. Ele passa sobre os móveis esmaecidos do Térreo, vistos lá embaixo.
+- A claraboia, os 3 shafts e a faixa: o fundo liso e o X novo.
+
+Opções novas do motor:
+- `obj_auto` (em `_x_unico`);
+- `fonte_livre` (idem);
+- `velhas_12k`/`linhas_12k`/`meia_12k` (em `aplicar`);
+- `janela` (em `_janela`);
+- `_perp`.

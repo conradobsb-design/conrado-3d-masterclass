@@ -48,6 +48,34 @@ DESL_TABUA = ((4.0, 0.0), (-4.0, 0.0), (6.0, 0.0), (-6.0, 0.0), (0.0, 4.0), (0.0
               (0.0, 6.0), (0.0, -6.0), (0.0, 8.0), (0.0, -8.0), (-4.0, -4.0), (4.0, -4.0))
 
 
+# o pergolado da Casa A (Térreo, entre a prainha e a varanda): a moldura (topo em y 878,5 e o lado esquerdo em x 1219,5)
+# e os 12 retângulos das vigas (4 colunas x 3 fileiras); embaixo (y 1206) e à direita (x 1512) a grade termina na borda
+# sólida do piso, sem linha tracejada
+_PA_X = ((1231.5, 1293.5), (1305.5, 1366.5), (1378.5, 1439.5), (1451.5, 1512.5))
+_PA_Y = ((890.5, 988.5), (1000.5, 1097.5), (1109.5, 1206.0))
+_PA_LIN = [((1219.5, 878.5), (1512.5, 878.5)), ((1219.5, 878.5), (1219.5, 1206.0))]
+for _xa, _xb in _PA_X:
+    for _ya, _yb in _PA_Y:
+        _PA_LIN.append(((_xa, _ya), (_xb, _ya)))
+        if _yb < 1206.0:
+            _PA_LIN.append(((_xa, _yb), (_xb, _yb)))
+        _PA_LIN.append(((_xa, _ya), (_xa, _yb)))
+        if _xb < 1512.5:
+            _PA_LIN.append(((_xb, _ya), (_xb, _yb)))
+_PA_REJ = 8.7       # o rejunte da prainha: o piso de logo ao lado vem um rejunte inteiro adiante
+
+
+def _perp(linhas, dists):
+    """Os deslocamentos na perpendicular de cada linha (para cada distância, dos dois lados)."""
+    out = []
+    for d in dists:
+        for (ax, ay), (bx, by) in linhas:
+            n = float(np.hypot(bx - ax, by - ay))
+            nx, ny = -(by - ay) / n, (bx - ax) / n
+            out += [(nx * d, ny * d), (-nx * d, -ny * d)]
+    return tuple(out)
+
+
 def ret_linhas(x0, y0, x1, y1, lados="tblr"):
     """As linhas de um retângulo tracejado (t: topo, b: base, l: esquerda, r: direita)."""
     L = {"t": ((x0, y0), (x1, y0)), "b": ((x0, y1), (x1, y1)), "l": ((x0, y0), (x0, y1)), "r": ((x1, y0), (x1, y1))}
@@ -251,10 +279,97 @@ PLANOS = {
         "descoberta_terreo": dict(
             XU.SERV_X, rotulo=None, texto=None, lim_traco=216.0, cor=(238.0, 238.0, 238.0)),
     },
+    "A_Terreo": {
+        # a varanda e a sala de estar (a projeção do 1º Pav): o retângulo e o X de canto a canto, no traço fino 172;
+        # param rente às poltronas e às mesinhas (`obj_auto`) e na viga entre as duas salas (x 1872,5-1877,5)
+        "varanda": dict(
+            CLARO, lim_traco=185.0, obj_auto=dict(lim=185.0, sat=60.0, area=60.0, folga=1.0),
+            linhas=x_linhas(1512.5, 610.0, 1872.5, 878.5) + ret_linhas(1512.5, 610.0, 1872.5, 878.5, "tbl"),
+            velhas=x_linhas(1512.5, 610.0, 1872.5, 878.5) + ret_linhas(1512.5, 610.0, 1872.5, 878.5, "tbl"),
+            piso=(1512.0, 609.0, 1872.5, 879.5)),
+        "sala_estar": dict(
+            CLARO, lim_traco=185.0, obj_auto=dict(lim=185.0, sat=60.0, area=60.0, folga=1.0),
+            linhas=x_linhas(1877.5, 610.0, 2150.8, 878.5) + ret_linhas(1877.5, 610.0, 2150.8, 878.5, "tbr"),
+            velhas=x_linhas(1877.5, 610.0, 2150.8, 878.5) + ret_linhas(1877.5, 610.0, 2150.8, 878.5, "tbr"),
+            piso=(1877.5, 609.0, 2151.5, 879.5)),
+        # o pergolado: as mesmas linhas no traço fino, 172 sobre o Bege e 200 sobre a prainha (lá o traço velho é mais
+        # escuro que a água e o rejunte, e o piso de logo ao lado vem um rejunte inteiro adiante, também no friso da
+        # borda dela; as duas áreas se sobrepõem 0,8 unidade na divisa, onde a fonte de cada uma não chega); o vidro
+        # da borda da prainha (y 1059,5-1062,5) fica
+        "pergolado_bege": dict(
+            CLARO, lim_traco=170.0, perto=2.5, linhas=_PA_LIN, velhas=_PA_LIN, piso=(1215.0, 874.0, 1511.6, 1205.6),
+            fora=[(1190.0, 850.0, 1332.2, 1048.2)], objetos=[(1190.0, 1059.0, 1347.5, 1063.0)],
+            # as pontas do traço velho coladas na borda sólida da direita (x 1512): copiadas ao longo dela
+            bordas=[((1509.0, _y - 2.2, 1513.3, _y + 2.2), (0.0, 4.5), 150.0)
+                    for _y in (890.5, 988.5, 1000.5, 1097.5, 1109.5)]),
+        "pergolado_prainha": dict(
+            ESCURO, traco_claro=False, lim_traco=118.0, perto=2.5, linhas=_PA_LIN, velhas=_PA_LIN,
+            piso=(1215.0, 874.0, 1333.8, 1049.8), fonte_livre=True,
+            desl=((0.0, _PA_REJ), (0.0, -_PA_REJ), (_PA_REJ, 0.0), (-_PA_REJ, 0.0), (0.0, 2 * _PA_REJ),
+                  (0.0, -2 * _PA_REJ), (2 * _PA_REJ, 0.0), (-2 * _PA_REJ, 0.0))),
+        # a área de serviço descoberta: o X de canto a canto do piso (a parede da esquerda tem um dente no alto), até o
+        # rótulo de 3 linhas; na pedra portuguesa (média, ~178) o cinza é 135, o mesmo contraste do 172 sobre o Bege
+        "servico_descoberta": dict(
+            CLARO, cor=(135.0, 135.0, 135.0), lim_traco=135.0, perto=3.0,
+            # (o X do 12K, de canto a canto, nas duas imagens; o traço velho de cada uma medido nela: na final a
+            # diagonal que desce para a direita termina 6 unidades antes do canto; o piso de logo ao lado vem na
+            # perpendicular de cada diagonal)
+            linhas=[((1703.7, 1642.2), (1914.6, 1932.0)), ((1914.5, 1644.0), (1702.3, 1933.9))],
+            velhas=[((1705.3, 1641.5), (1909.2, 1929.2)), ((1915.97, 1642.9), (1702.08, 1933.14))],
+            velhas_12k=[((1703.7, 1642.2), (1914.6, 1932.0)), ((1914.5, 1644.0), (1702.3, 1933.9))], meia_12k=2.4,
+            desl=_perp([((1703.7, 1642.2), (1914.6, 1932.0)), ((1914.5, 1644.0), (1702.3, 1933.9))], (5.0, 7.0, 9.0)),
+            piso=(1703.0, 1641.5, 1915.0, 1928.8), fora=[(1690.0, 1630.0, 1710.8, 1725.0)],
+            rotulo=(1745.0, 1760.0, 1875.0, 1815.0), linhas_rot=3, lim_texto=120.0,
+            texto=[(1756.0, 1765.5, 1862.0, 1780.0), (1756.0, 1780.5, 1862.0, 1794.5), (1756.0, 1795.0, 1862.0, 1810.0)]),
+        # a claraboia do lavabo: o retângulo fino sem X (os outros lados são as paredes): só a linha de baixo, da
+        # parede até o vaso
+        "claraboia_lavabo": dict(
+            CLARO, lim_traco=185.0, perto=2.5, linhas=[((2256.5, 382.8), (2314.5, 382.8))],
+            velhas=[((2256.5, 382.8), (2314.5, 382.8))], piso=(2256.5, 374.0, 2314.5, 392.0),
+            objetos=[(2314.5, 369.0, 2350.0, 391.5)]),
+        # o shaft e a faixa (junto ao vazio): o fundo liso e o X novo de canto a canto
+        "shaft": dict(CLARO, fundo="auto", n_impar=True, linhas=x_linhas(2353.0, 1117.0, 2385.0, 1208.0),
+                      velhas=x_linhas(2353.0, 1117.0, 2385.0, 1208.0), piso=(2353.0, 1117.0, 2385.0, 1208.0)),
+        "faixa": dict(CLARO, fundo="auto", n_impar=True, linhas=x_linhas(2545.0, 891.0, 2761.0, 903.0),
+                      velhas=x_linhas(2545.0, 891.0, 2761.0, 903.0), piso=(2545.0, 891.0, 2761.0, 903.0)),
+    },
+    "A_Subsolo": {
+        # (o 12K do Subsolo termina em x ~2448: a janela do registro, mais 60 em volta, fica antes disso)
+        "shaft_1": dict(CLARO, fundo="auto", n_impar=True, janela=(2246.0, 1047.0, 2386.0, 1118.0),
+                        linhas=x_linhas(2258.0, 1059.0, 2384.0, 1106.0),
+                        velhas=x_linhas(2258.0, 1059.0, 2384.0, 1106.0), piso=(2258.0, 1059.0, 2384.0, 1106.0)),
+        "shaft_2": dict(CLARO, fundo="auto", n_impar=True, janela=(2300.0, 1105.0, 2386.0, 1219.0),
+                        linhas=x_linhas(2355.0, 1117.0, 2385.0, 1207.0),
+                        velhas=x_linhas(2355.0, 1117.0, 2385.0, 1207.0), piso=(2355.0, 1117.0, 2385.0, 1207.0)),
+    },
+    "A_1Pavimento": {
+        # os vazios da varanda e da sala de estar: o X de canto a canto, fino 172 (passa sobre os móveis esmaecidos
+        # do Térreo, vistos lá embaixo)
+        "vazio_varanda": dict(
+            CLARO, lim_traco=190.0, linhas=x_linhas(1514.0, 611.0, 1871.0, 878.0),
+            velhas=[((1509.99, 608.85), (1873.31, 880.63)), ((1873.33, 607.4), (1510.66, 880.31))],
+            piso=(1514.0, 611.0, 1871.0, 878.0)),
+        "vazio_estar": dict(
+            CLARO, lim_traco=190.0, linhas=x_linhas(1883.0, 611.0, 2153.0, 878.0),
+            velhas=[((1879.24, 606.76), (2153.78, 880.81)), ((2154.24, 607.62), (1879.3, 881.31))],
+            piso=(1883.0, 611.0, 2153.0, 878.0)),
+        "claraboia": dict(CLARO, fundo="auto", n_impar=True, linhas=x_linhas(2256.0, 354.0, 2346.0, 402.0),
+                          velhas=x_linhas(2256.0, 354.0, 2346.0, 402.0), piso=(2256.0, 354.0, 2346.0, 402.0)),
+        "shaft_a": dict(CLARO, fundo="auto", n_impar=True, linhas=x_linhas(1660.0, 1438.0, 1712.0, 1455.0),
+                        velhas=x_linhas(1660.0, 1438.0, 1712.0, 1455.0), piso=(1660.0, 1438.0, 1712.0, 1455.0)),
+        "shaft_b": dict(CLARO, fundo="auto", n_impar=True, linhas=x_linhas(1722.0, 1435.0, 1738.0, 1455.0),
+                        velhas=x_linhas(1722.0, 1435.0, 1738.0, 1455.0), piso=(1722.0, 1435.0, 1738.0, 1455.0)),
+        "shaft_c": dict(CLARO, fundo="auto", n_impar=True, linhas=x_linhas(2355.0, 1118.0, 2384.0, 1207.0),
+                        velhas=x_linhas(2355.0, 1118.0, 2384.0, 1207.0), piso=(2355.0, 1118.0, 2384.0, 1207.0)),
+        "faixa": dict(CLARO, fundo="auto", n_impar=True, linhas=x_linhas(2546.0, 891.0, 2760.0, 902.0),
+                      velhas=x_linhas(2546.0, 891.0, 2760.0, 902.0), piso=(2546.0, 891.0, 2760.0, 902.0)),
+    },
 }
 
 
 def _janela(q):
+    if q.get("janela"):                           # (perto da borda do 12K: o registro só vê o que está dentro dele)
+        return q["janela"]
     x0, y0, x1, y1 = q["piso"]                    # (o registro pega mais 60 em volta: fica dentro da prancha)
     return (max(x0 - 12.0, 61.0), max(y0 - 12.0, 61.0), min(x1 + 12.0, 3779.0), min(y1 + 12.0, 2099.0))
 
@@ -297,6 +412,8 @@ def aplicar(img, planta, nome, s=1.0, o=(0.0, 0.0)):
     q = item_q(planta, nome)
     if q.get("so_final") and s > 1.5:             # o 12K já está limpo ali (o Topaz apagou o resto): nada a fazer
         return img
+    if q.get("velhas_12k") and s > 1.5:           # no 12K o traço velho está noutro lugar (medido nele)
+        q = dict(q, velhas=q["velhas_12k"], meia=q.get("meia_12k", q["meia"]), linhas=q.get("linhas_12k", q["linhas"]))
     if q.get("fundo"):
         # o piso inteiro num tom só (vazios e shafts brancos lisos): o desenho velho sai todo
         r = q["piso"]
