@@ -6572,3 +6572,7 @@ como na master e em `cortinas_1pav_casae_1711`.
 
 Antes/depois: `POE642_CasaE/renders/POE642_CasaE_PH_1Pavimento_0212e_antes_depois.jpg`; checklist: seção 1º Pavimento de
 `POE642_Book/checklist/POE642_CasaE_checklist.md` (item 023 e R36).
+
+**1º Pavimento da Casa E aprovado pelo usuário em 02/12** ("aprovado o 1° pavimento da casa E"), nesta versão (commit
+6037d17): a final, os 12K A e B, a prancha, o PDF da E e o book. Com o Subsolo (18/11) e o Térreo, a Casa E está
+aprovada inteira.

@@ -278,7 +278,7 @@ Atualizada em 02/12.
 
 ## 1º Pavimento (43 pedidos e o de 02/12)
 
-Conferido em 02/12 no 12K B; o que estava parcial ou não feito foi corrigido em `um_pav_casae_0212.py` (FEITO (0212)), as cinco perguntas, respondidas pelo usuário, em `um_pav_casae_0212b.py` (FEITO (0212b)), o vinílico, os criados em nogueira, o Bege, os rótulos e os chuveiros do banho master em `um_pav_casae_0212c.py` (FEITO (0212c)), o Bege do Térreo nas varandas, as portas mais escuras e a mesinha em nogueira com o livro em `um_pav_casae_0212d.py` (FEITO (0212d)), e a cortina, as folhas de vidro e a soleira das portas das suítes 1 a 4 em `um_pav_casae_0212e.py` (FEITO (0212e)). As observações da conferência fora do pedido estão nas regras.
+Conferido em 02/12 no 12K B; o que estava parcial ou não feito foi corrigido em `um_pav_casae_0212.py` (FEITO (0212)), as cinco perguntas, respondidas pelo usuário, em `um_pav_casae_0212b.py` (FEITO (0212b)), o vinílico, os criados em nogueira, o Bege, os rótulos e os chuveiros do banho master em `um_pav_casae_0212c.py` (FEITO (0212c)), o Bege do Térreo nas varandas, as portas mais escuras e a mesinha em nogueira com o livro em `um_pav_casae_0212d.py` (FEITO (0212d)), e a cortina, as folhas de vidro e a soleira das portas das suítes 1 a 4 em `um_pav_casae_0212e.py` (FEITO (0212e)). As observações da conferência fora do pedido estão nas regras. **Aprovado pelo usuário em 02/12** ("aprovado o 1° pavimento da casa E"), na versão do commit 6037d17.
 
 | nº | situação | ambiente | o que está no 12K B |
 |---|---|---|---|
