@@ -6211,3 +6211,48 @@ Antes/depois: `POE642_CasaE/renders/POE642_CasaE_PH_Terreo_0112g_antes_depois.jp
   - **Correção:** a caixa dos vasos (1514 a 1583,2 x 1441 a 1557) recebe o Bege tratado. É a luz lisa vezes o mesmo desenho da pedra de 0112e, nas mesmas coordenadas, e por isso emenda sem marca. A luz lisa é um plano por canal, ajustado no anel de Bege em volta (fora do banco e do caixilho), depois de dividido pelo desenho.
   - **Vasos:** os 2 vasos da biblioteca (`varanda/vaso-folhagem-b`, 44 unidades) voltam por cima, nos mesmos centros, com a sombra de móvel. No 12K saem desenhados na resolução dele, mais nítidos que os de antes, que eram ampliados da final.
 
+
+### Tracejados no padrão, 02/12 (`tracejados_0212.py`): Casa D Térreo
+
+O pedido "corrija os tracejados das outras plantas no mesmo padrão". O padrão é o do X único da área descoberta e do hall da Casa E Térreo (`terreo_casae_0112f._x_unico`):
+- traço de 0,6 unidade, com traços de 6 e vãos de 4, cheio nas duas pontas;
+- cinza 172 no piso claro e 200 no piso escuro (grama, granito, madeira escura, pavimento);
+- contínuo até 2 unidades de cada linha do texto do rótulo;
+- para nos objetos;
+- sem os traços velhos nem os restos deles.
+
+`tracejados_0212.py` é o motor comum às outras plantas. Cada planta tem a lista dos seus tracejados em `PLANOS`, cada tracejado com:
+- as linhas novas e as velhas;
+- o piso, o que fica fora e os objetos;
+- o rótulo e o tom;
+- opcionalmente `copias`, para os restos fora do piso (paredes).
+
+Para cada planta, o script corrige:
+- as finais;
+- a prancha;
+- os 12K A e B, pelo registro local de cada tracejado.
+
+Uso: `python3 tracejados_0212.py D_Terreo`.
+
+Duas mudanças no `_x_unico`, que só valem para quem usa os recursos novos:
+- **As linhas velhas são segmentos, não retas inteiras.** Assim só sai o que existia.
+- **`verde`, para as plantas do jardim:**
+  - O verde das folhas (G − R) marca as plantas. As linhas novas param a 1 unidade delas.
+  - A limpeza não mexe nas folhas, só nos traços cinza velhos por cima delas.
+  - O piso que tapa um traço velho vem do mesmo lado da planta: grama para grama, folha para folha. Sem isso, pedaços de folha iam parar na grama.
+
+Antes/depois: `POE642_CasaD/renders/POE642_CasaD_PH_Terreo_0212_tracejados_antes_depois.jpg`.
+
+- **Área descoberta:**
+  - Um X só, de canto a canto do piso (2194-2377 x 567-676). O velho parava em x 2347, a 30 unidades da parede da direita.
+  - As linhas vão até o rótulo e param nas duas folhas de vidro de cima.
+  - Saíram as manchas do X velho nas paredes de cima e de baixo, copiadas ao longo da parede, e os pontinhos junto às folhas.
+- **Jardim:**
+  - O X inteiro (2617-2699,5 x 1212-1329), até o rótulo. O velho sumia sob a planta de cima e parava longe da de baixo.
+  - Para nas plantas.
+  - Saíram os pontinhos à esquerda do rótulo e o traço solto sobre a planta de baixo.
+- **Vagas da garagem e do gramado:** os 9 retângulos de cada uma no traço fino, nos centros medidos das linhas velhas. Garagem: y 362,7 a 458,2. Gramado: y 810,4 a 900.
+- **Banho master:**
+  - Só as duas linhas de cada retângulo que ficam no piso (y 1702,5 e 1726,5). A de baixo para no vaso.
+  - Os lados verticais ficavam sobre a face das paredes, clareando-as. Saíram, e as paredes foram copiadas de cima, inteiras.
+  - A sombra do vaso foi refeita sob o traço velho.

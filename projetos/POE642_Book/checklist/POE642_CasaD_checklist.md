@@ -1,10 +1,10 @@
 # Casa D: lista conferida dos pedidos (atualizada a cada rodada)
 
-Todos os pedidos da conversa para a Casa D (79 no Térreo, 28 no Subsolo: os 18 da conferência e os 10 de 01/12) e as regras gerais que valem para ela, conferidos um a um no último 12K B entregue. Pedido trocado depois pelo usuário: vale o mais recente. Nos itens dados como feitos, as observações (restos vistos no caminho) também foram limpas nas levas 3011a–d.
+Todos os pedidos da conversa para a Casa D (80 no Térreo, 28 no Subsolo: os 18 da conferência e os 10 de 01/12) e as regras gerais que valem para ela, conferidos um a um no último 12K B entregue. Pedido trocado depois pelo usuário: vale o mais recente. Nos itens dados como feitos, as observações (restos vistos no caminho) também foram limpas nas levas 3011a–d.
 
 Situação: **FEITO** (com a leva que corrigiu, quando foi corrigido depois da conferência), **EM ANDAMENTO**, — (não é um pedido de desenho: aprovação, pergunta, processo).
 
-Atualizada em 01/12.
+Atualizada em 02/12.
 
 ## Térreo
 
@@ -89,6 +89,7 @@ Atualizada em 01/12.
 | 077 | FEITO | banho gourmet, porta da parede de cima | A folha de madeira (1505-1556, y 370-372,5) encosta na face da parede e termina na quina do trecho mais baixo da parede (x≈1556). Ela não flutua mais. |
 | 078 | FEITO | suíte master, vão do L | O trecho vertical do vão está no mesmo creme da soleira de cima (221,205,180), com as folhas de vidro visíveis. |
 | 079 | FEITO | suíte master, folha de vidro e parede | Está igual à versão confirmada pelo usuário (commit 0029fe8). A folha encurtada termina num arremate branco em y≈1539,5, e a parede de baixo avança no vão inteiro, do ripado (x≈627,5) ao batente (x≈641), até a ponta da folha (y 1540-1553). |
+| 080 | FEITO (0212) | tracejados no padrão ("corrija os tracejados das outras plantas no mesmo padrão") | Traço fino (0,6), traços de 6 e vãos de 4, cheios nas pontas, cinza 200 nos pisos escuros e 172 no claro, sem os traços velhos. **Área descoberta:** um X só de canto a canto do piso (2194-2377 x 567-676; o velho parava em x 2347), contínuo até 2 unidades do rótulo, parando nas duas folhas de vidro de cima; saíram os restos do X velho nas paredes de cima e de baixo e os pontinhos junto às folhas. **Jardim:** o X inteiro (2617-2699,5 x 1212-1329), parando nas duas plantas e no rótulo; as folhas ficaram intactas. **Vagas:** os 9 retângulos da garagem (y 362,7-458,2) e os 9 do gramado (y 810,4-900) no traço fino, nos mesmos lugares. **Banho master:** só as duas linhas de cada retângulo que ficam no piso (y 1702,5 e 1726,5); a de baixo para no vaso. Os lados que ficavam sobre a face das paredes saíram e as paredes voltaram inteiras. |
 
 ## Subsolo
 
@@ -134,7 +135,7 @@ Atualizada em 01/12.
 | R5 | FEITO | box de vidro claro, sem esquadria preta | **T:** os boxes dos banhos 1, 2 e 3, do WC DCE e do banho gourmet são de vidro claro e fino. **S:** os boxes do WC DCE (y≈1052-1055), da ducha da antessala (954-1016 x 1656-1703) e do vestiário também. Os filetes pretos nas paredes da ducha estão no R19. |
 | R6 | FEITO | portas dos quartos (vidro + madeira por fora) | Na suíte master (o L de 625-835 x 1325-1470) e na suíte 3/escritório (x≈2510-2532), o quarto tem o amadeirado ripado por fora, as folhas de vidro e a cortina, como o usuário pediu para a Casa D (item 058, "revestindo o quarto por fora das folhas de vidro"). As suítes 1 e 2 (fachada de baixo, y≈1745) só têm vidro e cortina. **A conferir no 3D** se elas também levam madeira por fora. |
 | R7 | FEITO | escadas: letra, descrição, transparência | **T:** "◀ D / DESCE PARA O SUBSOLO" (seta em 1128 x 1266) e "◀ D / DESCE PARA O JARDIM" (seta em 712-725 x 925) têm a descrição à direita da seta. O sombreamento entre os degraus é igual em todos. **S:** "▶ S" no 1º degrau e "SOBE PARA O TÉRREO" à esquerda, no pátio, porque à direita está a própria escada. A diagonal não tem linha, e os degraus de cima estão em transparência. |
-| R8 | FEITO (3011a + 3011b + 3011c) | tracejados cinza claro e finos, um X só, sem projeção | X único fino da área descoberta e do jardim do lavabo; tracejado do banho master em cinza claro. |
+| R8 | FEITO (3011a + 3011b + 3011c + 0212) | tracejados cinza claro e finos, um X só, sem projeção | Todos os tracejados do Térreo no padrão de 02/12 (item 080): X únicos de canto a canto até o rótulo, vagas e banho master no traço fino. O Subsolo só tem o X do shaft, que já estava no padrão. |
 | R9 | FEITO | fundo branco, sem hachura | O fundo fora das plantas é branco liso nas duas. Não há hachura nem tracejado do lote em volta do Térreo. |
 | R10 | FEITO (Subsolo 3011 + 3011a + 3011b + 3011c) | rótulos padronizados e discretos | Fundos dos rótulos SAUNA/VESTIÁRIO, GARAGEM no piso livre, ELEVADOR sem caixa, fantasma de rótulo na master. |
 | R11 | FEITO | Bege Bahia com menos manchas | **S:** o pátio, a circulação, a sauna, os bancos e o vestiário têm o Bege Bahia de poucas manchas (no pátio, L 223, desvio 3,3), sem manchas cinzas. **T:** o deck, a varanda, as bordas da piscina e os pisantes usam o mesmo padrão. |

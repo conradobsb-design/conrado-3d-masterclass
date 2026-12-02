@@ -1,0 +1,186 @@
+"""Os tracejados das outras plantas no padrão da Casa E Térreo (02/12, "corrija os tracejados das outras plantas no
+mesmo padrão").
+
+O padrão (`terreo_casae_0112f._x_unico`, o X único da Casa C e da área descoberta e do hall da Casa E):
+- o X dos vazios de canto a canto do piso (um só), as linhas de projeção e os retângulos de claraboia e de pergolado;
+- traço fino (0,6 unidade), traços de 6 e vãos de 4, cheios nas pontas;
+- cinza claro: 172 no piso claro, 200 no piso escuro (grama, granito, madeira escura, pavimento);
+- as linhas param só junto ao rótulo (2 unidades de cada linha do texto) e nos objetos (vasos, plantas, móveis,
+  vidros, guarda-corpos);
+- os traços velhos (claros no piso escuro ou escuros no piso claro, grossos, longos, em pedaços) saem com o piso de
+  logo ao lado, e os restos deles (nas soleiras, nas paredes, nos cantos) também.
+
+Cada planta tem a sua lista em `PLANOS`; cada tracejado é um dicionário com a geometria (as linhas novas e as velhas, o
+piso, o que fica fora, os objetos, o rótulo) e o tom, e opcionalmente `copias` (os restos fora do piso: r, d, lados,
+pena), feitas antes. Final(is), prancha e 12K A e B, pelo registro local de cada tracejado.
+
+  python3 tracejados_0212.py D_Terreo
+"""
+import json
+import os
+import sys
+from pathlib import Path
+
+import cv2
+import numpy as np
+from PIL import Image
+
+Image.MAX_IMAGE_PIXELS = None
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import esquadrias_pretas_1911 as EP              # noqa: E402
+import um_pav_casaa_2511d as DD                  # noqa: E402
+import subsolo_casad_3011 as SC                  # noqa: E402
+import terreo_casae_0112f as XU                  # noqa: E402
+
+DZS = json.loads((EP.PROJ / "POE642_Book/checklist/dados/doze_k.json").read_text())
+
+# o traço do padrão; os tons por fundo
+BASE = dict(meia=1.8, perto=5.0, folga_rot=2.0, larg=0.6, traco=6.0, vao=4.0, fora=[], objetos=[], bordas=[],
+            desl=((0.0, 4.0), (0.0, -4.0), (4.0, 0.0), (-4.0, 0.0), (0.0, 6.0), (0.0, -6.0), (6.0, 0.0), (-6.0, 0.0),
+                  (0.0, 8.0), (0.0, -8.0), (8.0, 0.0), (-8.0, 0.0)))
+CLARO = dict(cor=(172.0, 172.0, 172.0), traco_claro=False, lim_traco=175.0, texto_claro=False, lim_texto=130.0)
+ESCURO = dict(cor=(200.0, 200.0, 200.0), traco_claro=True, lim_traco=145.0, texto_claro=True, lim_texto=150.0)
+
+
+def ret_linhas(x0, y0, x1, y1, lados="tblr"):
+    """As linhas de um retângulo tracejado (t: topo, b: base, l: esquerda, r: direita)."""
+    L = {"t": ((x0, y0), (x1, y0)), "b": ((x0, y1), (x1, y1)), "l": ((x0, y0), (x0, y1)), "r": ((x1, y0), (x1, y1))}
+    return [L[k] for k in lados]
+
+
+def x_linhas(x0, y0, x1, y1):
+    return [((x0, y0), (x1, y1)), ((x1, y0), (x0, y1))]
+
+
+def grade(xs, y0, y1):
+    """As linhas de uma fileira de retângulos (pares de x) entre y0 e y1."""
+    return [ln for a, b in xs for ln in ret_linhas(a, y0, b, y1)]
+
+
+# D Térreo: as 9 vagas (projeções) da garagem e do gramado, pelos centros medidos das linhas velhas
+_DT3_X = [(2676.09, 2717.81), (2729.83, 2771.61), (2783.38, 2825.27), (2837.17, 2878.92), (2890.74, 2932.66),
+          (2944.56, 2986.28), (2998.23, 3040.09), (3051.95, 3093.83), (3105.72, 3147.39)]
+_DT4_X = [(2676.04, 2717.80), (2729.79, 2771.65), (2783.40, 2825.32), (2837.15, 2878.95), (2890.85, 2932.70),
+          (2944.55, 2986.30), (2998.22, 3040.04), (3051.76, 3093.68), (3105.67, 3147.45)]
+_DT5A = [((775.0, 1702.5), (879.0, 1702.5)), ((775.0, 1726.5), (879.0, 1726.5))]
+_DT5B = [((888.0, 1702.5), (947.0, 1702.5)), ((888.0, 1726.5), (947.0, 1726.5))]
+
+PLANOS = {
+    "D_Terreo": {
+        # a área descoberta: o X de canto a canto do piso (o velho parava em x 2347, a 30 de parede da direita), até o
+        # rótulo; para nas duas folhas de vidro de cima; os restos do X velho na parede de cima e na de baixo e os
+        # pontinhos junto às folhas saem
+        "area_descoberta": dict(
+            ESCURO, linhas=x_linhas(2194.0, 567.0, 2377.0, 676.0),
+            velhas=[((2194.0, 567.0), (2347.3, 676.0)), ((2346.5, 567.0), (2193.2, 676.0))],
+            piso=(2194.0, 567.0, 2377.0, 676.0),
+            objetos=[(2200.0, 566.0, 2207.0, 611.0), (2290.0, 566.0, 2296.5, 611.0)],
+            rotulo=(2224.0, 619.0, 2337.0, 639.0), texto=(2227.0, 621.0, 2334.0, 636.0),
+            copias=[((2340.0, 562.0, 2354.0, 567.0), (-12.0, 0.0), "lr", 1.0),
+                    ((2340.0, 676.0, 2354.0, 680.0), (-12.0, 0.0), "lr", 1.0),
+                    ((2206.4, 588.4, 2208.6, 590.6), (4.0, 0.0), "", 0.5),
+                    ((2200.4, 611.4, 2202.6, 613.6), (0.0, 4.0), "", 0.5)]),
+        # o jardim: o X inteiro (o velho sumia sob a planta de cima e parava longe dela), parando nas plantas e no
+        # rótulo; os pontinhos à esquerda do rótulo saem
+        "jardim": dict(
+            ESCURO, lim_traco=105.0, linhas=x_linhas(2617.0, 1212.0, 2699.5, 1329.0),
+            velhas=[((2617.5, 1212.0), (2625.5, 1223.5)), ((2636.0, 1238.5), (2678.5, 1299.0)),
+                    ((2695.3, 1323.0), (2699.6, 1329.0)), ((2698.1, 1212.0), (2616.2, 1329.0))],
+            piso=(2617.0, 1212.0, 2699.5, 1329.0), verde=dict(lim=6.0, area=40.0, folga=1.0),
+            rotulo=(2636.0, 1240.0, 2687.0, 1257.0), texto=(2638.6, 1242.0, 2684.0, 1252.8),
+            copias=[((2634.2, 1245.2, 2636.2, 1247.2), (0.0, 4.0), "", 0.5),
+                    ((2635.2, 1253.2, 2637.2, 1255.2), (-4.0, 0.0), "", 0.5)]),
+        # as 9 vagas da garagem e as 9 do gramado: os mesmos retângulos, no traço fino
+        "garagem": dict(
+            ESCURO, lim_traco=130.0, linhas=grade(_DT3_X, 362.69, 458.23), velhas=grade(_DT3_X, 362.69, 458.23),
+            piso=(2668.0, 354.0, 3156.0, 467.0),
+            rotulo=(2945.0, 460.0, 3034.0, 497.0), texto=(2948.0, 461.5, 3031.0, 495.0)),
+        "gramado": dict(
+            ESCURO, lim_traco=122.0, linhas=grade(_DT4_X, 810.38, 900.02), velhas=grade(_DT4_X, 810.38, 900.02),
+            piso=(2668.0, 802.0, 3156.0, 908.0)),
+        # o banho master: só as duas linhas de cada retângulo que ficam no piso (os lados ficavam na face das
+        # paredes, clareando-as: as paredes voltam inteiras); a de baixo do vaso para nele e na sombra dele
+        "banho_master_a": dict(
+            CLARO, lim_traco=208.0, perto=3.0, linhas=_DT5A, velhas=_DT5A, piso=(775.0, 1694.0, 879.0, 1736.0),
+            objetos=[(788.5, 1706.5, 805.5, 1723.5), (847.5, 1706.5, 865.5, 1723.5), (774.0, 1710.5, 792.0, 1718.5),
+                     (862.0, 1710.5, 879.0, 1718.5)],
+            copias=[((772.4, 1700.4, 775.0, 1728.6), (0.0, -30.0), "tb", 1.0),
+                    ((879.0, 1700.4, 881.2, 1728.6), (0.0, -30.0), "tb", 1.0)]),
+        "banho_master_b": dict(
+            CLARO, lim_traco=208.0, perto=3.0, linhas=_DT5B, velhas=_DT5B, piso=(888.0, 1694.0, 947.0, 1736.0),
+            objetos=[(902.0, 1709.0, 928.6, 1760.0)],
+            copias=[((885.0, 1700.4, 888.0, 1728.6), (0.0, -30.0), "tb", 1.0),
+                    ((947.0, 1700.4, 949.2, 1728.6), (0.0, -30.0), "tb", 1.0),
+                    ((900.0, 1724.6, 906.3, 1728.4), (0.0, -5.0), "", 0.5)]),
+    },
+}
+
+
+def _janela(q):
+    x0, y0, x1, y1 = q["piso"]
+    return (x0 - 12.0, y0 - 12.0, x1 + 12.0, y1 + 12.0)
+
+
+def item_q(planta, nome):
+    return dict(BASE, **PLANOS[planta][nome])
+
+
+def aplicar(img, planta, nome, s=1.0, o=(0.0, 0.0)):
+    q = item_q(planta, nome)
+    for r, d, lados, pena in q.get("copias", []):
+        img = SC._copia(img, s, o, r, d, lados, pena)
+    if q.get("linhas"):
+        img = XU._x_unico(img, s, o, q)
+    return img
+
+
+# para os testes (ttr2.py): a planta do ambiente
+PLANTA = os.environ.get("PLANTA", "D_Terreo")
+
+
+def _itens():
+    return {n: _janela(item_q(PLANTA, n)) for n in PLANOS.get(PLANTA, {})}
+
+
+def item(img, nome, s=1.0, origem=(0.0, 0.0)):
+    return aplicar(img, PLANTA, nome, s, origem)
+
+
+def main(planta, so=None):
+    c, pav = planta.split("_")
+    nomes = [n for n in PLANOS[planta] if not so or n in so]
+    jan = {n: _janela(item_q(planta, n)) for n in nomes}
+    fs = EP.PLANTAS[planta]
+    base = cv2.imread(os.environ.get("BASE") or str(EP.PROJ / fs[0]))
+    if not os.environ.get("SO_12K"):
+        novo = None
+        for f in fs:
+            im = cv2.imread(str(EP.PROJ / f))
+            for n in nomes:
+                im = aplicar(im, planta, n)
+            cv2.imwrite(str(EP.PROJ / f), im)
+            novo = im if novo is None else novo
+        pf = EP.PROJ / f"POE642_Casa{c}/entrega/POE642_Casa{c}_PH_{pav}_entrega.png"
+        pr = cv2.imread(str(pf))
+        pr[:2160] = novo
+        cv2.imwrite(str(pf), pr)
+    for op in os.environ.get("OPCOES", "AB"):
+        rel = EP.PROJ / f"POE642_Casa{c}/entrega/POE642_Casa{c}_PH_{pav}_12K_opcao_{op}.jpg"
+        pil = Image.open(rel)
+        dpi = pil.info.get("dpi", (743, 743))
+        im = cv2.cvtColor(np.array(pil.convert("RGB")), cv2.COLOR_RGB2BGR)
+        del pil
+        cinza = cv2.cvtColor(im, cv2.COLOR_BGR2GRAY)
+        for n in nomes:
+            sx, org, cc = DD._registro(base, cinza, DZS[planta], jan[n])
+            im = aplicar(im, planta, n, sx, org)
+            print(f"   {planta} {op}: {n} (registro {cc:.3f}, escala {sx:.3f})")
+        Image.fromarray(cv2.cvtColor(im, cv2.COLOR_BGR2RGB)).save(rel, quality=95, subsampling=0, dpi=dpi)
+        del im, cinza
+
+
+ITENS = {}
+
+
+if __name__ == "__main__":
+    main(sys.argv[1], sys.argv[2:] or None)

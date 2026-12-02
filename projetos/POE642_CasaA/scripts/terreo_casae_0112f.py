@@ -221,9 +221,12 @@ SERV_X = dict(linhas=[((1955.5, 469.8), (2215.7, 538.0)), ((2215.7, 436.6), (195
 
 
 def _dist_linha(X, Y, p0, p1):
+    """A distância ao segmento p0-p1 (os trechos dos traços velhos que existem, não a reta inteira)."""
     p0, p1 = np.float64(p0), np.float64(p1)
-    d = (p1 - p0) / np.hypot(*(p1 - p0))
-    return np.abs((X - p0[0]) * (-d[1]) + (Y - p0[1]) * d[0])
+    Lt = np.hypot(*(p1 - p0))
+    d = (p1 - p0) / Lt
+    t = np.clip((X - p0[0]) * d[0] + (Y - p0[1]) * d[1], 0.0, Lt)
+    return np.hypot(X - (p0[0] + t * d[0]), Y - (p0[1] + t * d[1]))
 
 
 def x_servico(img, s=1.0, o=(0.0, 0.0), q=SERV_X):
@@ -276,6 +279,28 @@ def _x_unico(img, s, o, q):
     sem_txt = (-1e9, -1e9, -1e9 + 1, -1e9 + 1)
     tex, rot = q.get("texto") or sem_txt, q.get("rotulo") or sem_txt
     livre = no_piso(X, Y) & ~dentro_r(X, Y, tex)
+    # as plantas (`verde`: o verde das folhas sobre a grama, G - R acima de `lim`, manchas de `area` unidades² ou
+    # mais): ficam como estão (menos os traços cinza velhos por cima delas) e as linhas novas param a `folga` delas
+    verde = np.zeros((Hh, W), bool)
+    borda = verde
+    if q.get("verde"):
+        v = q["verde"]
+        dgr = cv2.GaussianBlur((reg[..., 1] - reg[..., 2]).astype(np.float32), (0, 0), max(0.6, 0.7 * s))
+        m = ((dgr > v.get("lim", 6.0)) & dentro_r(X, Y, q["piso"])).astype(np.uint8)
+        _n, lab, st, _c = cv2.connectedComponentsWithStats(m, connectivity=8)
+        grande = st[:, cv2.CC_STAT_AREA] >= v.get("area", 40.0) * s * s
+        grande[0] = False
+        verde = grande[lab]
+        cinza = np.abs(reg[..., 1] - reg[..., 2]) < 10.0
+        # a planta com a borda (o verde mais fraco ligado a ela) fica como está, menos os traços cinza velhos por
+        # cima dela; o piso de logo ao lado só vem do mesmo lado dela (grama para grama, planta para planta), sem
+        # colar pedaços de folha na grama
+        _n2, lab2 = cv2.connectedComponents((dgr > v.get("lim", 6.0) * 0.4).astype(np.uint8), connectivity=8)
+        ids = np.unique(lab2[verde])
+        borda = np.isin(lab2, ids[ids > 0]) | verde
+        livre &= ~(borda & ~(traco(L) & cinza))
+        e_ = max(1, int(round(v.get("folga", 1.0) * s)))
+        verde = cv2.dilate(verde.astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * e_ + 1,) * 2)) > 0
     claro = traco(L) & (dm < q["perto"]) & livre
     e_ = max(1, int(round(0.4 * s)))
     claro = cv2.dilate(claro.astype(np.uint8), np.ones((2 * e_ + 1,) * 2, np.uint8)) > 0
@@ -288,6 +313,8 @@ def _x_unico(img, s, o, q):
         ui = np.clip(np.arange(W)[None, :] + int(round(dx * s)), 0, W - 1)
         vi = np.clip(np.arange(Hh)[:, None] + int(round(dy * s)), 0, Hh - 1)
         ok &= ~traco(L[vi, ui])
+        if q.get("verde"):
+            ok &= borda[vi, ui] == borda
         usa = ok & ~feito & (a > 0)
         f = reg[vi, ui]
         out[usa] = reg[usa] * (1 - a[usa, None]) + f[usa] * a[usa, None]
@@ -340,7 +367,7 @@ def _x_unico(img, s, o, q):
             cv2.line(can, u0, u1, 255, esp, cv2.LINE_8)
     al = cv2.resize(can.astype(np.float32) / 255.0, (W, Hh), interpolation=cv2.INTER_AREA)
     al *= np.clip((drot - F) * s + 0.5, 0, 1)
-    al *= no_piso(X, Y, 0.0).astype(np.float32)
+    al *= (no_piso(X, Y, 0.0) & ~verde).astype(np.float32)
     out = out * (1 - al[..., None]) + np.float32(q["cor"]) * al[..., None]
     return SC._por(img, jan, out)
 
