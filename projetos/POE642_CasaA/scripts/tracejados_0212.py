@@ -65,6 +65,16 @@ _DT4_X = [(2676.04, 2717.80), (2729.79, 2771.65), (2783.40, 2825.32), (2837.15, 
 _DT5A = [((775.0, 1702.5), (879.0, 1702.5)), ((775.0, 1726.5), (879.0, 1726.5))]
 _DT5B = [((888.0, 1702.5), (947.0, 1702.5)), ((888.0, 1726.5), (947.0, 1726.5))]
 
+# B Térreo: o pergolado (as vigas tracejadas): a de cima, as 6 verticais entre as de cima e de baixo, a de baixo sobre a
+# borda; e as 4 verticais sobre o jardim (pares de linhas a 12 unidades)
+_PB_LIN = ([((2540.0, 1182.5), (2849.5, 1182.5)), ((2849.5, 1182.5), (2849.5, 1194.5))]
+           + [((a, 1194.5), (b, 1194.5)) for a, b in ((2542.0, 2591.5), (2603.5, 2677.0), (2689.0, 2762.5),
+                                                       (2774.5, 2849.5))]
+           + [((x, 1194.5), (x, 1278.0)) for x in (2591.5, 2603.5, 2677.0, 2689.0, 2762.5, 2774.5)]
+           + [((a, 1278.0), (b, 1278.0)) for a, b in ((2542.0, 2591.5), (2603.5, 2677.0), (2689.0, 2700.0))]
+           + [((2530.0, 1290.0), (2700.0, 1290.0))])
+_PB_JARDIM = [((x, 1190.0), (x, 1278.0)) for x in (2420.5, 2432.5, 2506.5, 2518.5)]
+
 PLANOS = {
     "D_Terreo": {
         # a área descoberta: o X de canto a canto do piso (o velho parava em x 2347, a 30 de parede da direita), até o
@@ -112,6 +122,41 @@ PLANOS = {
             copias=[((885.0, 1700.4, 888.0, 1728.6), (0.0, -30.0), "tb", 1.0),
                     ((947.0, 1700.4, 949.2, 1728.6), (0.0, -30.0), "tb", 1.0),
                     ((900.0, 1724.6, 906.3, 1728.4), (0.0, -5.0), "", 0.5)]),
+    },
+    "B_Subsolo": {
+        # o shaft: o X velho, escuro e grosso, sai com o fundo branco liso; o X novo de canto a canto
+        "shaft": dict(CLARO, fundo="auto", n_impar=True, linhas=x_linhas(1734.0, 534.0, 1821.0, 551.0),
+                      velhas=x_linhas(1734.0, 534.0, 1821.0, 551.0), piso=(1734.0, 534.0, 1821.0, 551.0)),
+    },
+    "B_Terreo": {
+        # o jardim de inverno: o X de canto a canto do gramado (o velho, branco e grosso, passava por cima das plantas e
+        # começava 7 unidades para dentro à esquerda), parando nas plantas e no rótulo
+        "jardim_inverno": dict(
+            ESCURO, lim_traco=120.0, meia=2.2, linhas=x_linhas(2035.0, 736.5, 2240.0, 935.0),
+            velhas=[((2042.0, 736.0), (2237.1, 934.0)), ((2237.05, 736.0), (2042.2, 934.0))],
+            piso=(2035.0, 736.5, 2240.0, 935.0), verde=dict(lim=6.0, area=40.0, folga=1.0),
+            rotulo=(2076.0, 811.0, 2196.0, 841.0), texto=(2079.0, 813.5, 2193.0, 838.8)),
+        # os 3 shafts: fundo branco liso e o X novo
+        "shaft_elevador": dict(CLARO, fundo="auto", n_impar=True, linhas=x_linhas(1734.0, 533.0, 1821.0, 552.0),
+                               velhas=x_linhas(1734.0, 533.0, 1821.0, 552.0), piso=(1734.0, 533.0, 1821.0, 552.0)),
+        "shaft_sala": dict(CLARO, fundo="auto", n_impar=True, linhas=x_linhas(1564.0, 742.0, 1591.0, 770.0),
+                           velhas=x_linhas(1564.0, 742.0, 1591.0, 770.0), piso=(1564.0, 742.0, 1591.0, 770.0)),
+        "shaft_living": dict(CLARO, fundo="auto", n_impar=True, linhas=x_linhas(1563.0, 1252.0, 1591.0, 1277.0),
+                             velhas=x_linhas(1563.0, 1252.0, 1591.0, 1277.0), piso=(1563.0, 1252.0, 1591.0, 1277.0)),
+        # o pergolado: as mesmas linhas, no traço fino; 172 no Bege, 200 na grama (o mesmo desenho dos traços nas duas)
+        # (a linha de baixo fica na divisa do Bege com as pedrinhas: o traço velho sai copiando cada lado da divisa
+        # do próprio lado, Bege de cima e pedrinha de baixo; para nas lâminas do brise e no pilar)
+        "pergolado_bege": dict(CLARO, lim_traco=200.0, perto=2.5, linhas=_PB_LIN, velhas=_PB_LIN[:-1],
+                               piso=(2530.0, 1176.0, 2700.0, 1292.0),
+                               objetos=[(2512.0, 1178.0, 2541.0, 1196.5), (2349.0, 1189.0, 2541.8, 1278.0),
+                                        (2545.0, 1279.5, 2567.0, 1296.0), (2528.0, 1279.5, 2544.5, 1296.0)],
+                               bordas=[((2567.0, 1288.3, 2700.0, 1289.95), (0.0, -3.0), 205.0),
+                                       ((2567.0, 1289.95, 2700.0, 1291.7), (0.0, 3.0), 180.0)]),
+        "pergolado_grama": dict(ESCURO, lim_traco=120.0, perto=3.0, linhas=_PB_LIN, velhas=_PB_LIN,
+                                piso=(2700.0, 1176.0, 2856.0, 1278.0)),
+        "pergolado_jardim": dict(ESCURO, lim_traco=115.0, perto=3.0, linhas=_PB_JARDIM, velhas=_PB_JARDIM,
+                                 piso=(2349.0, 1190.0, 2541.5, 1278.0), verde=dict(lim=6.0, area=40.0, folga=1.0),
+                                 rotulo=(2440.0, 1240.0, 2504.0, 1277.0), texto=(2444.0, 1244.0, 2500.0, 1275.0)),
     },
     "E_1Pavimento": {
         # o vazio sobre o hall: o X de canto a canto (o canto de baixo à esquerda no topo do bloco escuro), parando no

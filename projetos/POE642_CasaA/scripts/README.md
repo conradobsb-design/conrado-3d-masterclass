@@ -6279,3 +6279,24 @@ Os tracejados:
   - O mesmo X único do Térreo (`terreo_casae_0112f.SERV_X`) no lugar do X velho.
   - O tom é 238, o 200 do Térreo sobre o piso esmaecido a 0,31.
   - É contínuo, porque aqui não há rótulo.
+
+### Tracejados no padrão, 02/12: Casa B Subsolo e Térreo (`tracejados_0212.py B_Subsolo`, `B_Terreo`)
+
+Antes/depois:
+- `POE642_CasaB/renders/POE642_CasaB_PH_Subsolo_0212_tracejados_antes_depois.jpg`;
+- `POE642_CasaB/renders/POE642_CasaB_PH_Terreo_0212_tracejados_antes_depois.jpg`.
+
+- **Shafts (Subsolo 1734-1821 x 534-551; Térreo junto ao elevador, na sala íntima e no living):**
+  - O X velho, escuro e grosso, sai com o fundo branco liso (`fundo`).
+  - O X novo vai de canto a canto, com um número ímpar de traços (`n_impar`), cheio no cruzamento.
+- **Jardim de inverno:**
+  - O X de canto a canto do gramado (2035-2240 x 736,5-935). O velho, branco e grosso, passava por cima das 3 plantas e começava 7 unidades para dentro à esquerda.
+  - As linhas param nas plantas e no rótulo.
+  - Sobre as folhas, a faixa do traço velho recebe folha da própria planta (`verde`, agora também dentro da faixa).
+- **Pergolado:**
+  - As mesmas linhas no traço fino: a viga de cima com a tampa, as 6 verticais entre as vigas, as duas linhas da viga de baixo sobre a borda e as 4 verticais sobre o jardim.
+  - O tom é 172 no Bege e 200 na grama, com o mesmo desenho dos traços dos dois lados.
+  - A linha de baixo fica na divisa do Bege com as pedrinhas. O traço velho sai copiando cada lado da divisa do próprio lado (`bordas`).
+  - A linha para nas lâminas do brise e no pilar. Entre as duas últimas lâminas ficam uns 15 unidades do traço antigo, sob a sombra delas.
+
+A área de serviço descoberta do Térreo não tem X (não foi acrescentado). O rótulo do jardim de inverno na final (Inter) tem letras falhadas; no 12K B (Kalam) ele está inteiro.

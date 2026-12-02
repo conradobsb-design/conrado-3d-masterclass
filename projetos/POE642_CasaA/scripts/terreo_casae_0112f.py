@@ -261,9 +261,14 @@ def _x_unico(img, s, o, q):
 
     # 0. as beiras junto às soleiras ("corrija e remova os tracejados que remanesceram, junto a soleira"): os restos
     #    dos traços velhos colados na soleira (mais escuros que o piso) recebem o piso da mesma beira, ao longo dela
-    for r, (dx, dy), lim in q.get("bordas", ()):
+    for r, (dx, dy), lim, *lo in q.get("bordas", ()):
         L0 = reg.mean(2)
         alvo = dentro_r(X, Y, r) & (L0 < lim)
+        if lo:
+            # `lo`: as peças pretas por cima (as lâminas do brise) ficam, com 2 unidades em volta
+            e2 = max(1, int(round(2.0 * s)))
+            alvo &= ~(cv2.dilate((L0 < lo[0]).astype(np.uint8), cv2.getStructuringElement(
+                cv2.MORPH_ELLIPSE, (2 * e2 + 1,) * 2)) > 0)
         e_ = max(1, int(round(0.3 * s)))
         alvo = cv2.dilate(alvo.astype(np.uint8), np.ones((2 * e_ + 1,) * 2, np.uint8)) > 0
         alvo &= dentro_r(X, Y, r)
@@ -298,7 +303,7 @@ def _x_unico(img, s, o, q):
         _n2, lab2 = cv2.connectedComponents((dgr > v.get("lim", 6.0) * 0.4).astype(np.uint8), connectivity=8)
         ids = np.unique(lab2[verde])
         borda = np.isin(lab2, ids[ids > 0]) | verde
-        livre &= ~(borda & ~(traco(L) & cinza))
+        livre &= ~(borda & ~(traco(L) & cinza) & (dm >= q["meia"] + 0.5))   # na faixa do traço velho: folha por folha
         e_ = max(1, int(round(v.get("folga", 1.0) * s)))
         verde = cv2.dilate(verde.astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * e_ + 1,) * 2)) > 0
     claro = traco(L) & (dm < q["perto"]) & livre
@@ -362,6 +367,9 @@ def _x_unico(img, s, o, q):
         p0, p1 = np.float64(p0), np.float64(p1)
         Lt = float(np.hypot(*(p1 - p0)))
         n = max(1, int(round((Lt + q["vao"]) / (q["traco"] + q["vao"]))))
+        if q.get("n_impar") and n % 2 == 0:
+            # o X dos shafts: um traço no meio, cheio no cruzamento
+            n += 1 if (Lt + q["vao"]) / (q["traco"] + q["vao"]) >= n else -1
         k = Lt / (n * q["traco"] + (n - 1) * q["vao"])
         tr, va = q["traco"] * k, q["vao"] * k
         d = (p1 - p0) / Lt
