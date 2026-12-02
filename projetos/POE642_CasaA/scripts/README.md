@@ -6467,3 +6467,47 @@ anterior continua valendo, menos as cinco perguntas.
 
 Antes/depois: `POE642_CasaE/renders/POE642_CasaE_PH_1Pavimento_0212b_antes_depois.jpg`; checklist: seção 1º Pavimento de
 `POE642_Book/checklist/POE642_CasaE_checklist.md`.
+
+### Casa E 1º Pavimento, 02/12 (3): o piso todo no vinílico, criados em nogueira, Bege sem manchas cinzas, rótulos sem preenchimento e chuveiros de teto (`um_pav_casae_0212c.py`)
+
+Pedidos do usuário, aplicados na final, na prancha e nos 12K A e B:
+
+- **Vinílico** ("há uma mistura de pisos aqui. nas suítes você trouxe o piso de madeira, em vez do vinílico. corrija
+  tudo para o vinílico"): as suítes (master e 1 a 4), os closets e a rouparia tinham réguas finas, escuras e
+  contrastadas (cara de madeira); a circulação, a copinha e a sala íntima, o vinílico da foto. O piso todo do vinílico
+  da base é refeito num desenho só, contínuo pelos vãos das portas: `vinilico_foto.trocar` com o desenho pronto
+  (`textura`): as réguas da foto (`um_pav_casaa_1111._pecas_amostra`, 12 cm) geradas uma vez na escala do 12K, no quadro
+  da final (`Desenho`), e reduzidas para a final; a luz larga do piso velho entra só 10% (`plano` 0,9: o tom dele mudava
+  de ambiente para ambiente) e a sombra dos móveis vem do piso velho, como antes. Junto aos móveis, o piso velho dentro
+  do contorno do PDF (maior que a peça desenhada) no tom do piso ou da sombra também entra (`folga_pdf_px` 6); o que
+  ainda fica de piso velho até 8 px dos móveis vai para o tom novo (o ganho local novo/velho). No 12K: o mesmo desenho
+  na escala dele, o fator de luz da final (registro final→12K medido em 20 janelas: +1,45 px do 12K em x, 0 em y) e,
+  na borda de 1 px da final junto aos móveis, o px do 12K no tom novo (o contorno dos móveis é o do 12K, sem
+  serrilhado). O tom da circulação ficou o mesmo (BGR 108, 143, 185 contra 109, 144, 185).
+- **Criados** ("os criados mudo em tom nogueira para diferenciar do piso vinilico"; "mantenha o contorno das mesas
+  redondas da suite master perfeitas"; "garanta que o piso esteja perfeito e em continuidade, ao redor do criado
+  mudo"): os 10 (os 2 redondos da master e os 8 quadrados das suítes 1 a 4) saem com o piso: o lugar deles, com 4,5 px
+  de folga (o contorno e a sombra antigos; só os px de madeira e piso, fora a cama, o tapete e a parede), vira piso
+  novo, os riscos dele não voltam, e a sombra ali é a do piso de cima e de baixo, coluna a coluna (a sombra da cama
+  continua no vão); depois as peças da biblioteca da E (`criado-redondo`, `criado-lateral-e`) voltam por cima, na
+  nogueira da mesa do jantar do Térreo (BGR 50, 76, 112), com a sombra de móvel só no piso (a parede volta como
+  estava).
+- **Bege Bahia** ("remova as manchas cinzas do piso bege bahia"): nas 3 varandas, a cor larga vira um tom só (a mediana
+  da varanda grande), a luz larga fica a 25% (inteira perto dos vasos e dos móveis: as sombras) e só o grão fino da
+  pedra (2 cm) fica; as nuvens cinzas e a faixa escura junto à borda esquerda da grande saem.
+- **Rótulos** ("nada de preenchimento nos rótulos"; "o piso embaixo dos rótulos deve estar perfeito"): no 12K B, o
+  fundo de outro tom em volta dos rótulos (o resto do rótulo Inter apagado para a Kalam e o recorte do tom das
+  varandas de 0212b) saía como uma caixa. Os rótulos dos ambientes de vinílico e de Bege e a descrição da escada saem
+  com o piso de baixo (o piso novo passa por baixo deles; nas varandas, o Bege de 45 a 60 unidades ao lado antes do tom)
+  e voltam escritos sobre o piso novo: na final na Inter (`pedidos_terreo_casae_1611.alfa_rotulo`), no 12K A na Inter
+  na escala do 12K (`revisao_terreo_casac_1411.desenhar_linhas`), no 12K B na Kalam (o corpo de sempre: o fator único
+  de todos os rótulos de `POE642_CasaE_PH_1Pavimento_rotulos_kalam.json`). Os rótulos dos banhos e do elevador, limpos,
+  ficam.
+- **Chuveiros do banho master** ("no banho master os chuveiros são de teto, sem hastes", com o PDF): as 2 hastes e as
+  tampinhas das quinas saem (o mármore de 10 unidades abaixo), a quina da parede da direita volta no cinza dela e a
+  borda dos crivos onde a haste encostava é interpolada na vertical; ficam os 2 crivos quadrados.
+
+`vinilico_foto.trocar` ganhou `textura`, `forcar`, `campos` e o `folga_pdf_px` (sem eles, o mesmo de antes).
+
+Antes/depois: `POE642_CasaE/renders/POE642_CasaE_PH_1Pavimento_0212c_antes_depois.jpg`; checklist: seção 1º Pavimento de
+`POE642_Book/checklist/POE642_CasaE_checklist.md`.

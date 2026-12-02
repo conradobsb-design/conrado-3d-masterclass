@@ -112,13 +112,18 @@ def mascara_vinilico(Q, cores):
     return Q.cor(cores, tol=6)
 
 
-def trocar(Q, img, cores, q=None, camadas=None, gerar=None, apagar=None, incluir=None):
+def trocar(Q, img, cores, q=None, camadas=None, gerar=None, apagar=None, incluir=None, textura=None, forcar=None,
+           campos=None):
     """O vinílico da foto na final `img` (BGR uint8), no vinílico da base (`cores`); devolve a imagem nova e a máscara
     do piso. Com `camadas` (os rótulos da especificação, [(alfa, cor)]), eles saem antes (`ampliacao_a3_casaa.tirar`) e
     voltam desenhados por cima no fim (os que caem no piso novo; os outros ficam como estavam).
     (12/11) Para outros pisos: `gerar(h, w, px_m, rng, deitado, med)` dá o desenho novo (BGR, no tom `med` do piso do
     lugar) no lugar das réguas da foto; `apagar` (bool, H x W): o texto que cai nela não volta (os rótulos que serão
-    escritos de novo em outro lugar), vira piso."""
+    escritos de novo em outro lugar), vira piso.
+    (02/12) `textura(x, y, w, h, deitado)`: o desenho pronto do trecho (BGR, nas cores da foto) no lugar do sorteado
+    aqui (o mesmo desenho em outra escala, no 12K); `forcar` (bool, H x W): px que viram piso de qualquer jeito (o
+    lugar de uma peça que volta por cima, sem a sombra dela); `campos` (dict): recebe a máscara do piso, o fator de
+    luz de cada px (`luz`, a luz larga sobre a mediana vezes a sombra) e o texto que fica (`texto`)."""
     import final3840_casaa as FA
     import final3840_casab as F
     import um_pav_casaa_1111 as U
@@ -133,12 +138,16 @@ def trocar(Q, img, cores, q=None, camadas=None, gerar=None, apagar=None, incluir
     I = img.astype(np.float32)
     par = U.dilatar(FA.paredes_pdf(Q) > 0.3, 1)
     pdf = U._objetos_pdf(Q, q["camadas_pdf"], q["pdf_folga_px"])
+    if forcar is not None:
+        pdf &= ~forcar
     mat = mascara_vinilico(Q, cores)
     f = 2 * q["fechar_px"] + 1
     mat = cv2.morphologyEx(mat.astype(np.uint8), cv2.MORPH_CLOSE, np.ones((f, f), np.uint8)) > 0
     mat &= ~par
     if incluir is not None:                     # (12/11) um trecho do mesmo piso que a base não pinta com a cor dele
         mat |= incluir & ~par
+    if forcar is not None:
+        mat |= forcar
     nI = I / np.maximum(I.sum(axis=2, keepdims=True), 1)
     # os vãos das portas com o vinílico do render (na chapada, preto)
     qa = q["vao"]
@@ -189,6 +198,12 @@ def trocar(Q, img, cores, q=None, camadas=None, gerar=None, apagar=None, incluir
     # desenhada na final é menor que o contorno do PDF, como os aparelhos da academia do Subsolo da Casa A) entra
     folga_pdf = mat & pdf & igual & ~texto
     piso |= ndimage.binary_propagation(piso, mask=piso | folga_pdf) & folga_pdf
+    if q.get("folga_pdf_px"):
+        # (02/12) junto ao piso, o piso velho dentro do contorno do PDF (maior que a peça desenhada) no tom do piso ou
+        # da sombra dele também entra: senão a faixa velha (a sombra antiga, o desenho velho) fica entre a peça e o novo
+        perto_pdf = (mat & pdf & ~piso & ~texto & U.dilatar(piso, q["folga_pdf_px"]) & (err < q["croma"]) &
+                     ((dev < q["desvio"]) | ((r > q["sombra_min"]) & (r < 1.0))))
+        piso |= perto_pdf
     # os fiapos do piso antigo que o filtro deixa (um veio claro de 1 px) entram: buracos pequenos, fora do texto
     # (12/11) só os px no tom do piso (claros e na cor dele): antes, as letras dos rótulos de traço fino e as peças
     # escuras pequenas fora do contorno do PDF (o remo da academia do Subsolo da Casa E) viravam piso
@@ -198,10 +213,37 @@ def trocar(Q, img, cores, q=None, camadas=None, gerar=None, apagar=None, incluir
     peq[1:] = stb[1:, cv2.CC_STAT_AREA] <= q["fiapo_px"]
     piso |= peq[labb]
     piso |= texto
+    if forcar is not None:
+        piso |= forcar
     perto = cv2.GaussianBlur(U.dilatar(mat & ~piso, int(round(q["perto_m"] * k))).astype(np.float32), (0, 0), 3.0)
     S = np.where(r < 0.985, np.clip(r / 0.985, q["sombra_min"] * 0.8, 1.0), 1.0)
     S = 1 - (1 - S) * perto
     S[texto] = 1.0
+    if forcar is not None:
+        # (02/12) a sombra no lugar forçado: a do piso em volta, preenchida para dentro (a sombra da cama continua no
+        # vão; a da peça velha sai)
+        fd = U.dilatar(forcar, 1)
+        okm = piso & ~fd
+        ok = okm.astype(np.float32)
+        num = cv2.GaussianBlur(S.astype(np.float32) * ok, (0, 0), 3.0)
+        den = cv2.GaussianBlur(ok, (0, 0), 3.0)
+        Sf = np.where(den > 0.02, num / np.maximum(den, 1e-4), 1.0).astype(np.float32)
+        # coluna a coluna: entre o piso de cima e o de baixo do trecho forçado (a sombra ao longo da cama continua)
+        for x in np.unique(np.nonzero(fd)[1]):
+            col = fd[:, x]
+            ys = np.nonzero(col)[0]
+            cortes = np.nonzero(np.diff(ys) > 1)[0]
+            for a, b in zip(np.r_[0, cortes + 1], np.r_[cortes, len(ys) - 1]):
+                y0, y1 = ys[a], ys[b]
+                v0 = S[y0 - 1, x] if y0 > 0 and okm[y0 - 1, x] else None
+                v1 = S[y1 + 1, x] if y1 + 1 < S.shape[0] and okm[y1 + 1, x] else None
+                if v0 is None and v1 is None:
+                    continue
+                t = np.linspace(0, 1, y1 - y0 + 3)[1:-1]
+                v0 = v1 if v0 is None else v0
+                v1 = v0 if v1 is None else v1
+                Sf[y0:y1 + 1, x] = (1 - t) * v0 + t * v1
+        S = np.where(fd, cv2.GaussianBlur(Sf, (0, 0), 0.8), S)
     Lg = F.luz_robusta(img, piso & ~texto, q["luz_m"] * k, desvio=q["desvio"])
     # a cobertura do texto contra o piso antigo, e a cor dele
     a_txt = np.zeros((H, W), np.float32)
@@ -246,13 +288,19 @@ def trocar(Q, img, cores, q=None, camadas=None, gerar=None, apagar=None, incluir
             gy = cv2.Sobel(g, cv2.CV_32F, 0, 1, ksize=3)
             mm = m & ~texto[y:y + h, x:x + w]
             deitado = float((gy[mm] ** 2).sum()) >= float((gx[mm] ** 2).sum())
-        if gerar is not None:
+        if textura is not None:
+            T = textura(x, y, w, h, deitado)
+        elif gerar is not None:
             T = gerar(h, w, k, rng, deitado, med)
         elif deitado:
             T = U._reguas_amostra(h, w, k, qv, rng)
         else:
             T = np.ascontiguousarray(U._reguas_amostra(w, h, k, qv, rng).transpose(1, 0, 2))
-        novo = T * (Lr.mean(axis=2, keepdims=True) / max(float(med.mean()), 1.0)) * S[y:y + h, x:x + w, None]
+        fl = (Lr.mean(axis=2) / max(float(med.mean()), 1.0)) * S[y:y + h, x:x + w]
+        if campos is not None:
+            luz = campos.setdefault("luz", np.ones((H, W), np.float32))
+            luz[y:y + h, x:x + w][m] = fl[m]
+        novo = T * fl[..., None]
         at = a_txt[y:y + h, x:x + w, None] * m[..., None]
         novo = novo * (1 - at) + cor_txt[y:y + h, x:x + w] * at
         al = cv2.GaussianBlur(m.astype(np.float32), (0, 0), 0.5) * m
@@ -260,6 +308,9 @@ def trocar(Q, img, cores, q=None, camadas=None, gerar=None, apagar=None, incluir
         reg[:] = reg * (1 - al[..., None]) + novo * al[..., None]
         feitos += 1
     out = np.clip(np.round(out), 0, 255).astype(np.uint8)
+    if campos is not None:
+        campos["piso"] = piso
+        campos["texto"] = a_txt > 0
     if camadas:
         volta = [(a, c) for a, c in camadas if (piso & (a > 0.02)).any()]
         fora = np.zeros((H, W), bool)
