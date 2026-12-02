@@ -113,6 +113,48 @@ PLANOS = {
                     ((947.0, 1700.4, 949.2, 1728.6), (0.0, -30.0), "tb", 1.0),
                     ((900.0, 1724.6, 906.3, 1728.4), (0.0, -5.0), "", 0.5)]),
     },
+    "E_1Pavimento": {
+        # o vazio sobre o hall: o X de canto a canto (o canto de baixo à esquerda no topo do bloco escuro), parando no
+        # guarda-corpo de vidro; o trecho do guarda-corpo clareado pelo traço velho volta inteiro (copiado ao longo dele)
+        "vazio_hall": dict(
+            CLARO, lim_traco=200.0,
+            linhas=[((2221.0, 1327.0), (2474.3, 1575.0)), ((2474.3, 1327.0), (2221.0, 1551.0))],
+            velhas=[((2221.0, 1323.8), (2474.0, 1573.0)), ((2474.0, 1330.1), (2221.0, 1552.8))],
+            piso=(2221.0, 1327.0, 2474.3, 1575.0), fora=[(2205.0, 1551.0, 2326.0, 1600.0)],
+            objetos=[(2355.0, 1366.6, 2500.0, 1373.6)], faixa=6.0, faixa_borda=(2.0, 3.5, 1.0, 2.0),
+            desl=((4.0, 0.0), (-4.0, 0.0), (0.0, 4.0), (0.0, -4.0), (6.0, 0.0), (-6.0, 0.0), (0.0, 6.0), (0.0, -6.0),
+                  (8.0, 0.0), (-8.0, 0.0), (0.0, 8.0), (0.0, -8.0)),
+            copias=[((2410.0, 1365.8, 2442.0, 1373.6), (-30.0, 0.0), "lr", 1.0)]),
+        # o vazio sobre o jardim: o X de canto a canto do vão (as cunhas cinza junto à borda de cima eram o X velho,
+        # 3 unidades acima)
+        "vazio_jardim": dict(
+            CLARO, lim_traco=185.0, perto=6.0, linhas=x_linhas(1876.0, 1051.0, 2218.5, 1122.0),
+            velhas=[((1876.0, 1048.05), (2218.0, 1120.8)), ((2218.0, 1047.8), (1876.0, 1120.8))],
+            piso=(1876.0, 1051.0, 2218.5, 1122.0)),
+        # o banho master: a linha de projeção, nos dois cômodos, parando no vaso
+        "banho_master": dict(
+            CLARO, lim_traco=195.0, perto=2.0, meia=1.2, inpaint=True,
+            linhas=[((1748.0, 788.3), (1819.5, 788.3)), ((1828.6, 788.3), (1945.0, 788.3))],
+            velhas=[((1748.0, 788.3), (1945.0, 788.3))],
+            piso=(1748.0, 779.0, 1945.0, 798.0), fora=[(1819.5, 770.0, 1828.6, 800.0)],
+            objetos=[(1774.0, 780.0, 1796.5, 812.0)]),
+        # a rouparia: o retângulo no traço fino, claro sobre a madeira, até o rótulo
+        "rouparia": dict(
+            ESCURO, lim_traco=160.0, perto=3.0,
+            linhas=ret_linhas(2114.5, 755.5, 2162.5, 803.5), velhas=ret_linhas(2114.5, 755.5, 2162.5, 803.5),
+            piso=(2106.0, 748.0, 2170.0, 806.5),
+            rotulo=(2104.0, 764.0, 2166.0, 793.0), texto=(2106.0, 765.5, 2164.0, 791.5),
+            texto_claro=False, lim_texto=110.0),
+        # o shaft estreito: o X velho, quebrado, sai com o fundo branco liso; o X novo de canto a canto
+        "shaft": dict(
+            CLARO, fundo="auto", linhas=x_linhas(2059.0, 716.0, 2072.0, 810.0),
+            velhas=[((2058.3, 716.0), (2073.3, 810.0)), ((2073.3, 716.0), (2058.9, 810.0))],
+            piso=(2059.0, 716.0, 2072.0, 810.0)),
+        # a área descoberta do Térreo, vista esmaecida: o mesmo X único do Térreo (0112f), no tom esmaecido (o 200 do
+        # Térreo sobre o piso esmaecido a 0,31), contínuo (aqui sem rótulo)
+        "descoberta_terreo": dict(
+            XU.SERV_X, rotulo=None, texto=None, lim_traco=216.0, cor=(238.0, 238.0, 238.0)),
+    },
 }
 
 
@@ -125,10 +167,50 @@ def item_q(planta, nome):
     return dict(BASE, **PLANOS[planta][nome])
 
 
+def _faixa(img, s, o, q):
+    """Os restos em faixa ao longo das linhas velhas (as listras claras de uma limpeza antiga, num piso liso): a faixa
+    de `faixa` unidades em volta delas recebe o fundo do próprio piso, alisado (a média gaussiana do piso fora da
+    faixa e dos objetos), com `faixa_borda` unidades das beiras do piso intactas."""
+    import terreo_casae_0112b as TB
+    x0, y0, x1, y1 = q["piso"]
+    R, m = q["faixa"], q.get("faixa_borda", 1.5)
+    jan, reg = SC._reg(img, s, o, (x0 - 2, y0 - 2, x1 + 2, y1 + 2), folga=12)
+    X, Y = TB._uv(jan, s, o)
+
+    def dentro(r, f=0.0):
+        return (X > r[0] - f) & (X < r[2] + f) & (Y > r[1] - f) & (Y < r[3] + f)
+
+    d = np.min([XU._dist_linha(X, Y, a, b) for a, b in q["velhas"]], axis=0)
+    me, mt, md, mb = m if isinstance(m, (tuple, list)) else (m, m, m, m)
+    miolo = (X > x0 + me) & (X < x1 - md) & (Y > y0 + mt) & (Y < y1 - mb)
+    ok = miolo.copy()
+    for r in list(q.get("fora", [])) + list(q.get("objetos", [])):
+        ok &= ~dentro(r, 0.3)
+    w = (miolo & (d >= R)).astype(np.float32)
+    for r in list(q.get("fora", [])) + list(q.get("objetos", [])):
+        w[dentro(r, 1.0)] = 0.0
+    sig = q.get("faixa_sigma", 5.0) * s
+    num = cv2.GaussianBlur(reg * w[..., None], (0, 0), sig)
+    den = cv2.GaussianBlur(w, (0, 0), sig)[..., None]
+    fundo = num / np.maximum(den, 1e-3)
+    a = (np.clip((R + 0.5 - d) / 1.0, 0, 1) * ok * (den[..., 0] > 0.03)).astype(np.float32)
+    return SC._por(img, jan, reg * (1 - a[..., None]) + fundo * a[..., None])
+
+
 def aplicar(img, planta, nome, s=1.0, o=(0.0, 0.0)):
     q = item_q(planta, nome)
+    if q.get("fundo"):
+        # o piso inteiro num tom só (vazios e shafts brancos lisos): o desenho velho sai todo
+        r = q["piso"]
+        jan, reg = SC._reg(img, s, o, r, folga=2)
+        a = SC.V.cob([SC.V.ret(*r)], jan, s, o)
+        cor = (np.percentile(reg[a > 0.99].reshape(-1, 3), 85, axis=0) if q["fundo"] == "auto"
+               else np.float32(q["fundo"]))
+        img = SC._por(img, jan, reg * (1 - a[..., None]) + cor * a[..., None])
     for r, d, lados, pena in q.get("copias", []):
         img = SC._copia(img, s, o, r, d, lados, pena)
+    if q.get("faixa"):
+        img = _faixa(img, s, o, q)
     if q.get("linhas"):
         img = XU._x_unico(img, s, o, q)
     return img

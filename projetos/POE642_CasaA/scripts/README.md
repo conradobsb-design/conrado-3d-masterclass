@@ -6256,3 +6256,26 @@ Antes/depois: `POE642_CasaD/renders/POE642_CasaD_PH_Terreo_0212_tracejados_antes
   - Só as duas linhas de cada retângulo que ficam no piso (y 1702,5 e 1726,5). A de baixo para no vaso.
   - Os lados verticais ficavam sobre a face das paredes, clareando-as. Saíram, e as paredes foram copiadas de cima, inteiras.
   - A sombra do vaso foi refeita sob o traço velho.
+
+### Tracejados no padrão, 02/12: Casa E 1º Pavimento (`tracejados_0212.py E_1Pavimento`)
+
+Antes/depois: `POE642_CasaE/renders/POE642_CasaE_PH_1Pavimento_0212_tracejados_antes_depois.jpg`.
+
+Recursos novos no motor:
+- **`faixa`:** as listras claras de uma limpeza antiga, ao longo do X velho, num piso liso. A faixa de R unidades em volta das linhas velhas recebe o fundo do próprio piso, alisado: a média gaussiana do piso fora da faixa e dos objetos. As beiras do piso ficam intactas (`faixa_borda`, por lado).
+- **`fundo`:** o piso inteiro num tom só, para shafts e vazios brancos lisos. O desenho velho sai todo.
+- **`inpaint`** (no `_x_unico`): para pisos com veio (mármore). A faixa do traço velho é preenchida a partir das beiras dela, só com o piso, e os veios continuam. Sem isso, a cópia deslocada deixava emendas nos veios.
+
+Os tracejados:
+- **Vazio do hall:**
+  - O X de canto a canto (2221-2474 x 1327-1575), com o canto de baixo à esquerda no topo do bloco escuro.
+  - Para no guarda-corpo de vidro. O trecho do guarda-corpo clareado pelo traço velho foi copiado ao longo dele.
+  - As listras claras ao longo do X velho saíram (`faixa` de 6 unidades).
+- **Vazio do jardim:** o X de canto a canto do vão (1876-2218,5 x 1051-1122). O velho começava 3 unidades acima, e as cunhas cinza junto à borda de cima saíram com ele.
+- **Banho master:** a linha de projeção (y 788,3) nos dois cômodos, parando no vaso, com `inpaint`.
+- **Rouparia:** o retângulo (2114,5-2162,5 x 755,5-803,5) no traço fino, claro (200) sobre a madeira, até o rótulo.
+- **Shaft (2059-2072 x 716-810):** o X velho, quebrado, saiu com o fundo branco (`fundo`). O X novo vai de canto a canto.
+- **Área descoberta do Térreo, vista esmaecida no 1º Pav:**
+  - O mesmo X único do Térreo (`terreo_casae_0112f.SERV_X`) no lugar do X velho.
+  - O tom é 238, o 200 do Térreo sobre o piso esmaecido a 0,31.
+  - É contínuo, porque aqui não há rótulo.

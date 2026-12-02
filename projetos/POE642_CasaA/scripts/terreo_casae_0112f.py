@@ -307,7 +307,13 @@ def _x_unico(img, s, o, q):
     a = np.maximum(np.clip((q["meia"] + 0.5 - dm) / 0.5, 0, 1), claro.astype(np.float32)) * livre
     out = reg.copy()
     feito = np.zeros((Hh, W), bool)
-    for dx, dy in q["desl"]:
+    if q.get("inpaint"):
+        # pisos com veio (mármore): a faixa do traço velho é preenchida a partir das beiras dela, continuando os veios
+        m8 = ((a > 0.01) | ~no_piso(X, Y)).astype(np.uint8) * 255     # só o piso de fora da faixa ensina
+        pr = cv2.inpaint(np.clip(reg, 0, 255).astype(np.uint8), m8, max(2, int(round(q.get("inpaint_r", 2.0) * s))),
+                         cv2.INPAINT_TELEA).astype(np.float32)
+        out = reg * (1 - a[..., None]) + pr * a[..., None]
+    for dx, dy in (() if q.get("inpaint") else q["desl"]):
         Xs, Ys = X + dx, Y + dy
         ok = no_piso(Xs, Ys, 0.8) & (dist(Xs, Ys) > q["meia"] + 0.6) & ~dentro_r(Xs, Ys, rot, 0.5)
         ui = np.clip(np.arange(W)[None, :] + int(round(dx * s)), 0, W - 1)

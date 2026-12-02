@@ -4,7 +4,7 @@ Os pedidos da conversa para a Casa E e as regras gerais e notas do Miro que vale
 
 Situação: **FEITO** (com a leva que corrigiu, quando foi corrigido depois da conferência), **A CONFIRMAR** (depende do usuário), — (não é um pedido de desenho: aprovação, pergunta, processo).
 
-Atualizada em 01/12.
+Atualizada em 02/12.
 
 ## Subsolo (25 pedidos)
 
@@ -275,3 +275,11 @@ Atualizada em 01/12.
 | M30 | FEITO (Térreo 0112) | "Fazer as mesmas mudanças ... do subsolo da casa A" | O Bege Bahia com as manchas suaves, como no Subsolo. |
 | M31 | FEITO | "No terreno não precisa representar muitas árvores..." | Gramado sóbrio, sem maciço, com só 3 oliveiras pequenas e afastadas (em cima à esquerda, à direita e embaixo à esquerda). |
 | M32 | — | [fora do quadro do Miro] bancada do DCE em marrom tabaco | Não está no quadro de hoje. O criado-mudo do DCE (2361-2386 x 559-575) está na cor sólida dos armários, como o usuário levou em 17/11. Confirmar com o cliente. |
+
+## 1º Pavimento (tracejados de 02/12)
+
+A conferência completa do 1º Pavimento entra na próxima rodada. Por enquanto, só o pedido de 02/12.
+
+| nº | situação | ambiente | o que está no 12K B |
+|---|---|---|---|
+| 001 | FEITO (0212) | tracejados no padrão ("corrija os tracejados das outras plantas no mesmo padrão") | Traço fino (0,6), traços de 6 e vãos de 4, cheios nas pontas, sem os traços velhos. **Vazio do hall:** X de canto a canto (2221-2474 x 1327-1575, o de baixo à esquerda no topo do bloco escuro), em cinza 172. Para no guarda-corpo de vidro, cujo trecho clareado pelo traço velho voltou inteiro. As listras claras ao longo do X velho saíram. **Vazio do jardim:** X de canto a canto do vão (1876-2218,5 x 1051-1122). As cunhas cinza junto à borda de cima saíram. **Banho master:** a linha de projeção (y 788,3) nos dois cômodos, parando no vaso; os veios do mármore continuam sob ela. **Rouparia:** o retângulo (2114,5-2162,5 x 755,5-803,5) claro sobre a madeira, até o rótulo. **Shaft:** o X quebrado saiu com o fundo branco liso; X novo de canto a canto. **Área descoberta do Térreo, vista esmaecida:** o mesmo X único do Térreo (0112f), no tom esmaecido, no lugar do X velho. |
