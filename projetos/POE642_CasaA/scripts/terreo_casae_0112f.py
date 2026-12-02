@@ -45,7 +45,9 @@
   contínuas: o X do vazio de canto a canto (da parede de cima até o caixilho de baixo e o bloco escuro) e a linha de
   projeção da esquerda. O traço é o mesmo da área de serviço descoberta, no cinza claro dos tracejados no piso claro
   (172, o das outras plantas). As pontas vão até o rótulo (a 2 unidades de cada linha do texto) e as linhas param no
-  aparador, no trilho de vidro e no vaso.
+  aparador, no trilho de vidro e no vaso. Os restos dos traços velhos colados nas soleiras de baixo e da direita ("corrija
+  e remova os tracejados que remanesceram, junto a soleira": a mancha cinza, o quadradinho e a ponta na quina) recebem
+  o piso, ou a soleira, da mesma beira, ao longo dela.
 
 Final, prancha e 12K A e B (pelo registro local).
 
@@ -254,6 +256,19 @@ def _x_unico(img, s, o, q):
     def dist(Xa, Ya):
         return np.min([_dist_linha(Xa, Ya, a, b) for a, b in q["velhas"]], axis=0)
 
+    # 0. as beiras junto às soleiras ("corrija e remova os tracejados que remanesceram, junto a soleira"): os restos
+    #    dos traços velhos colados na soleira (mais escuros que o piso) recebem o piso da mesma beira, ao longo dela
+    for r, (dx, dy), lim in q.get("bordas", ()):
+        L0 = reg.mean(2)
+        alvo = dentro_r(X, Y, r) & (L0 < lim)
+        e_ = max(1, int(round(0.3 * s)))
+        alvo = cv2.dilate(alvo.astype(np.uint8), np.ones((2 * e_ + 1,) * 2, np.uint8)) > 0
+        alvo &= dentro_r(X, Y, r)
+        ui = np.clip(np.arange(W)[None, :] + int(round(dx * s)), 0, W - 1)
+        vi = np.clip(np.arange(Hh)[:, None] + int(round(dy * s)), 0, Hh - 1)
+        f = reg[vi, ui]
+        reg = reg.copy()
+        reg[alvo] = f[alvo]
     # 1. os traços velhos: a faixa das linhas velhas e o que for claro perto delas, fora do rótulo; o piso de logo
     #    ao lado (o primeiro deslocamento que cai no piso, longe das linhas, do rótulo e dos objetos)
     L = reg.mean(2)
@@ -343,7 +358,11 @@ HALL_X = dict(SERV_X, linhas=[((2226.5, 1329.6), (2475.6, 1574.6)), ((2475.6, 13
               traco_claro=False, lim_traco=175.0, texto_claro=False, lim_texto=130.0,
               desl=((4.0, 0.0), (-4.0, 0.0), (6.0, 0.0), (-6.0, 0.0), (8.0, 0.0), (-8.0, 0.0), (0.0, 4.0),
                     (0.0, -4.0), (6.0, -1.5), (-6.0, -1.5), (10.0, -1.5)),
-              cor=(172.0, 172.0, 172.0))
+              cor=(172.0, 172.0, 172.0),
+              bordas=[((2390.0, 1571.0, 2475.75, 1574.95), (-14.0, 0.0), 192.0),
+                      ((2471.5, 1384.0, 2475.75, 1574.95), (0.0, -8.0), 192.0),
+                      ((2390.0, 1574.95, 2476.4, 1575.4), (-14.0, 0.0), 165.0),
+                      ((2475.75, 1384.0, 2476.4, 1575.4), (0.0, -8.0), 165.0)])
 
 
 def x_hall(img, s=1.0, o=(0.0, 0.0), q=HALL_X):

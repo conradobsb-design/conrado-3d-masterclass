@@ -200,7 +200,7 @@ Atualizada em 01/12.
 | 106 | FEITO (Térreo 0112f) | escritório e circulação, manchas do travertino | As 4 manchinhas cinzas junto à parede da esquerda saíram (o travertino das mesmas linhas). |
 | 107 | FEITO (Térreo 0112f) | varanda, brise | As 4 lâminas no padrão das do deck: contorno nítido, sem os pontinhos brancos, a ponta arredondada, a face lateral clara e o halo cinza; as 4 iguais. |
 | 108 | FEITO (Térreo 0112f) | área de serviço descoberta, tracejado | Um X só, contínuo, de canto a canto do vazio, e a linha de projeção do PDF, tracejados finos em cinza claro (como na Casa C); as pontas vão até o rótulo (a 2 unidades de cada linha do texto) e param na folha da porta. |
-| 109 | FEITO (Térreo 0112f) | hall de entrada, tracejado | No mesmo padrão da área descoberta: um X só, contínuo, de canto a canto, e a linha de projeção da esquerda, tracejados finos em cinza claro (172 no travertino); as pontas vão até o rótulo e as linhas param no aparador, no trilho de vidro e no vaso. |
+| 109 | FEITO (Térreo 0112f) | hall de entrada, tracejado | No mesmo padrão da área descoberta: um X só, contínuo, de canto a canto, e a linha de projeção da esquerda, tracejados finos em cinza claro (172 no travertino); as pontas vão até o rótulo e as linhas param no aparador, no trilho de vidro e no vaso; sem os restos dos traços velhos junto às soleiras. |
 
 ## Regras gerais (no Térreo)
 
