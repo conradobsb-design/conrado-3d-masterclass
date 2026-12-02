@@ -88,7 +88,7 @@ Atualizada em 01/12.
 | M13 | FEITO | (o rótulo "AMBIENTE" riscado) | O espaço da ducha, entre a sauna e o vestiário (1190-1327 x 770-910), está sem rótulo. |
 | M14 | FEITO | (referência da cascata) | A cascata está no lugar que o usuário marcou, no pé da piscina principal (lâmina 895-940 x 899-915), vista de cima. O revestimento de mármore vai de fora a fora (870,5-966 x 915-925), a água sai dele, e há respingos e ondas em anéis. O ressalto na parede ao lado está no R26-a. |
 
-## Térreo (108 pedidos)
+## Térreo (109 pedidos)
 
 | nº | situação | ambiente | o que está no 12K B |
 |---|---|---|---|
@@ -199,7 +199,8 @@ Atualizada em 01/12.
 | 105 | FEITO (Térreo 0112f) | jantar, adorno da mesa | O arranjo de folhagem borrado saiu; no centro da mesa, a tigela clara de cerâmica da biblioteca (40 cm). |
 | 106 | FEITO (Térreo 0112f) | escritório e circulação, manchas do travertino | As 4 manchinhas cinzas junto à parede da esquerda saíram (o travertino das mesmas linhas). |
 | 107 | FEITO (Térreo 0112f) | varanda, brise | As 4 lâminas no padrão das do deck: contorno nítido, sem os pontinhos brancos, a ponta arredondada, a face lateral clara e o halo cinza; as 4 iguais. |
-| 108 | FEITO (Térreo 0112f) | área de serviço descoberta, tracejado | Um X só, contínuo, de canto a canto do vazio, e a linha de projeção do PDF, tracejados finos em cinza claro, parando só em volta do rótulo e da folha da porta (como na Casa C). |
+| 108 | FEITO (Térreo 0112f) | área de serviço descoberta, tracejado | Um X só, contínuo, de canto a canto do vazio, e a linha de projeção do PDF, tracejados finos em cinza claro (como na Casa C); as pontas vão até o rótulo (a 2 unidades de cada linha do texto) e param na folha da porta. |
+| 109 | FEITO (Térreo 0112f) | hall de entrada, tracejado | No mesmo padrão da área descoberta: um X só, contínuo, de canto a canto, e a linha de projeção da esquerda, tracejados finos em cinza claro (172 no travertino); as pontas vão até o rótulo e as linhas param no aparador, no trilho de vidro e no vaso. |
 
 ## Regras gerais (no Térreo)
 

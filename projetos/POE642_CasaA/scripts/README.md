@@ -6164,7 +6164,7 @@ Antes/depois: `POE642_CasaE/renders/POE642_CasaE_PH_Terreo_0112e_antes_depois.jp
 - **MacBook na mesa do escritório** (`macbook`): o notebook prateado aberto, gerado no Higgsfield e guardado em `02-terreo/escritorio/macbook-aberto.png`. Tem 31 x 22 cm (o de 14"), fica na frente da cadeira e tem o teclado para ela.
 - **Bancada da área de serviço** (`bancada_servico`): a faixa marrom com pontinhos brancos logo abaixo das cubas vira a pedra da bancada, no tom das linhas limpas de logo abaixo.
 
-### Casa E Térreo, 02/12 (3): piso das lavadoras, bancada gourmet, garagem, mesa, manchas, brise e X da área descoberta (`terreo_casae_0112f.py`)
+### Casa E Térreo, 02/12 (3): piso das lavadoras, bancada gourmet, garagem, mesa, manchas, brise e os X da área descoberta e do hall (`terreo_casae_0112f.py`)
 
 Os pedidos de 02/12 (3) sobre o 12K B do Térreo da Casa E. Imagens corrigidas:
 - a final;
@@ -6189,4 +6189,9 @@ Antes/depois: `POE642_CasaE/renders/POE642_CasaE_PH_Terreo_0112f_antes_depois.jp
 - **X da área de serviço descoberta** (`x_servico`): "corrija esse tracejado conforme estamos fazendo nas demais casas".
   - **O que estava errado:** o X estava em 4 pontas brancas abertas longe do rótulo, além da linha de baixo.
   - **Correção:** os traços velhos saem, com o piso de logo acima ou abaixo. Entra a regra do X único da Casa C: as mesmas linhas do PDF, contínuas. São o X do vazio de canto a canto (do canto sob o GÁS e do canto de cima à direita até a linha de projeção em 538) e a própria linha de projeção.
-  - **Traço:** fino (0,6 unidade, traços de 6 e vãos de 4, cheios nas pontas), em cinza claro (200) sobre o piso marrom, parando só em volta do rótulo de cada imagem e da folha da porta.
+  - **Traço:** fino (0,6 unidade, traços de 6 e vãos de 4, cheios nas pontas), em cinza claro (200) sobre o piso marrom, parando só na folha da porta.
+  - **Até o rótulo** ("prolongue os tracejados em X até o rótulo"): as pontas do X chegam a 2 unidades do texto. Em cada imagem (Inter na final e no A, Kalam no B), cada linha do rótulo tem a caixa dela, com o acento e a cedilha, mais o vão entre as duas linhas onde elas se sobrepõem, para nenhum traço passar entre elas.
+- **X do hall** (`x_hall`): "corrija o tracejado do hall no mesmo padrão".
+  - **O que estava errado:** o X do hall de 16/11 era cinza médio (112), grosso, e abria longe do rótulo.
+  - **Correção:** os traços velhos saem, com o travertino de logo ao lado (na horizontal, ao longo dos veios). Entram as mesmas linhas do PDF, contínuas: o X do vazio de canto a canto (da parede de cima até o caixilho de baixo e o bloco escuro) e a linha de projeção da esquerda.
+  - **Traço:** o mesmo da área de serviço descoberta, no cinza claro dos tracejados no piso claro (172, o das outras plantas). As pontas vão até o rótulo (a 2 unidades de cada linha do texto); as linhas param no aparador, no trilho de vidro e no vaso.

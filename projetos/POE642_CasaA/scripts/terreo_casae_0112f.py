@@ -36,8 +36,16 @@
   traços brancos de 16/11 (as 4 pontas do X, abertas longe do rótulo, e a linha de baixo) saem, com o piso de logo
   acima ou abaixo. No lugar, como na Casa C (a regra do X único), as mesmas linhas do PDF contínuas: o X do vazio de
   canto a canto (do canto sob o GÁS e do canto de cima à direita até a linha de projeção em 538) e a linha de projeção,
-  tracejados finos (0,6 unidade, traços de 6 e vãos de 4, cheios nas pontas) em cinza claro (200), parando só em volta
-  do rótulo de cada imagem e da folha da porta.
+  tracejados finos (0,6 unidade, traços de 6 e vãos de 4, cheios nas pontas) em cinza claro (200), parando só na
+  folha da porta e junto do rótulo ("prolongue os tracejados em X até o rótulo"): a 2 unidades de cada linha do texto
+  (uma caixa por linha, com o acento e a cedilha, medida em cada imagem, e o vão entre as duas onde elas se
+  sobrepõem).
+- **x_hall** ("corrija o tracejado do hall no mesmo padrão"): o X do hall de 16/11 (cinza médio 112, grosso, aberto longe
+  do rótulo) sai, com o travertino de logo ao lado (na horizontal, ao longo dos veios). Entram as mesmas linhas do PDF
+  contínuas: o X do vazio de canto a canto (da parede de cima até o caixilho de baixo e o bloco escuro) e a linha de
+  projeção da esquerda. O traço é o mesmo da área de serviço descoberta, no cinza claro dos tracejados no piso claro
+  (172, o das outras plantas). As pontas vão até o rótulo (a 2 unidades de cada linha do texto) e as linhas param no
+  aparador, no trilho de vidro e no vaso.
 
 Final, prancha e 12K A e B (pelo registro local).
 
@@ -202,11 +210,12 @@ SERV_X = dict(linhas=[((1955.5, 469.8), (2215.7, 538.0)), ((2215.7, 436.6), (195
                       ((1955.5, 538.0), (2215.7, 538.0))],
               velhas=[((1954.0, 468.0), (2217.0, 538.0)), ((2217.0, 435.0), (1954.0, 538.0)),
                       ((1954.0, 538.0), (2217.0, 538.0))],
-              piso=(1955.6, 436.7, 2215.6, 553.4), gas=(1950.0, 430.0, 2023.0, 469.7),
-              folhas=[(2208.8, 510.0, 2212.6, 556.0), (2029.3, 432.0, 2033.2, 480.0)],
-              rotulo=(1990.0, 484.0, 2182.0, 524.0), texto=(1994.0, 487.0, 2178.0, 521.0), claro=150.0,
+              piso=(1955.6, 436.7, 2215.6, 553.4), fora=[(1950.0, 430.0, 2023.0, 469.7)],
+              objetos=[(2208.8, 510.0, 2212.6, 556.0), (2029.3, 432.0, 2033.2, 480.0)],
+              rotulo=(1990.0, 484.0, 2182.0, 524.0), texto=(1994.0, 487.0, 2178.0, 521.0),
+              traco_claro=True, lim_traco=150.0, texto_claro=True, lim_texto=150.0,
               meia=1.8, perto=5.0, desl=((0.0, 4.0), (0.0, -4.0), (0.0, 6.0), (0.0, -6.0), (0.0, 8.0), (0.0, -8.0)),
-              folga_rot=1.6, cor=(200.0, 200.0, 200.0), larg=0.6, traco=6.0, vao=4.0)
+              folga_rot=2.0, cor=(200.0, 200.0, 200.0), larg=0.6, traco=6.0, vao=4.0)
 
 
 def _dist_linha(X, Y, p0, p1):
@@ -216,6 +225,13 @@ def _dist_linha(X, Y, p0, p1):
 
 
 def x_servico(img, s=1.0, o=(0.0, 0.0), q=SERV_X):
+    return _x_unico(img, s, o, q)
+
+
+def _x_unico(img, s, o, q):
+    """Um X só, de canto a canto, tracejado fino (a regra do X único): os traços velhos saem (claros no piso escuro ou
+    escuros no piso claro, `traco_claro`), com o piso de logo ao lado; as linhas novas param só nos `objetos` e junto
+    do rótulo (claro ou escuro, `texto_claro`), uma caixa por linha do texto."""
     import terreo_casae_0112b as TB
     x0, y0, x1, y1 = q["piso"]
     jan, reg = SC._reg(img, s, o, (x0 - 4, y0 - 4, x1 + 4, y1 + 4), folga=12)
@@ -227,20 +243,23 @@ def x_servico(img, s=1.0, o=(0.0, 0.0), q=SERV_X):
         return (Xa > r[0] - f) & (Xa < r[2] + f) & (Ya > r[1] - f) & (Ya < r[3] + f)
 
     def no_piso(Xa, Ya, m=0.0):
-        ok = dentro_r(Xa, Ya, q["piso"], -m) & ~dentro_r(Xa, Ya, q["gas"], m)
-        for r in q["folhas"]:
+        ok = dentro_r(Xa, Ya, q["piso"], -m)
+        for r in list(q["fora"]) + list(q["objetos"]):
             ok &= ~dentro_r(Xa, Ya, r, m)
         return ok
+
+    def traco(La):
+        return La > q["lim_traco"] if q["traco_claro"] else La < q["lim_traco"]
 
     def dist(Xa, Ya):
         return np.min([_dist_linha(Xa, Ya, a, b) for a, b in q["velhas"]], axis=0)
 
     # 1. os traços velhos: a faixa das linhas velhas e o que for claro perto delas, fora do rótulo; o piso de logo
-    #    acima ou abaixo (o primeiro deslocamento que cai no piso, longe das linhas, do rótulo e das folhas)
+    #    ao lado (o primeiro deslocamento que cai no piso, longe das linhas, do rótulo e dos objetos)
     L = reg.mean(2)
     dm = dist(X, Y)
     livre = no_piso(X, Y) & ~dentro_r(X, Y, q["texto"])
-    claro = (L > q["claro"]) & (dm < q["perto"]) & livre
+    claro = traco(L) & (dm < q["perto"]) & livre
     e_ = max(1, int(round(0.4 * s)))
     claro = cv2.dilate(claro.astype(np.uint8), np.ones((2 * e_ + 1,) * 2, np.uint8)) > 0
     a = np.maximum(np.clip((q["meia"] + 0.5 - dm) / 0.5, 0, 1), claro.astype(np.float32)) * livre
@@ -251,21 +270,40 @@ def x_servico(img, s=1.0, o=(0.0, 0.0), q=SERV_X):
         ok = no_piso(Xs, Ys, 0.8) & (dist(Xs, Ys) > q["meia"] + 0.6) & ~dentro_r(Xs, Ys, q["rotulo"], 0.5)
         ui = np.clip(np.arange(W)[None, :] + int(round(dx * s)), 0, W - 1)
         vi = np.clip(np.arange(Hh)[:, None] + int(round(dy * s)), 0, Hh - 1)
-        ok &= L[vi, ui] < q["claro"]
+        ok &= ~traco(L[vi, ui])
         usa = ok & ~feito & (a > 0)
         f = reg[vi, ui]
         out[usa] = reg[usa] * (1 - a[usa, None]) + f[usa] * a[usa, None]
         feito |= usa
-    # 2. o rótulo de cada imagem (Inter na final e no A, Kalam no B): os px claros dentro da caixa dele
+    # 2. o rótulo de cada imagem (Inter na final e no A, Kalam no B): os px claros dentro da caixa dele, linha a linha
+    #    ("prolongue os tracejados em X até o rótulo"): uma caixa para cada linha do texto e o vão entre as duas onde
+    #    elas se sobrepõem; os traços chegam até `folga_rot` de cada caixa
     Lo = out.mean(2)
-    t = (Lo > q["claro"]) & dentro_r(X, Y, q["rotulo"])
+    t = ((Lo > q["lim_texto"]) if q["texto_claro"] else (Lo < q["lim_texto"])) & dentro_r(X, Y, q["rotulo"])
+    caixas = []
     if t.any():
-        tx, ty = X[t], Y[t]
-        caixa = (tx.min(), ty.min(), tx.max(), ty.max())
-    else:
-        caixa = q["texto"]
+        lin = np.where(t.any(axis=1))[0]
+        cortes = np.where(np.diff(Y[lin, 0]) > 1.0)[0]
+        todos = sorted(np.split(lin, cortes + 1), key=lambda g: -t[g].sum())
+        grupos = sorted(todos[:2], key=lambda g: g[0])
+        # os pedacinhos soltos (o acento, a cedilha) vão com a linha a menos de 2,5 unidades deles; o resto é ignorado
+        for g in todos[2:]:
+            dy = [min(abs(Y[g[0], 0] - Y[h[-1], 0]), abs(Y[h[0], 0] - Y[g[-1], 0])) for h in grupos]
+            k = int(np.argmin(dy))
+            if dy[k] <= 2.5:
+                grupos[k] = np.sort(np.concatenate([grupos[k], g]))
+        for g in grupos:
+            tg = np.zeros_like(t)
+            tg[g] = t[g]
+            caixas.append((X[tg].min(), Y[tg].min(), X[tg].max(), Y[tg].max()))
+        if len(caixas) == 2:
+            (a0, b0, c0, d0), (a1, b1, c1, d1) = caixas
+            caixas.append((max(a0, a1), d0, min(c0, c1), b1))
+    if not caixas:
+        caixas = [q["texto"]]
     F = q["folga_rot"]
-    drot = np.maximum(np.maximum(caixa[0] - X, X - caixa[2]), np.maximum(caixa[1] - Y, Y - caixa[3]))
+    drot = np.min([np.maximum(np.maximum(c[0] - X, X - c[2]), np.maximum(c[1] - Y, Y - c[3])) for c in caixas],
+                  axis=0)
     # 3. o X e a linha de baixo, tracejados finos: cada linha com um número inteiro de traços, cheios nas duas pontas
     ss = 8
     can = np.zeros((Hh * ss, W * ss), np.uint8)
@@ -290,6 +328,28 @@ def x_servico(img, s=1.0, o=(0.0, 0.0), q=SERV_X):
     return SC._por(img, jan, out)
 
 
+# o X do hall ("corrija o tracejado do hall no mesmo padrão"): o X de 16/11 em cinza médio (112), grosso, aberto longe do
+# rótulo, sai; entram as mesmas linhas do PDF (o X do vazio, de canto a canto, e a linha de projeção da esquerda)
+# contínuas, tracejadas finas no cinza claro dos tracejados no piso claro (172, `pedidos_1pav_casae_1811`), até o
+# rótulo; param no aparador, no trilho de vidro, no vaso e no bloco escuro de baixo
+HALL_X = dict(SERV_X, linhas=[((2226.5, 1329.6), (2475.6, 1574.6)), ((2475.6, 1329.6), (2226.5, 1548.4)),
+                              ((2226.5, 1329.6), (2226.5, 1548.4))],
+              velhas=[((2227.0, 1328.0), (2476.0, 1576.0)), ((2476.0, 1328.0), (2227.0, 1549.0)),
+                      ((2226.5, 1328.0), (2226.5, 1549.0))],
+              piso=(2214.0, 1329.6, 2475.6, 1574.6), fora=[(2205.0, 1548.4, 2325.6, 1600.0)],
+              objetos=[(2270.0, 1326.0, 2422.0, 1359.0), (2359.5, 1366.3, 2495.0, 1373.7),
+                       (2333.0, 1516.0, 2386.0, 1571.0)],
+              rotulo=(2290.0, 1436.0, 2412.0, 1477.0), texto=(2295.0, 1439.0, 2408.0, 1474.0),
+              traco_claro=False, lim_traco=175.0, texto_claro=False, lim_texto=130.0,
+              desl=((4.0, 0.0), (-4.0, 0.0), (6.0, 0.0), (-6.0, 0.0), (8.0, 0.0), (-8.0, 0.0), (0.0, 4.0),
+                    (0.0, -4.0), (6.0, -1.5), (-6.0, -1.5), (10.0, -1.5)),
+              cor=(172.0, 172.0, 172.0))
+
+
+def x_hall(img, s=1.0, o=(0.0, 0.0), q=HALL_X):
+    return _x_unico(img, s, o, q)
+
+
 ITENS = {"lavadoras_piso": (2060.0, 556.0, 2170.0, 645.0),
          "banquetas_emenda": (1150.0, 770.0, 1460.0, 812.0),
          "bancada_gourmet": (1078.0, 590.0, 1195.0, 655.0),
@@ -297,7 +357,8 @@ ITENS = {"lavadoras_piso": (2060.0, 556.0, 2170.0, 645.0),
          "mesa_jantar_adorno": (1688.0, 960.0, 1765.0, 1155.0),
          "manchas_escritorio": (2240.0, 900.0, 2420.0, 1000.0),
          "brises_varanda": (1180.0, 1240.0, 1270.0, 1490.0),
-         "x_servico": (1940.0, 425.0, 2230.0, 565.0)}
+         "x_servico": (1940.0, 425.0, 2230.0, 565.0),
+         "x_hall": (2205.0, 1318.0, 2495.0, 1592.0)}
 ORDEM = list(ITENS)
 
 
