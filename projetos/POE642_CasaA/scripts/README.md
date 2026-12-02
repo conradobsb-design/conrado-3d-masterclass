@@ -6541,3 +6541,34 @@ Pedidos do usuário, aplicados na final, na prancha e nos 12K A e B:
 
 Antes/depois: `POE642_CasaE/renders/POE642_CasaE_PH_1Pavimento_0212d_antes_depois.jpg`; checklist: seção 1º Pavimento de
 `POE642_Book/checklist/POE642_CasaE_checklist.md`.
+
+### Casa E 1º Pavimento, 02/12 (5): cortina, folhas de vidro e soleira das portas das suítes 1 a 4 (`um_pav_casae_0212e.py`)
+
+Pedido do usuário ("corrigir cortina e folha de vidro e soleira", sobre a porta da suíte 1 para a varanda; "na suite 2
+também"; "na suite 3 e 4 também"), aplicado na final, na prancha e nos 12K A e B.
+
+As 4 portas são de correr, com 3 folhas de vidro em 3 trilhos escalonados sobre a soleira creme, como no PDF e na porta
+da suíte master, que está certa. A cortina C4 vai de parede a parede: os 2 panos do PDF na mesma linha viram um trilho só,
+como na master e em `cortinas_1pav_casae_1711`.
+
+- **Cortina:** nas 4 suítes, a cortina e o trilho grafite paravam antes da parede, e o vinílico ia por cima até a
+  soleira. Nas suítes 1, 2 e 4 isso acontecia no terço de baixo; na suíte 3, no alto.
+  - A C4 entra de novo no trecho inteiro, da face de uma parede à da outra. É o mesmo desenho
+    (`regras_terreo_casab_1311.cortina_desenho`, com o pano de 0,22 m e o linho a 0,82 de `cortinas_padrao_casad_1611`),
+    na linha da cortina do PDF (x 1413,3 nas suítes 3 e 4 e 2475,6 nas suítes 1 e 2).
+  - No 12K ela é desenhada na resolução dele.
+  - **Fase:** as ondas seguem as da cortina que já estava. A fase é a de maior correlação da luz do pano, linha a linha,
+    na final: 15 unidades nas suítes 3 e 4, 17 na suíte 2 e 16 na suíte 1, com correlação de 0,93 a 0,97.
+  - **Sombra:** a sombra de móvel entra só nas linhas novas; no resto fica a de antes. A parede fica, e as pontas da
+    cortina param na face dela.
+- **Folhas e soleira:** nas suítes 3 e 4 estavam inteiras. Nas suítes 1 e 2, a 3ª folha (no trilho de dentro) sumia sob
+  o vinílico a ~1/3 dela, sem o fim na parede.
+  - O terço de baixo da faixa da soleira (colunas 2479 a 2488, da linha de dentro à da esquadria) vem do terço de cima
+    da mesma porta, girado 180° em torno do eixo da faixa.
+  - Assim a 1ª folha (no trilho de fora, com o canto de bronze na parede) vira a 3ª (no trilho de dentro, com o canto
+    na parede de baixo).
+  - A troca começa logo abaixo do canto de bronze da 2ª emenda, em 1208 na suíte 1 e 840 na suíte 2, com 2 unidades de
+    emenda.
+
+Antes/depois: `POE642_CasaE/renders/POE642_CasaE_PH_1Pavimento_0212e_antes_depois.jpg`; checklist: seção 1º Pavimento de
+`POE642_Book/checklist/POE642_CasaE_checklist.md` (item 023 e R36).
